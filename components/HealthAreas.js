@@ -1,7 +1,7 @@
 "use client";
-import { useRef, useState } from "react";
-import OrganSymbol from "./OrganSymbol";
-import SelectedArtwork from "./SelectedArtwork";
+import { useEffect, useRef, useState } from "react";
+import ReadingControls from "./ReadingControls";
+import { organGuides } from "../lib/organ-guides.mjs";
 
 const groups = [
   { name: "Cabeza y sentidos", areas: [["Cerebro y sistema nervioso", "🧠"], ["Ojos", "👁️"], ["Oídos", "👂"], ["Boca y dientes", "🦷"]] },
@@ -9,30 +9,60 @@ const groups = [
   { name: "Abdomen y pelvis", areas: [["Hígado", "🟤"], ["Estómago", "🍽️"], ["Intestino delgado", "🌀"], ["Colon e intestino grueso", "🌀"], ["Sistema digestivo", "🥗"], ["Páncreas", "💛"], ["Vesícula biliar", "💚"], ["Bazo", "🟣"], ["Riñones", "🫘"], ["Vejiga", "💧"], ["Sistema reproductor", "🌸"]] },
   { name: "Movimiento, piel y circulación", areas: [["Huesos", "🦴"], ["Articulaciones", "🦵"], ["Músculos", "💪"], ["Piel", "✋"], ["Cabello y uñas", "✨"], ["Sangre y circulación", "🩸"]] }
 ];
-const illustrated = new Set(["Corazón", "Riñones", "Pulmones", "Hígado", "Sistema digestivo", "Piel"]);
+// The 6 × 4 atlas follows the original card order, regardless of search filters.
+const artworkTiles = new Map(groups.flatMap(group => group.areas).map(([area], index) => [area, index]));
+
+function OrganArtwork({ area }) {
+  if (area === "Sistema reproductor") {
+    return <span className="organArtwork organArtworkReproductive" role="img" aria-label="Ilustración de útero, trompas y ovarios" />;
+  }
+  const tile = artworkTiles.get(area);
+  return <span className="organArtwork" aria-hidden="true" style={{
+    backgroundPosition: `${(tile % 6) * 20}% ${Math.floor(tile / 6) * 100 / 3}%`,
+  }} />;
+}
 const normalize = value => value.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 export default function HealthAreas({ profile, setProfile, onAsk }) {
   const detailRef = useRef(null);
+  const [openRequest, setOpenRequest] = useState(0);
   const [search, setSearch] = useState("");
   const [notice, setNotice] = useState("");
   const selected = profile.healthArea || "";
+  const guide = Object.hasOwn(organGuides, selected) ? organGuides[selected] : null;
   const tracked = profile.healthTrackedAreas || [];
   const details = profile.healthAreaDetails?.[selected] || {};
   const notes = profile.healthAreaNotes?.[selected] || "";
   const date = details.date || new Date().toLocaleDateString("sv-SE");
   const records = (profile.healthAreaRecords || []).filter(record => record.area === selected).slice().sort((a, b) => new Date(b.date) - new Date(a.date));
   const hasData = [notes, details.changes, details.diagnosis, details.medication, details.guidance].some(value => value?.trim());
-  const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(new Date(date + "T12:00:00").getTime());
+  const recordDate = new Date(date + "T12:00:00");
+  const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date)
+    && Number.isFinite(recordDate.getTime())
+    && recordDate.toLocaleDateString("sv-SE") === date;
+
+  useEffect(() => {
+    if (!openRequest || !detailRef.current) return;
+    const heading = detailRef.current;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      block: "start",
+    });
+  }, [openRequest, selected]);
   const updateDetails = (key, value) => setProfile(old => ({ ...old, healthAreaDetails: { ...old.healthAreaDetails, [selected]: { ...old.healthAreaDetails?.[selected], [key]: value } } }));
   const toggleTracked = area => setProfile(old => {
     const previous = old.healthTrackedAreas || [];
     return { ...old, healthTrackedAreas: previous.includes(area) ? previous.filter(item => item !== area) : [...previous, area] };
   });
-  const openArea = area => { setProfile(old => ({ ...old, healthArea: area })); setNotice(""); window.setTimeout(() => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80); };
+  const openArea = area => {
+    setProfile(old => ({ ...old, healthArea: area }));
+    setNotice("");
+    setOpenRequest(request => request + 1);
+  };
   const save = () => {
     if (!hasData || !validDate) return;
-    const record = { ...details, id: Date.now() + Math.random(), area: selected, date: new Date(date + "T12:00:00").toISOString(), notes };
+    const record = { ...details, id: Date.now() + Math.random(), area: selected, date: recordDate.toISOString(), notes };
     setProfile(old => ({ ...old, healthTrackedAreas: [...new Set([...(old.healthTrackedAreas || []), selected])], healthAreaRecords: [record, ...(old.healthAreaRecords || [])] }));
     setNotice("Seguimiento guardado · " + new Date(record.date).toLocaleDateString("es-ES"));
   };
@@ -45,14 +75,27 @@ export default function HealthAreas({ profile, setProfile, onAsk }) {
     <div className="organGroups">{visibleGroups.map((group, groupIndex) => <section className={"organGroup organGroup-" + groupIndex} key={group.name} aria-label={group.name}>
       <h4>{group.name}</h4><div className="healthAreaGrid">{group.areas.map(([area, icon]) => <article className={"organCard" + (tracked.includes(area) ? " isTracked" : "")} key={area}>
         <button type="button" aria-label={"Abrir " + area} aria-pressed={selected === area} onClick={() => openArea(area)}>
-          {illustrated.has(area) ? <SelectedArtwork name={area} /> : <span className="organSymbol" aria-hidden="true"><OrganSymbol name={area}/></span>}<b>{area}</b><small>Abrir seguimiento →</small>
+          <OrganArtwork area={area} /><b>{area}</b><small>Conocer y seguir →</small>
         </button>
         <label className="organCheck"><input type="checkbox" checked={tracked.includes(area)} onChange={() => toggleTracked(area)} aria-label={"Marcar " + area + " para seguimiento"} /><span>{tracked.includes(area) ? "Marcado" : "Marcar para seguir"}</span></label>
       </article>)}</div>
     </section>)}</div>
     {!visibleGroups.length && <p>No aparece esa área. Puedes anotarla en tus necesidades de salud.</p>}
-    {selected && <div className="healthAreaDetail" ref={detailRef}>
-      <small>SEGUIMIENTO DE UN ÁREA</small><h3>{selected}</h3>
+    {selected && <div className="healthAreaDetail">
+      <small>SEGUIMIENTO DE UN ÁREA</small><h3 className="organDetailHeading" ref={detailRef} tabIndex={-1}>{selected}</h3>
+      {guide && <section className="organGuide" aria-label={"Conoce " + selected}>
+        <h4>Conoce esta parte de tu cuerpo</h4>
+        <ReadingControls key={selected} title={selected}
+          summary={`${selected}. Cómo funciona. ${guide[0]} Afecciones habituales o relevantes. ${guide[1]} Cómo cuidarlo. ${guide[2]}`}
+          summaryContent={<dl>
+            <dt><strong>Para qué sirve y cómo funciona</strong></dt><dd>{guide[0]}</dd>
+            <dt><strong>Afecciones habituales o relevantes</strong></dt><dd>{guide[1]}</dd>
+            <dt><strong>Cómo cuidarlo</strong></dt><dd>{guide[2]}</dd>
+          </dl>}
+          preferredRate={profile.readingRate}
+          onRateChange={readingRate => setProfile(old => ({ ...old, readingRate }))} />
+        <p>Información educativa general. <a href="https://medlineplus.gov/spanish/healthtopics.html" target="_blank" rel="noreferrer">Más información en MedlinePlus</a></p>
+      </section>}
       <div className="organDetailForm">
         <label>Fecha del seguimiento<input type="date" value={date} onChange={event => updateDetails("date", event.target.value)} /></label>
         <label>Qué quiero controlar / cambios observados<input value={details.changes || ""} onChange={event => updateDetails("changes", event.target.value)} placeholder="Escribe lo que quieras registrar" /></label>

@@ -2,7 +2,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {createSpeechReader, READING_RATES, readingRate} from '../lib/speech-reader.mjs';
 
-export default function ReadingControls({title, summary, steps = [], preferredRate = 1, onRateChange}) {
+export default function ReadingControls({title, summary, summaryContent, steps = [], preferredRate = 1, onRateChange}) {
   const reader = useRef(null);
   const [supported, setSupported] = useState(false);
   const [mode, setMode] = useState('summary');
@@ -27,7 +27,8 @@ export default function ReadingControls({title, summary, steps = [], preferredRa
   }
   return <section className="readingControls" aria-label={'Lectura de '+title}>
     <div className="readingModes"><button type="button" aria-pressed={mode === 'summary'} onClick={()=>chooseMode('summary')}>Resúmelo</button>{steps.length > 0 && <button type="button" aria-pressed={mode === 'steps'} onClick={()=>chooseMode('steps')}>Paso a paso</button>}</div>
-    <p className={busy ? 'readingActive' : ''} aria-current={mode === 'steps' ? 'step' : undefined}>{mode === 'summary' ? summary : <><b>Paso {step+1} de {steps.length}. </b>{steps[step]}</>}</p>
+    {!(mode === 'summary' && summaryContent) && <p className={busy ? 'readingActive' : ''} aria-current={mode === 'steps' ? 'step' : undefined}>{mode === 'summary' ? summary : <><b>Paso {step+1} de {steps.length}. </b>{steps[step]}</>}</p>}
+    {mode === 'summary' && summaryContent}
     <div className="readingButtons">
       <label>Velocidad<select aria-label={'Velocidad de lectura de '+title} value={rate} onChange={event=>{const next=Number(event.target.value);onRateChange?.(next);if(busy)play(false,next);else reader.current?.stop();}}>{READING_RATES.map(value=><option key={value} value={value}>×{value}{value===1?' · normal':value===2?' · rápida':' · muy rápida'}</option>)}</select></label>
       <button type="button" disabled={!supported} onClick={()=>state.status === 'paused' ? reader.current?.resume() : play()}>{state.status === 'paused' ? 'Continuar lectura' : 'Escuchar'}</button>

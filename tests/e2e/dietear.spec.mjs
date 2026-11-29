@@ -4,8 +4,8 @@ async function openFeature(page,tab,feature){await nav(page,tab).click();await p
 async function closeEntryHelp(page){const close=page.getByRole('button',{name:'Cerrar ayuda de datos'});if(await close.isVisible())await close.click();}
 const saved=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('dietear-state-v2'))?.data);
 async function mockSpeech(page){await page.addInitScript(()=>{
- window.__spoken=[];window.__recognitions=[];
- Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak(utterance){window.__spoken.push({text:utterance.text,rate:utterance.rate});queueMicrotask(()=>utterance.onstart?.());},cancel(){},getVoices(){return [{lang:'es-ES',name:'Prueba'}];}}});
+ window.__spoken=[];window.__recognitions=[];window.__speechCancellations=0;
+ Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak(utterance){window.__spoken.push({text:utterance.text,rate:utterance.rate});queueMicrotask(()=>utterance.onstart?.());},cancel(){window.__speechCancellations++;},getVoices(){return [{lang:'es-ES',name:'Prueba'}];}}});
  window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
  window.SpeechRecognition=class{constructor(){window.__recognitions.push(this);}start(){queueMicrotask(()=>this.onstart?.());}abort(){}};
 });}
@@ -277,4 +277,44 @@ test('gluten-free book shows four breakfasts with distinct images', async ({page
   expect(response.headers()['content-type']).toContain('image/jpeg');
  }
  await expectNoOverflow(page);
+});
+
+test('health cards focus the selected guide, stop its audio and keep saved records', async ({page,request}) => {
+ await mockSpeech(page);
+ await page.goto('/');
+ await openFeature(page,'Para mí','Salud y necesidades');
+ const areas = page.getByRole('region',{name:'Áreas de salud'});
+ const artwork = areas.locator('.organArtwork');
+ await expect(artwork.first()).toBeVisible();
+ await expect(artwork).toHaveCount(24);
+ const tiles = await artwork.evaluateAll(nodes => nodes.map(node => {
+  const style = getComputedStyle(node);
+  return {image:style.backgroundImage,position:style.backgroundPosition};
+ }));
+ expect(new Set(tiles.map(tile => tile.image + tile.position)).size).toBe(24);
+ const images = [...new Set(tiles.map(tile => tile.image))];
+ expect(images).toHaveLength(2);
+ for(const image of images){
+  const url = image.match(/^url\("(.*)"\)$/)?.[1];
+  expect(url).toBeTruthy();
+  const response = await request.get(url);
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toContain('image/webp');
+ }
+ await expectNoOverflow(page);
+
+ await areas.getByRole('button',{name:'Abrir Corazón',exact:true}).click();
+ await expect(areas.getByRole('heading',{name:'Corazón',exact:true})).toBeFocused();
+ await areas.getByRole('button',{name:'Escuchar',exact:true}).click();
+ await expect.poll(() => page.evaluate(() => window.__spoken[0]?.text)).toBe('Corazón.');
+ await areas.getByLabel('Mis notas sobre Corazón').fill('Nota de seguimiento');
+ await areas.getByRole('button',{name:/Guardar seguimiento de Corazón/}).click();
+ await expect.poll(async () => (await saved(page))?.profile.healthAreaRecords?.[0]?.notes).toBe('Nota de seguimiento');
+ await areas.getByRole('button',{name:'Abrir Pulmones',exact:true}).click();
+ await expect(areas.getByRole('heading',{name:'Pulmones',exact:true})).toBeFocused();
+ await expect.poll(() => page.evaluate(() => window.__speechCancellations)).toBeGreaterThan(0);
+ await page.reload();
+ await openFeature(page,'Para mí','Salud y necesidades');
+ await areas.getByRole('button',{name:'Abrir Corazón',exact:true}).click();
+ await expect(areas.locator('.organRecords')).toContainText('Nota de seguimiento');
 });
