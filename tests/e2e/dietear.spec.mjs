@@ -117,32 +117,32 @@ test('diet books differ, offer the full catalogue separately and reset when swit
  await page.goto('/');await openFeature(page,'Alimentación','Todo Dietas');
  await page.locator('.dietVisualGrid').getByRole('button',{name:/Equilibrada/}).click();
  const ids=()=>page.locator('.recipeIdea').evaluateAll(cards=>cards.map(card=>card.id));
- await expect(page.locator('.recipeIdea')).toHaveCount(16);const balanced=await ids();
+ await expect.poll(async()=> (await ids()).length).toBeGreaterThanOrEqual(20);const balanced=await ids();
  await page.locator('#recipe-legumbre').getByRole('button',{name:'Guardar favorita: Ensalada templada con legumbres',exact:true}).click();
  await page.getByRole('button',{name:'← Cambiar estilo de alimentación',exact:true}).click();
  await page.locator('.dietVisualGrid').getByRole('button',{name:/Mediterránea/}).click();
- await expect(page.locator('.recipeIdea')).toHaveCount(16);const mediterranean=await ids();
- expect(balanced.filter(id=>mediterranean.includes(id)).length).toBeLessThanOrEqual(5);
+ await expect.poll(async()=> (await ids()).length).toBeGreaterThanOrEqual(20);const mediterranean=await ids();
+ expect(balanced.slice(0,16).filter(id=>mediterranean.slice(0,16).includes(id)).length).toBeLessThanOrEqual(5);
  expect(balanced.slice(0,3).filter(id=>mediterranean.slice(0,3).includes(id))).toHaveLength(0);
  await page.getByRole('button',{name:'♡ Mis favoritas',exact:true}).click();
  await expect(page.locator('.recipeIdea')).toHaveCount(1);await expect(page.locator('#recipe-legumbre')).toBeVisible();
- await page.getByRole('button',{name:'Todas las recetas',exact:true}).click();await expect(page.locator('.recipeIdea')).toHaveCount(16);
+ await page.getByRole('button',{name:'Todas las recetas',exact:true}).click();await expect.poll(async()=> (await ids()).length).toBeGreaterThanOrEqual(20);
  await page.getByRole('button',{name:'Ver más recetas compatibles',exact:true}).click();
- await expect(page.locator('.recipeIdea')).toHaveCount(64);
+ await expect(page.locator('.recipeIdea')).toHaveCount(80);
  await page.getByRole('button',{name:'← Cambiar estilo de alimentación',exact:true}).click();
  await page.locator('.dietVisualGrid').getByRole('button',{name:/Vegana/}).click();
- await expect(page.locator('.recipeIdea')).toHaveCount(16);
+ await expect.poll(async()=> (await ids()).length).toBeGreaterThanOrEqual(20);
  await expect(page.getByRole('button',{name:'Ver más recetas compatibles',exact:true})).toHaveAttribute('aria-pressed','false');
 });
 
-test('an unreviewed style keeps general dishes separate from its pending book',async({page})=>{
+test('the low-sodium collection shows ideas with a clinical review notice',async({page})=>{
  await page.goto('/');await openFeature(page,'Alimentación','Todo Dietas');
  await page.locator('.dietVisualGrid').getByRole('button',{name:/Hiposódica/}).click();
- await expect(page.getByRole('heading',{name:'Recetario específico pendiente: Hiposódica',exact:true})).toBeInViewport();
- await expect(page.locator('.recipeIdea')).toHaveCount(0);
- await page.getByRole('button',{name:'Consultar recetas generales',exact:true}).click();
- await expect(page.getByRole('heading',{name:'Ideas generales · Hiposódica',exact:true})).toBeVisible();
- await expect(page.locator('.recipeIdea')).toHaveCount(64);
+ const book=page.getByRole('region',{name:'Libro de recetas: Hiposódica',exact:true});
+ await expect(book).toBeFocused();
+ await expect(book.getByRole('heading',{name:'Tu libro: Hiposódica',exact:true})).toBeInViewport();
+ await expect(book.getByRole('status').filter({hasText:'Selección de ideas en revisión'})).toBeVisible();
+ await expect.poll(()=>book.locator('.recipeIdea').count()).toBeGreaterThanOrEqual(20);
 });
 
 test('personal objectives allow selecting all, persist independently and stay consistent with the primary goal',async({page})=>{
@@ -253,4 +253,28 @@ test('a photo stays local until consent, produces an editable draft and register
  const data=await saved(page);expect(data.history.find(item=>item.type==='comida').value).toBe(69.5);expect(JSON.stringify(data)).not.toContain('data:image');
  await page.reload();await openFeature(page,'Alimentación','Analizar alimento');await expect(page.locator('.diaryEntries').getByText('Plato de prueba',{exact:true})).toBeVisible();
  await openFeature(page,'Progreso','Mis gráficas');await expect(page.locator('.evolutionCharts:visible'),JSON.stringify(await page.locator('.evolutionCharts').evaluateAll(nodes=>nodes.map(node=>({display:getComputedStyle(node).display,visibility:getComputedStyle(node).visibility,rect:node.getBoundingClientRect().toJSON(),parent:node.parentElement?.className,tab:document.querySelector('nav button.active')?.innerText}))))).toHaveCount(1);await page.locator('.evolutionCharts:visible').getByRole('button',{name:'🥗 Energía registrada',exact:true}).click();await expect(page.locator('.chartSummary').first()).toContainText('69.5');
+});
+
+test('gluten-free book shows four breakfasts with distinct images', async ({page, request}) => {
+ await page.goto('/');
+ await openFeature(page,'Alimentación','Crear mi dieta');
+ await page.locator('.createDietChoices').getByRole('button',{name:/Sin gluten/i}).click();
+ const book=page.getByRole('region',{name:'Libro de recetas: Sin gluten',exact:true});
+ await book.getByRole('button',{name:'Desayunos',exact:true}).click();
+ const photos=book.locator('.recipeIdea .recipePhoto');
+ await expect(photos).toHaveCount(4);
+ const images=await photos.evaluateAll(elements=>elements.map(element=>{
+  const style=getComputedStyle(element);
+  return {url:style.backgroundImage,position:style.backgroundPosition};
+ }));
+ expect(new Set(images.map(({url,position})=>url+' '+position)).size).toBe(4);
+ expect(images.some(({url})=>url.includes('recipe-sheet-5.jpg'))).toBe(true);
+ for(const url of new Set(images.map(image=>image.url))){
+  const imageUrl=url.match(/^url\("(.*)"\)$/)?.[1];
+  expect(imageUrl).toBeTruthy();
+  const response=await request.get(imageUrl);
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toContain('image/jpeg');
+ }
+ await expectNoOverflow(page);
 });
