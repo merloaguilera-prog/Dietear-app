@@ -21,7 +21,13 @@ test("cada receta tiene un nombre único",()=>{
 
 test("cada receta dispone de una celda fotográfica exclusiva",()=>{
  const count=allIds.length;
- assert.ok(count<=64,"Hay "+count+" recetas para 64 celdas; ampliar imágenes antes de añadir recetas");
+ const sheets=[...photoSource.matchAll(/\{x:\[[\d,]+\],y:\[[\d,]+\]\}/g)];
+ const available=sheets.length*16;
+ assert.ok(count<=available,`Hay ${count} recetas para ${available} celdas; ampliar imágenes antes de añadir recetas`);
+ for (const [index] of sheets.entries()) {
+  const file=new URL(`../public/dietear-visuals/recipe-sheet-${index+1}.jpg`,import.meta.url);
+  assert.ok(fs.statSync(file).size>0,`Falta la hoja de imágenes ${index+1}`);
+ }
  assert.match(source,/imageSheet:Math\.floor\(index\/16\),imageCell:index%16/,"La asignación de imágenes debe seguir siendo exclusiva por receta");
  assert.match(photoSource,/recipe(?:\?\.|\.)imageSheet/);
  assert.match(photoSource,/recipe(?:\?\.|\.)imageCell/);
