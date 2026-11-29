@@ -304,7 +304,7 @@ test('health cards focus the selected guide, stop its audio and keep saved recor
  await expectNoOverflow(page);
 
  await areas.getByRole('button',{name:'Abrir Corazón',exact:true}).click();
- const heartCard = areas.locator('.organCard').filter({has:areas.getByRole('button',{name:'Abrir Corazón',exact:true})});
+ const heartCard = areas.locator('.organCard').filter({has:page.getByRole('button',{name:'Abrir Corazón',exact:true})});
  await expect(heartCard.getByRole('heading',{name:'Corazón',exact:true})).toBeFocused();
  await expect(heartCard.getByText('Alimentos y hábitos de alimentación',{exact:true})).toBeVisible();
  await expectNoOverflow(page);
