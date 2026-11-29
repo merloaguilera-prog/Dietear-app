@@ -304,9 +304,13 @@ test('health cards focus the selected guide, stop its audio and keep saved recor
  await expectNoOverflow(page);
 
  await areas.getByRole('button',{name:'Abrir Corazón',exact:true}).click();
- await expect(areas.getByRole('heading',{name:'Corazón',exact:true})).toBeFocused();
+ const heartCard = areas.locator('.organCard').filter({has:areas.getByRole('button',{name:'Abrir Corazón',exact:true})});
+ await expect(heartCard.getByRole('heading',{name:'Corazón',exact:true})).toBeFocused();
+ await expect(heartCard.getByText('Alimentos y hábitos de alimentación',{exact:true})).toBeVisible();
+ await expectNoOverflow(page);
  await areas.getByRole('button',{name:'Escuchar',exact:true}).click();
  await expect.poll(() => page.evaluate(() => window.__spoken[0]?.text)).toBe('Corazón.');
+ await heartCard.getByText('Mi seguimiento',{exact:true}).click();
  await areas.getByLabel('Mis notas sobre Corazón').fill('Nota de seguimiento');
  await areas.getByRole('button',{name:/Guardar seguimiento de Corazón/}).click();
  await expect.poll(async () => (await saved(page))?.profile.healthAreaRecords?.[0]?.notes).toBe('Nota de seguimiento');
@@ -316,5 +320,8 @@ test('health cards focus the selected guide, stop its audio and keep saved recor
  await page.reload();
  await openFeature(page,'Para mí','Salud y necesidades');
  await areas.getByRole('button',{name:'Abrir Corazón',exact:true}).click();
- await expect(areas.locator('.organRecords')).toContainText('Nota de seguimiento');
+ await heartCard.getByText('Mi seguimiento',{exact:true}).click();
+ await expect(heartCard.locator('.organRecords')).toContainText('Nota de seguimiento');
+ await heartCard.getByRole('button',{name:'Abrir Corazón',exact:true}).click();
+ await expect(heartCard.locator('.healthAreaDetail')).toHaveCount(0);
 });
