@@ -73,3 +73,15 @@
 }
 .organDetailHeading {scroll-margin-top:100px}
 .organDetailHeading:focus-visible {outline:2px solid #165e39;outline-offset:4px}
+
+.organCard.isExpanded { grid-column: 1 / -1; }
+.immersiveApp .organCard > button[aria-expanded="true"] {
+  background: linear-gradient(140deg, #fff5ba, #d6f0ff) !important;
+}
+.immersiveApp .organCard .healthAreaDetail {
+  margin-top: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.immersiveApp .organCard .healthAreaDetail button { min-height: 44px; }
+.organTracking > summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
