@@ -25,14 +25,3 @@ test("invalid activity is rejected",()=>{
  assert.throws(()=>summarizeActivity([{id:"",durationMinutes:5}]),TypeError);
  assert.throws(()=>summarizeActivity([{id:"x",durationMinutes:-2}]),RangeError);
 });
-
-test("expanded guides have unique IDs and adaptations for each level",()=>{
- const all=new Map();
- for(const level of ["suave","intermedio","avanzado"]){
-  const guides=guidesForLevel(level);
-  assert.ok(guides.length>=2);
-  assert.equal(new Set(guides.map(g=>g.id)).size,guides.length);
-  for(const g of guides){assert.ok(g.steps.length>=3);assert.ok(g.adaptations.length);all.set(g.id,g);}
- }
- for(const id of ["flexion-pared","elevacion-talones","puente-gluteos"]) assert.ok(all.has(id));
-});

@@ -1143,3 +1143,21 @@ nav{z-index:1000}
 
 /* Decorative card artwork must not capture taps intended for the fixed mobile navigation. */
 .featureArtwork,.featureArtwork img,.featurePhoto{pointer-events:none}
+
+/* Pantry lots and quantity-aware shopping stay usable on narrow screens. */
+.pantryGrid,.smartShopping,.shoppingPrices{display:grid;gap:14px;margin:16px 0;min-width:0}
+.pantryGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.pantryItem{margin:0;min-width:0;padding:14px;border:1px solid #aac7b5;border-radius:15px;background:#fbfefb}
+.pantryItem legend{font-weight:750;color:#163f2e;max-width:100%;overflow-wrap:anywhere}
+.pantryFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pantryFields label,.shoppingPriceRow{display:grid;gap:6px;min-width:0}
+.pantryFields input,.pantryFields select,.shoppingPriceRow input{min-width:0;max-width:100%;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #9fbea9;border-radius:9px;background:white;color:#173e2d;padding:9px;font:inherit}
+.pantryStatus{color:#245b3e;font-weight:650}.pantryBlocked{color:#8a2820}
+.pantryReview{display:flex;align-items:flex-start;gap:9px;margin:14px 0;color:#173e2d}
+.pantryReview input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
+.pantryRemove{margin-top:12px;min-height:44px;padding:9px 14px;border:1px solid #9fbea9;border-radius:10px;background:white;color:#173e2d}
+.pantryItem small,.shoppingPriceRow small{display:block;overflow-wrap:anywhere}
+.shoppingCounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.shoppingPriceRow{grid-template-columns:minmax(0,1fr) auto minmax(80px,110px);align-items:center;gap:10px}
+.shoppingPriceRow input:disabled{background:#edf2ee;color:#506c59}
+@media(max-width:600px){.shoppingPriceRow{grid-template-columns:minmax(0,1fr) minmax(80px,110px)}.shoppingPriceRow>span:first-child{grid-column:1/-1}.pantryFields{grid-template-columns:minmax(0,1fr)}}
