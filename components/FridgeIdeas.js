@@ -1,110 +1,47 @@
 "use client";
-import {writeLocalJson} from "../lib/client-runtime";
-import {useEffect,useMemo,useState} from "react";
 import {recipes} from "../lib/recipes";
+import {availablePantry, foodKey, localDay, pantryStatus, PANTRY_UNITS, quantity} from "../lib/pantry.mjs";
 
-const norm=s=>String(s||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-const matches=(ingredient,available)=>{
-  const wanted=norm(ingredient);
-  const have=norm(available);
-  return !!have&&(wanted===have||wanted.includes(have)||have.includes(wanted));
-};
-const dateKey=()=>new Date().toLocaleDateString("sv-SE");
-const daysUntil=value=>{
-  if(!value)return null;
-  const today=new Date(dateKey()+"T12:00:00");
-  const target=new Date(value+"T12:00:00");
-  return Math.ceil((target-today)/86400000);
-};
-const expiryLabel=days=>{
-  if(days===null)return "Añadir fecha";
-  if(days<0)return "Caducado";
-  if(days===0)return "Consumir hoy";
-  if(days===1)return "Consumir mañana";
-  return days<=3?`Consumir en ${days} días`:`Quedan ${days} días`;
-};
-const urgency=days=>days===null?99:days<0?-10:days;
-
-export default function FridgeIdeas({fridge,onChoose}){
-  const [dates,setDates]=useState({});
-  const [ready,setReady]=useState(false);
-  const [storageSaved,setStorageSaved]=useState(true);
-
-  useEffect(()=>{
-    try{
-      const saved=JSON.parse(localStorage.getItem("dietear-expiry-dates")||"{}");
-      setDates(saved&&typeof saved==="object"?saved:{});
-    }catch{setDates({});}
-    setReady(true);
-  },[]);
-
-  const updateDate=(name,value)=>{
-    const next={...dates,[norm(name)]:value};
-    if(!value)delete next[norm(name)];
-    setDates(next);
-    setStorageSaved(writeLocalJson("dietear-expiry-dates",next));
-  };
-
-  const pantry=useMemo(()=>fridge.map((item,index)=>{
-    const date=dates[norm(item.name)]||"";
-    const days=daysUntil(date);
-    return {...item,index,date,days};
-  }).sort((a,b)=>urgency(a.days)-urgency(b.days)),[fridge,dates]);
-
-  if(!fridge.length)return null;
-
-  const expiring=pantry.filter(item=>item.days!==null&&item.days>=0&&item.days<=3);
-  const expired=pantry.filter(item=>item.days!==null&&item.days<0);
-  const ranked=recipes.map(recipe=>{
-    const present=recipe.ingredients
-      .map(([name])=>name)
-      .filter(name=>fridge.some(item=>matches(name,item.name)));
-    const missing=recipe.ingredients
-      .map(([name])=>name)
-      .filter(name=>!fridge.some(item=>matches(name,item.name)));
-    const rescueHits=present.filter(name=>expiring.some(item=>matches(name,item.name))).length;
-    return {...recipe,hits:present.length,missing,rescueHits};
-  }).sort((a,b)=>b.rescueHits-a.rescueHits||b.hits-a.hits||a.missing.length-b.missing.length);
-  const hasMatches=ranked.some(recipe=>recipe.hits>0);
+export default function FridgeIdeas({fridge, onChoose, onUpdate, onRemove, today = localDay(), isRestricted = () => false}) {
+  if (!fridge.length) return null;
+  const usable = availablePantry(fridge, today);
+  const expiring = usable.filter(item => {const days = pantryStatus(item, today).days; return days !== null && days <= 3;});
+  const blocked = fridge.filter(item => !pantryStatus(item, today).usable && quantity(item.qty) !== 0);
+  const ranked = recipes.filter(recipe => !isRestricted(recipe.name) && !recipe.ingredients.some(([name]) => isRestricted(name))).map(recipe => {
+    const present = recipe.ingredients.map(([name]) => name).filter(name => usable.some(item => foodKey(name) === foodKey(item.name)));
+    const missing = recipe.ingredients.map(([name]) => name).filter(name => !present.includes(name));
+    const rescueHits = present.filter(name => expiring.some(item => foodKey(name) === foodKey(item.name))).length;
+    return {...recipe, hits: present.length, missing, rescueHits};
+  }).filter(recipe => recipe.hits > 0).sort((a, b) => b.rescueHits - a.rescueHits || b.hits - a.hits || a.missing.length - b.missing.length);
 
   return <div className="fridgeIdeas">
-    {!storageSaved&&<p role="alert">No se han podido guardar las últimas fechas. Conserva esta pantalla abierta y revisa el espacio o los permisos de almacenamiento.</p>}
-    <div>
-      <small>🧊 NEVERA INTELIGENTE</small>
-      <h3>{expiring.length?"Primero, aprovecha lo que caduca antes":hasMatches?"Recetas que aprovechan tu nevera":"Aún no hay recetas con esos ingredientes"}</h3>
-      <p>{expiring.length
-        ?`Tienes ${expiring.length} alimento${expiring.length===1?"":"s"} para consumir en los próximos 3 días. Las recetas se ordenan para ayudarte a reducir desperdicio.`
-        :hasMatches
-          ?"Estas ideas aprovechan parte de lo que has registrado. Añade fechas para priorizar automáticamente."
-          :"Añade más alimentos o consulta ideas que requieren compra."}</p>
-      {expired.length>0&&<p role="alert">⚠️ Hay {expired.length} alimento{expired.length===1?"":"s"} con fecha vencida. Comprueba su estado y la indicación “caducidad” o “consumo preferente” antes de decidir.</p>}
-    </div>
-
-    <div style={{display:"grid",gap:10,margin:"16px 0"}}>
-      <b>Fechas y prioridad de consumo</b>
-      {pantry.map(item=>{
-        const status=expiryLabel(item.days);
-        const urgent=item.days!==null&&item.days<=3;
-        return <div key={item.index+"-"+item.name} style={{display:"grid",gridTemplateColumns:"minmax(120px,1fr) auto auto",gap:10,alignItems:"center",padding:"10px 12px",border:"1px solid "+(urgent?"#f0b8a8":"#dce9df"),borderRadius:14,background:urgent?"#fff7f3":"#fbfefb"}}>
-          <span><b>{item.name}</b><small style={{display:"block",color:urgent?"#a13d27":"#547064"}}>{status}</small></span>
-          <label style={{fontSize:12,color:"#547064"}}>Consumir antes de</label>
-          <input aria-label={`Fecha para ${item.name}`} type="date" min={dateKey()} value={item.date} onChange={event=>updateDate(item.name,event.target.value)} style={{padding:"7px 9px",border:"1px solid #bfd4c5",borderRadius:10,background:"white"}}/>
-        </div>;
+    <small>🧊 NEVERA · ENVASES Y CANTIDADES</small>
+    <h3>{expiring.length ? "Primero, aprovecha lo que tiene fecha más próxima" : ranked.length ? "Recetas que aprovechan tu nevera" : "Aún no hay recetas con los alimentos disponibles"}</h3>
+    <p>Guarda cada envase por separado. La cantidad es lo que queda disponible; no cambia al añadir una receta al plan.</p>
+    {blocked.length > 0 && <p role="alert">Hay {blocked.length} envase(s) excluidos de sugerencias y descuentos de compra. Revisa las fechas y sus indicaciones.</p>}
+    <div className="pantryGrid">
+      {fridge.map((item, index) => {
+        const status = pantryStatus(item, today), title = item.name + ' · envase ' + (index + 1);
+        const update = patch => onUpdate?.(item.id, patch);
+        return <fieldset className="pantryItem" key={item.id}>
+          <legend>{title}</legend>
+          <p className={status.usable ? 'pantryStatus' : 'pantryStatus pantryBlocked'}>{status.label}</p>
+          <div className="pantryFields">
+            <label>Cantidad disponible<input aria-label={'Cantidad de ' + title} inputMode="decimal" value={item.qty ?? ''} placeholder="Por confirmar" onChange={event => update({qty: event.target.value})}/></label>
+            <label>Unidad<select aria-label={'Unidad de ' + title} value={item.unit} onChange={event => update({unit: event.target.value})}><option value="">Por confirmar</option>{PANTRY_UNITS.map(unit => <option key={unit} value={unit}>{unit}</option>)}</select></label>
+            <label>Tipo de fecha<select aria-label={'Tipo de fecha de ' + title} value={item.dateType} onChange={event => update({dateType: event.target.value, bestBeforeChecked: false})}><option value="unknown">Por confirmar</option><option value="useBy">Caducidad</option><option value="bestBefore">Consumo preferente</option></select></label>
+            <label>Fecha del envase<input aria-label={'Fecha de ' + title} type="date" value={/^\d{4}-\d{2}-\d{2}$/.test(item.expiryDate) ? item.expiryDate : ''} onChange={event => update({expiryDate: event.target.value, bestBeforeChecked: false})}/></label>
+          </div>
+          {item.dateType === 'bestBefore' && status.days !== null && status.days < 0 && <label className="pantryReview"><input type="checkbox" checked={item.bestBeforeChecked === true} onChange={event => update({bestBeforeChecked: event.target.checked})}/>He revisado la conservación indicada, el envase y el alimento antes de decidir utilizarlo.</label>}
+          {quantity(item.qty) === null && <small>Cantidad pendiente: no se descontará de la compra.</small>}
+          <button type="button" className="pantryRemove" aria-label={'Retirar ' + title} onClick={() => onRemove?.(item.id)}>Retirar envase</button>
+        </fieldset>;
       })}
     </div>
-
-    <div className="fridgeIdeaGrid">
-      {ranked.filter(recipe=>recipe.hits>0).slice(0,3).map(recipe=><article key={recipe.id}>
-        <span>{recipe.emoji}</span>
-        <div>
-          <b>{recipe.name}</b>
-          {recipe.rescueHits>0&&<small>♻️ Aprovecha {recipe.rescueHits} ingrediente{recipe.rescueHits===1?"":"s"} próximo{recipe.rescueHits===1?"":"s"} a caducar</small>}
-          <small>{recipe.hits} de {recipe.ingredients.length} ingredientes en tu nevera</small>
-          {recipe.missing.length>0&&<small>Faltan: {recipe.missing.join(", ")}</small>}
-        </div>
-        <button onClick={()=>onChoose(recipe.name)}>Añadir al plan →</button>
-      </article>)}
+    <p>La caducidad superada excluye el alimento: no lo consumas. El consumo preferente se refiere a calidad; respeta la conservación y revisa el envase. Confirmar una revisión no modifica la fecha ni certifica seguridad. <a href="https://www.aesan.gob.es/para-la-ciudadania/preguntas-y-respuestas-frecuentes" target="_blank" rel="noreferrer">Consultar AESAN</a>.</p>
+    <div className="fridgeIdeaGrid" aria-label="Sugerencias con alimentos disponibles">
+      {ranked.slice(0, 3).map(recipe => <article key={recipe.id}><span>{recipe.emoji}</span><div><b>{recipe.name}</b>{recipe.rescueHits > 0 && <small>Prioriza alimentos con fecha próxima o consumo preferente revisado</small>}<small>{recipe.hits} de {recipe.ingredients.length} ingredientes identificados: revisa las cantidades</small>{recipe.missing.length > 0 && <small>Faltan o requieren revisión: {recipe.missing.join(', ')}</small>}</div><button type="button" onClick={() => onChoose(recipe.name)}>Añadir al plan →</button></article>)}
     </div>
-    <p>{ready?"Las fechas se guardan en este dispositivo. ":""}Revisa siempre el alimento, el etiquetado y tus restricciones antes de elegir una receta.</p>
+    <p>Los envases se guardan en este dispositivo. Revisa etiquetas, conservación y restricciones antes de cocinar.</p>
   </div>;
 }
