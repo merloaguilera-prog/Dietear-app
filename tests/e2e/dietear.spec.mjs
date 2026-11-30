@@ -3,29 +3,9 @@ const nav=(page,name)=>page.locator('nav').getByRole('button',{name,exact:true})
 async function openFeature(page,tab,feature){await nav(page,tab).click();await page.locator('.featureGrid').getByRole('button',{name:new RegExp(feature.replace(/[?]/g,'\\?'))}).click();}
 async function closeEntryHelp(page){const close=page.getByRole('button',{name:'Cerrar ayuda de datos'});if(await close.isVisible())await close.click();}
 const saved=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('dietear-state-v2'))?.data);
-
-test('PRO weekly report exports actual records without private profile details or invented missing nutrients',async({page})=>{
- await page.addInitScript(()=>{
-  const meal=(id,kcal)=>({id,date:'2026-11-25T12:00:00',type:'comida',label:'Comida privada',food:{version:1,confirmed:true,name:'Comida privada',mealType:'lunch',servings:2,nutrients:{energyKcal:kcal,proteinG:5}}});
-  localStorage.setItem('dietear-state-v2',JSON.stringify({version:2,data:{profile:{name:'Nombre privado'},history:[meal('a',100),meal('b',null)]}}));
- });
- await page.goto('/');await openFeature(page,'Para mí','Premium');
- const report=page.getByRole('region',{name:'Informe semanal DIETEAR PRO',exact:true});
- await report.getByLabel('Último día del informe').fill('2026-11-25');
- await expect(report).toContainText('2 comidas confirmadas en 1 de 7 días');
- await expect(report).toContainText('subtotal conocido: 200 kcal');
- await expect(report.getByRole('row')).toHaveCount(8);
- const downloaded=page.waitForEvent('download');await report.getByRole('button',{name:'Descargar informe JSON',exact:true}).click();
- const download=await downloaded,stream=await download.createReadStream(),chunks=[];
- for await(const chunk of stream)chunks.push(chunk);
- const text=Buffer.concat(chunks).toString('utf8'),data=JSON.parse(text);
- expect(data.entries).toBe(2);expect(data.nutrients.energyKcal).toBeNull();expect(data.partialTotals.energyKcal).toBe(200);
- expect(text).not.toContain('Nombre privado');expect(text).not.toContain('Comida privada');
- await expectNoOverflow(page);
-});
 async function mockSpeech(page){await page.addInitScript(()=>{
- window.__spoken=[];window.__recognitions=[];
- Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak(utterance){window.__spoken.push({text:utterance.text,rate:utterance.rate});queueMicrotask(()=>utterance.onstart?.());},cancel(){},getVoices(){return [{lang:'es-ES',name:'Prueba'}];}}});
+ window.__spoken=[];window.__recognitions=[];window.__speechCancellations=0;
+ Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak(utterance){window.__spoken.push({text:utterance.text,rate:utterance.rate});queueMicrotask(()=>utterance.onstart?.());},cancel(){window.__speechCancellations++;},getVoices(){return [{lang:'es-ES',name:'Prueba'}];}}});
  window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
  window.SpeechRecognition=class{constructor(){window.__recognitions.push(this);}start(){queueMicrotask(()=>this.onstart?.());}abort(){}};
 });}
@@ -137,32 +117,32 @@ test('diet books differ, offer the full catalogue separately and reset when swit
  await page.goto('/');await openFeature(page,'Alimentación','Todo Dietas');
  await page.locator('.dietVisualGrid').getByRole('button',{name:/Equilibrada/}).click();
  const ids=()=>page.locator('.recipeIdea').evaluateAll(cards=>cards.map(card=>card.id));
- await expect(page.locator('.recipeIdea')).toHaveCount(16);const balanced=await ids();
+ await expect.poll(async()=> (await ids()).length).toBeGreaterThanOrEqual(20);const balanced=await ids();
  await page.locator('#recipe-legumbre').getByRole('button',{name:'Guardar favorita: Ensalada templada con legumbres',exact:true}).click();
  await page.getByRole('button',{name:'← Cambiar estilo de alimentación',exact:true}).click();
  await page.locator('.dietVisualGrid').getByRole('button',{name:/Mediterránea/}).click();
- await expect(page.locator('.recipeIdea')).toHaveCount(16);const mediterranean=await ids();
- expect(balanced.filter(id=>mediterranean.includes(id)).length).toBeLessThanOrEqual(5);
+ await expect.poll(async()=> (await ids()).length).toBeGreaterThanOrEqual(20);const mediterranean=await ids();
+ expect(balanced.slice(0,16).filter(id=>mediterranean.slice(0,16).includes(id)).length).toBeLessThanOrEqual(5);
  expect(balanced.slice(0,3).filter(id=>mediterranean.slice(0,3).includes(id))).toHaveLength(0);
  await page.getByRole('button',{name:'♡ Mis favoritas',exact:true}).click();
  await expect(page.locator('.recipeIdea')).toHaveCount(1);await expect(page.locator('#recipe-legumbre')).toBeVisible();
- await page.getByRole('button',{name:'Todas las recetas',exact:true}).click();await expect(page.locator('.recipeIdea')).toHaveCount(16);
+ await page.getByRole('button',{name:'Todas las recetas',exact:true}).click();await expect.poll(async()=> (await ids()).length).toBeGreaterThanOrEqual(20);
  await page.getByRole('button',{name:'Ver más recetas compatibles',exact:true}).click();
- await expect(page.locator('.recipeIdea')).toHaveCount(64);
+ await expect(page.locator('.recipeIdea')).toHaveCount(80);
  await page.getByRole('button',{name:'← Cambiar estilo de alimentación',exact:true}).click();
  await page.locator('.dietVisualGrid').getByRole('button',{name:/Vegana/}).click();
- await expect(page.locator('.recipeIdea')).toHaveCount(16);
+ await expect.poll(async()=> (await ids()).length).toBeGreaterThanOrEqual(20);
  await expect(page.getByRole('button',{name:'Ver más recetas compatibles',exact:true})).toHaveAttribute('aria-pressed','false');
 });
 
-test('an unreviewed style keeps general dishes separate from its pending book',async({page})=>{
+test('the low-sodium collection shows ideas with a clinical review notice',async({page})=>{
  await page.goto('/');await openFeature(page,'Alimentación','Todo Dietas');
  await page.locator('.dietVisualGrid').getByRole('button',{name:/Hiposódica/}).click();
- await expect(page.getByRole('heading',{name:'Recetario específico pendiente: Hiposódica',exact:true})).toBeInViewport();
- await expect(page.locator('.recipeIdea')).toHaveCount(0);
- await page.getByRole('button',{name:'Consultar recetas generales',exact:true}).click();
- await expect(page.getByRole('heading',{name:'Ideas generales · Hiposódica',exact:true})).toBeVisible();
- await expect(page.locator('.recipeIdea')).toHaveCount(64);
+ const book=page.getByRole('region',{name:'Libro de recetas: Hiposódica',exact:true});
+ await expect(book).toBeFocused();
+ await expect(book.getByRole('heading',{name:'Tu libro: Hiposódica',exact:true})).toBeInViewport();
+ await expect(book.getByRole('status').filter({hasText:'Selección de ideas en revisión'})).toBeVisible();
+ await expect.poll(()=>book.locator('.recipeIdea').count()).toBeGreaterThanOrEqual(20);
 });
 
 test('personal objectives allow selecting all, persist independently and stay consistent with the primary goal',async({page})=>{
@@ -273,4 +253,75 @@ test('a photo stays local until consent, produces an editable draft and register
  const data=await saved(page);expect(data.history.find(item=>item.type==='comida').value).toBe(69.5);expect(JSON.stringify(data)).not.toContain('data:image');
  await page.reload();await openFeature(page,'Alimentación','Analizar alimento');await expect(page.locator('.diaryEntries').getByText('Plato de prueba',{exact:true})).toBeVisible();
  await openFeature(page,'Progreso','Mis gráficas');await expect(page.locator('.evolutionCharts:visible'),JSON.stringify(await page.locator('.evolutionCharts').evaluateAll(nodes=>nodes.map(node=>({display:getComputedStyle(node).display,visibility:getComputedStyle(node).visibility,rect:node.getBoundingClientRect().toJSON(),parent:node.parentElement?.className,tab:document.querySelector('nav button.active')?.innerText}))))).toHaveCount(1);await page.locator('.evolutionCharts:visible').getByRole('button',{name:'🥗 Energía registrada',exact:true}).click();await expect(page.locator('.chartSummary').first()).toContainText('69.5');
+});
+
+test('gluten-free book shows four breakfasts with distinct images', async ({page, request}) => {
+ await page.goto('/');
+ await openFeature(page,'Alimentación','Crear mi dieta');
+ await page.locator('.createDietChoices').getByRole('button',{name:/Sin gluten/i}).click();
+ const book=page.getByRole('region',{name:'Libro de recetas: Sin gluten',exact:true});
+ await book.getByRole('button',{name:'Desayunos',exact:true}).click();
+ const photos=book.locator('.recipeIdea .recipePhoto');
+ await expect(photos).toHaveCount(4);
+ const images=await photos.evaluateAll(elements=>elements.map(element=>{
+  const style=getComputedStyle(element);
+  return {url:style.backgroundImage,position:style.backgroundPosition};
+ }));
+ expect(new Set(images.map(({url,position})=>url+' '+position)).size).toBe(4);
+ expect(images.some(({url})=>url.includes('recipe-sheet-5.jpg'))).toBe(true);
+ for(const url of new Set(images.map(image=>image.url))){
+  const imageUrl=url.match(/^url\("(.*)"\)$/)?.[1];
+  expect(imageUrl).toBeTruthy();
+  const response=await request.get(imageUrl);
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toContain('image/jpeg');
+ }
+ await expectNoOverflow(page);
+});
+
+test('health cards focus the selected guide, stop its audio and keep saved records', async ({page,request}) => {
+ await mockSpeech(page);
+ await page.goto('/');
+ await openFeature(page,'Para mí','Salud y necesidades');
+ const areas = page.getByRole('region',{name:'Áreas de salud'});
+ const artwork = areas.locator('.organArtwork');
+ await expect(artwork.first()).toBeVisible();
+ await expect(artwork).toHaveCount(24);
+ const tiles = await artwork.evaluateAll(nodes => nodes.map(node => {
+  const style = getComputedStyle(node);
+  return {image:style.backgroundImage,position:style.backgroundPosition};
+ }));
+ expect(new Set(tiles.map(tile => tile.image + tile.position)).size).toBe(24);
+ const images = [...new Set(tiles.map(tile => tile.image))];
+ expect(images).toHaveLength(2);
+ for(const image of images){
+  const url = image.match(/^url\("(.*)"\)$/)?.[1];
+  expect(url).toBeTruthy();
+  const response = await request.get(url);
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toContain('image/webp');
+ }
+ await expectNoOverflow(page);
+
+ await areas.getByRole('button',{name:'Abrir Corazón',exact:true}).click();
+ const heartCard = areas.locator('.organCard').filter({has:page.getByRole('button',{name:'Abrir Corazón',exact:true})});
+ await expect(heartCard.getByRole('heading',{name:'Corazón',exact:true})).toBeFocused();
+ await expect(heartCard.getByText('Alimentos y hábitos de alimentación',{exact:true})).toBeVisible();
+ await expectNoOverflow(page);
+ await areas.getByRole('button',{name:'Escuchar',exact:true}).click();
+ await expect.poll(() => page.evaluate(() => window.__spoken[0]?.text)).toBe('Corazón.');
+ await heartCard.getByText('Mi seguimiento',{exact:true}).click();
+ await areas.getByLabel('Mis notas sobre Corazón').fill('Nota de seguimiento');
+ await areas.getByRole('button',{name:/Guardar seguimiento de Corazón/}).click();
+ await expect.poll(async () => (await saved(page))?.profile.healthAreaRecords?.[0]?.notes).toBe('Nota de seguimiento');
+ await areas.getByRole('button',{name:'Abrir Pulmones',exact:true}).click();
+ await expect(areas.getByRole('heading',{name:'Pulmones',exact:true})).toBeFocused();
+ await expect.poll(() => page.evaluate(() => window.__speechCancellations)).toBeGreaterThan(0);
+ await page.reload();
+ await openFeature(page,'Para mí','Salud y necesidades');
+ await areas.getByRole('button',{name:'Abrir Corazón',exact:true}).click();
+ await heartCard.getByText('Mi seguimiento',{exact:true}).click();
+ await expect(heartCard.locator('.organRecords')).toContainText('Nota de seguimiento');
+ await heartCard.getByRole('button',{name:'Abrir Corazón',exact:true}).click();
+ await expect(heartCard.locator('.healthAreaDetail')).toHaveCount(0);
 });

@@ -52,3 +52,36 @@
 .recipeBookScope button{min-height:44px;padding:10px 14px;border-radius:12px;max-width:100%;white-space:normal}
 .immersiveApp :is(.createDietChoices,.dietGallery .dietVisualGrid){scroll-margin-top:90px}
 @media(max-width:650px){.immersiveApp .recipeBook,.immersiveApp :is(.createDietChoices,.dietGallery .dietVisualGrid){scroll-margin-top:74px}}
+
+.immersiveApp .organCard > button > .organArtwork {
+ display:block;
+ width:100%;
+ max-width:256px;
+ aspect-ratio:1;
+ flex:none;
+ border-radius:14px;
+ background-image:url("/dietear-visuals/organ-atlas.webp");
+ background-size:600% 400%;
+ background-repeat:no-repeat;
+}
+.organGuide dl {display:grid;gap:6px;margin:0}
+.organGuide dd {margin:0 0 8px;line-height:1.55}
+.immersiveApp .organCard > button > .organArtworkReproductive {
+ background-image:url("/dietear-visuals/organ-uterus.webp");
+ background-size:cover;
+ background-position:center;
+}
+.organDetailHeading {scroll-margin-top:100px}
+.organDetailHeading:focus-visible {outline:2px solid #165e39;outline-offset:4px}
+
+.organCard.isExpanded { grid-column: 1 / -1; }
+.immersiveApp .organCard > button[aria-expanded="true"] {
+  background: linear-gradient(140deg, #fff5ba, #d6f0ff) !important;
+}
+.immersiveApp .organCard .healthAreaDetail {
+  margin-top: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.immersiveApp .organCard .healthAreaDetail button { min-height: 44px; }
+.organTracking > summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
