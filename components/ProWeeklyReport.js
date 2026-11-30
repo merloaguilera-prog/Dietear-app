@@ -31,7 +31,7 @@ export default function ProWeeklyReport({history,onOpen}) {
  return <section id="pro-weekly-report" className="proWeeklyReport" aria-label="Informe semanal DIETEAR PRO" tabIndex={-1}>
   <small>VISTA PREVIA · DIETEAR PRO</small><h3>Tu semana, conectada</h3>
   <p>Consulta siete días de alimentación, actividad y descanso. Puedes probar este informe sin pago mientras preparamos PRO; no activa una suscripción.</p>
-  <label>Último día del informe<input type="date" value={endDay} onChange={event=>{setEndDay(event.target.value);setMessage('');}}/></label>
+  <label>Último día del informe<input type="date" aria-label="Último día del informe" value={endDay} onChange={event=>{setEndDay(event.target.value);setMessage('');}}/></label>
   {!report?<p role="status">Elige una fecha válida para consultar el periodo.</p>:<>
    <p role="status">Del {report.startDay} al {report.endDay}: {report.entries} {report.entries===1?'comida confirmada':'comidas confirmadas'} en {report.recordedDays} de 7 días.</p>
    <h4>Nutrientes de las comidas anotadas</h4><p>Estos totales describen tus registros, no todas las comidas que hayas tomado. Si falta un dato, mostramos la cobertura y el subtotal conocido.</p>
@@ -39,7 +39,7 @@ export default function ProWeeklyReport({history,onOpen}) {
    <details><summary>Más nutrientes registrados</summary><div className="nutritionCards">{REPORT_NUTRIENTS.slice(DIARY_NUTRIENTS.length).map(nutrientCard)}</div><p>Se muestran únicamente los valores que tengan tus registros. El sodio se expresa en mg; no equivale a gramos de sal.</p></details>
    <h4>Tu movimiento y descanso anotados</h4>
    <div className="nutritionCards">{PROGRESS_METRICS.map(([key,label,unit])=><article key={key} aria-label={label+' del periodo'}><h4>{label}</h4><strong>{report.progress[key].total===null?'Sin registros':number(report.progress[key].total)+' '+unit}</strong><p>Datos en {report.progress[key].recordedDays} de 7 días.</p></article>)}<article aria-label="Descanso del periodo"><h4>Descanso</h4><strong>{report.progress.sleepRecordedNights} {report.progress.sleepRecordedNights===1?'noche anotada':'noches anotadas'}</strong><p>La tabla conserva la última anotación de cada día.</p></article></div>
-   <label>Dato de la gráfica semanal<select value={metric} onChange={event=>setMetric(event.target.value)}>{chartMetrics.map(([key,label,unit])=><option key={key} value={key}>{label} ({unit})</option>)}</select></label>
+   <label>Dato de la gráfica semanal<select aria-label="Dato de la gráfica semanal" value={metric} onChange={event=>setMetric(event.target.value)}>{chartMetrics.map(([key,label,unit])=><option key={key} value={key}>{label} ({unit})</option>)}</select></label>
    <figure className="weeklyChart" aria-label={'Evolución semanal de '+metricLabel}>
     <figcaption>{metricLabel} · {metricUnit}. Una barra por fecha; «—» indica información incompleta.</figcaption>
     <div className="weeklyBars">{points.map(point=><div key={point.day} className="weeklyPoint" aria-label={point.day+': '+(point.value===null?'sin dato completo':number(point.value)+' '+metricUnit)}><b>{point.value===null?'—':number(point.value)}</b><div className="weeklyBarTrack"><span style={{height:point.value===null?'0%':(point.value/maximum*100)+'%'}}/></div><small>{point.day.slice(8)+'/'+point.day.slice(5,7)}</small></div>)}</div>
