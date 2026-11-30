@@ -30,12 +30,13 @@ test('five pathways, mode and seated filter persist while existing activity surv
  await testInfo.attach('ejercicios-sentados',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
 });
 
-test('direct guide access opens below its photograph, focuses instructions and stops speech when closed',async({page})=>{
+test('direct guide access opens below its photograph, focuses instructions and stops speech when closed',async({page},testInfo)=>{
  await speech(page);await seed(page,{profile:{},history:[]});const root=gallery(page);
  await root.getByRole('button',{name:'Inicial',exact:true}).click();
  await root.locator('.exerciseGuideIndex').getByRole('button',{name:'Flexiones en la pared →',exact:true}).click();
  const guide=root.getByRole('region',{name:'Guía de Flexiones en la pared',exact:true});await expect(guide).toBeFocused();
  await expect(guide.getByRole('heading',{name:'Flexiones en la pared',exact:true})).toBeInViewport();
+ await testInfo.attach('guia-abierta',{body:await page.screenshot(),contentType:'image/png'});
  const reading=guide.getByRole('region',{name:'Lectura de Flexiones en la pared',exact:true});
  await reading.getByLabel('Velocidad de lectura de Flexiones en la pared',{exact:true}).selectOption('2');await closeHelp(page);await reading.getByRole('button',{name:'Escuchar',exact:true}).click();
  await expect.poll(()=>page.evaluate(()=>window.__spoken.at(-1)?.rate)).toBe(2);
