@@ -28,7 +28,7 @@ export default function ExerciseGallery({onChoose,onProfile,onAsk,profile={},onP
  function choosePreference(patch){setSelectedGuide('');setOpenCategories([]);setReadiness({});onPreferencesChange?.(patch);}
  function openGuide(guide){
   setSelectedGuide(guide.id);setOpenCategories(current=>current.includes(guide.category)?current:[...current,guide.category]);
-  window.setTimeout(()=>{const target=document.getElementById('exercise-guide-'+guide.id);target?.focus({preventScroll:true});target?.scrollIntoView({block:'start',behavior:'instant'});},80);
+  window.setTimeout(()=>{const target=document.getElementById('exercise-guide-'+guide.id);target?.focus({preventScroll:true});target?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});},80);
  }
  function toggleCategory(id,open){setOpenCategories(current=>current.includes(id)===open?current:open?[...current,id]:current.filter(value=>value!==id));}
  return <section className="exerciseGallery" aria-labelledby="exercise-gallery-title">

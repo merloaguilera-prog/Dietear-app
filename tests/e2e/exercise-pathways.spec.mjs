@@ -31,6 +31,7 @@ test('five pathways, mode and seated filter persist while existing activity surv
 });
 
 test('direct guide access opens below its photograph, focuses instructions and stops speech when closed',async({page},testInfo)=>{
+ await page.emulateMedia({reducedMotion:testInfo.project.name==='android-layout'?'reduce':'no-preference'});
  await speech(page);await seed(page,{profile:{},history:[]});const root=gallery(page);
  await root.getByRole('button',{name:'Inicial',exact:true}).click();
  await root.locator('.exerciseGuideIndex').getByRole('button',{name:'Flexiones en la pared →',exact:true}).click();
