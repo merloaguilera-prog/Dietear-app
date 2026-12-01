@@ -4,6 +4,25 @@ import ReadingControls from './ReadingControls';
 import {EXERCISE_SOURCES} from '../lib/exercise-foundation.mjs';
 import {MOBILITY_DAYS,MOBILITY_REPETITIONS,MOBILITY_RESTS,mobilityPlan,seatedRoutine,emptySeatedSession,seatedSessionReducer,mobilityMinutes} from '../lib/seated-routine.mjs';
 
+const seatedPhotoGuide = 'https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/chair-based-exercises';
+const seatedDemonstrations = {
+ 'movilidad-sentada': {name:'hombros',seconds:140},
+ 'tobillos-sentada': {name:'tobillos',seconds:710},
+ 'apertura-pecho': {name:'apertura del pecho',seconds:242},
+};
+
+function SeatedDemonstration({movementId}) {
+ const demonstration=seatedDemonstrations[movementId];
+ if(!demonstration)return null;
+ return <aside aria-label={`Demostración de ${demonstration.name}`}>
+  <p>British Heart Foundation muestra una variante sentada. Para seguir tu rutina en DIETEAR, usa los pasos y el ritmo indicados arriba.</p>
+  <ul>
+   <li><a href={`https://www.youtube.com/watch?v=bAsTJg24gck&t=${demonstration.seconds}s`} target="_blank" rel="noreferrer">Ver vídeo de {demonstration.name} (abre otra página)</a></li>
+   <li><a href={seatedPhotoGuide} target="_blank" rel="noreferrer">Ver guía con fotos (en inglés, abre otra página)</a></li>
+  </ul>
+ </aside>;
+}
+
 export default function SeatedRoutine({profile,onPreferencesChange,onSave,mode,readinessStatus}) {
  const plan=mobilityPlan(profile.mobilityPlan);
  const [session,dispatch]=useReducer(seatedSessionReducer,undefined,emptySeatedSession);
@@ -58,6 +77,7 @@ export default function SeatedRoutine({profile,onPreferencesChange,onSave,mode,r
     <p className="seatedEyebrow">{session.phase==='rest'?'Pausa entre movimientos':`Paso ${session.step+1} de ${stages.length}`}</p>
     <h3 ref={stageHeading} tabIndex={-1}>{session.phase==='rest'?'Descansa a tu ritmo':stage.title}</h3>
     {session.phase==='rest'?<><p className="seatedClock" role="timer" aria-label="Descanso restante">{Math.ceil(session.restMs/1000)} s</p><p>{session.restMs?'Puedes prolongar esta pausa si lo necesitas.':'El descanso previsto ha terminado. Continúa solo cuando te encuentres preparado/a.'}</p><p>Después: {stages[session.step+1].title}.</p></>:<><p><b>{stage.amount}</b></p><ol>{stage.steps.map(step=><li key={step}>{step}</li>)}</ol>{stage.adaptations&&<p><b>Más suave:</b> {stage.adaptations.join(' ')}</p>}
+     <SeatedDemonstration movementId={stage.id}/>
      {session.status==='running'&&<ReadingControls key={stage.id} title={'rutina sentada: '+stage.title} summary={`${stage.title}. ${stage.amount}. ${stage.adaptations?.join(' ')||''}`} steps={stage.steps} preferredRate={profile.readingRate} onRateChange={readingRate=>onPreferencesChange?.({readingRate})}/>}
      {stage.source&&<small>Referencia: <a href={EXERCISE_SOURCES[stage.source].url} target="_blank" rel="noreferrer">{EXERCISE_SOURCES[stage.source].name}</a>.</small>}
     </>}
