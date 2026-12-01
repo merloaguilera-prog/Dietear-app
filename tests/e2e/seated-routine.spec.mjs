@@ -101,3 +101,20 @@ test('a complete seated routine includes recovery and leaves recording voluntary
  await expect(root.getByLabel('Minutos realizados',{exact:true})).toHaveValue('');
  expect((await saved(page)).history).toEqual([]);expect((await saved(page)).profile.exerciseLevel||'suave').toBe('suave');
 });
+
+test('ankle-only routine shows the matching demonstration and completes independently',async({page})=>{
+ await seed(page);
+ const root=routine(page);
+ await root.getByLabel('Sesión sentada',{exact:true}).selectOption('tobillos');
+ await root.getByRole('button',{name:'Comenzar mi rutina sentada',exact:true}).click();
+ await expect(root.getByLabel('Sesión sentada',{exact:true})).toBeDisabled();
+ await root.getByRole('button',{name:'Estoy preparado/a',exact:true}).click();
+ await expect(root.getByRole('heading',{name:'Movilidad de tobillos sentada'})).toBeVisible();
+ await expect(root.getByRole('link',{name:/Ver vídeo de tobillos/})).toHaveAttribute('href',/t=710s$/);
+ await root.getByRole('button',{name:'Pasar al descanso',exact:true}).click();
+ await root.getByRole('button',{name:'Continuar cuando esté preparado/a',exact:true}).click();
+ await expect(root.getByRole('heading',{name:'Termina con calma'})).toBeVisible();
+ await root.getByRole('button',{name:'Completar rutina',exact:true}).click();
+ await expect(root.getByRole('heading',{name:'Has terminado por hoy'})).toBeVisible();
+ expect((await saved(page)).history).toEqual([]);
+});
