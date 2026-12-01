@@ -105,7 +105,7 @@ test('a complete seated routine includes recovery and leaves recording voluntary
 test('ankle-only routine shows the matching demonstration and completes independently',async({page})=>{
  await seed(page);
  const root=routine(page);
- await root.getByLabel('Sesión sentada',{exact:true}).selectOption('tobillos');
+ await root.getByLabel('Sesión sentada',{exact:true}).selectOption('tobillos');await closeHelp(page);
  await root.getByRole('button',{name:'Comenzar mi rutina sentada',exact:true}).click();
  await expect(root.getByLabel('Sesión sentada',{exact:true})).toBeDisabled();
  await root.getByRole('button',{name:'Estoy preparado/a',exact:true}).click();
