@@ -2,7 +2,7 @@
 import {useEffect,useReducer,useRef,useState} from 'react';
 import ReadingControls from './ReadingControls';
 import {EXERCISE_SOURCES} from '../lib/exercise-foundation.mjs';
-import {MOBILITY_DAYS,MOBILITY_REPETITIONS,MOBILITY_RESTS,mobilityPlan,seatedRoutine,emptySeatedSession,seatedSessionReducer,mobilityMinutes} from '../lib/seated-routine.mjs';
+import {MOBILITY_DAYS,MOBILITY_ROUTINES,MOBILITY_REPETITIONS,MOBILITY_RESTS,mobilityPlan,seatedRoutine,emptySeatedSession,seatedSessionReducer,mobilityMinutes} from '../lib/seated-routine.mjs';
 
 const seatedPhotoGuide = 'https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/chair-based-exercises';
 const seatedDemonstrations = {
@@ -28,12 +28,13 @@ export default function SeatedRoutine({profile,onPreferencesChange,onSave,mode,r
  const [session,dispatch]=useReducer(seatedSessionReducer,undefined,emptySeatedSession);
  const [minutes,setMinutes]=useState(''),[saved,setSaved]=useState(false),[notice,setNotice]=useState('');
  const saving=useRef(false),stageHeading=useRef(null),previousStage=useRef('');
+ const [routine,setRoutine]=useState('completa');
  const [sessionPlan,setSessionPlan]=useState(null);
- const stages=seatedRoutine(sessionPlan||plan),stage=stages[session.step];
+ const stages=seatedRoutine(sessionPlan||plan,routine),stage=stages[session.step];
  const active=['running','paused'].includes(session.status);
  const blocked=mode==='mejorar'&&['stop','rest','incomplete'].includes(readinessStatus);
  const stageKey=`${session.status==='idle'?'idle':session.status==='finished'?'finished':session.phase+'-'+session.step}`;
- function send(type){dispatch({type,now:Date.now(),plan:sessionPlan||plan});}
+ function send(type){dispatch({type,now:Date.now(),plan:sessionPlan||plan,routine});}
  function change(patch){onPreferencesChange?.({mobilityPlan:{...plan,...patch}});}
  useEffect(()=>{
   if(session.status!=='running')return;
@@ -66,7 +67,8 @@ export default function SeatedRoutine({profile,onPreferencesChange,onSave,mode,r
   <section aria-label="Rutina de movilidad sentada">
    <p>Prepara tu silla, mueve hombros y tobillos, abre suavemente el pecho y termina con calma. Todos los movimientos se realizan sentado, sin bandas ni pesas.</p>
    <p>Esta propuesta es general. Si necesitas rehabilitación o tienes restricciones de movimiento, sigue la pauta de tu profesional. Ante dolor o mareo, detente.</p>
-   <fieldset disabled={session.status!=='idle'} className="seatedSettings"><legend>Elige tu ritmo</legend>
+   <fieldset disabled={session.status!=='idle'} className="seatedSettings"><legend>Elige tu sesión y tu ritmo</legend>
+    <label>Sesión sentada<select value={routine} onChange={event=>setRoutine(event.target.value)}>{Object.entries(MOBILITY_ROUTINES).map(([id,title])=><option key={id} value={id}>{title}</option>)}</select></label>
     <label>Repeticiones por movimiento<select aria-label="Repeticiones por movimiento" value={plan.repetitions} onChange={event=>change({repetitions:Number(event.target.value)})}>{MOBILITY_REPETITIONS.map(value=><option key={value} value={value}>{value}{value===1?' · la opción más suave':''}</option>)}</select></label>
     <label>Descanso entre movimientos<select aria-label="Descanso entre movimientos" value={plan.restSeconds} onChange={event=>change({restSeconds:Number(event.target.value)})}>{MOBILITY_RESTS.map(value=><option key={value} value={value}>{value} segundos</option>)}</select></label>
     <p>Empieza por pocas repeticiones. Puedes reducir el recorrido, omitir un movimiento o descansar más. Aumenta una sola cosa cuando la práctica te resulte cómoda.</p>
