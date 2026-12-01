@@ -6,6 +6,7 @@ import {EXERCISE_LEVELS,EXERCISE_MODES,exercisePreferences,progressionAdvice} fr
 import {exerciseCategories,exerciseLoggingKind} from '../lib/exercise-catalog';
 import ReadingControls from './ReadingControls';
 import SeatedRoutine from './SeatedRoutine';
+import BeginnerRoutine from './BeginnerRoutine';
 
 const levels={
  suave:{label:'Movilidad suave',copy:'Opciones sentadas y con apoyo. Puedes filtrar para evitar ejercicios de pie.'},
@@ -47,6 +48,7 @@ export default function ExerciseGallery({onChoose,onProfile,onAsk,profile={},onP
   </div><p role="status">{advice.text}</p><small>Estas respuestas solo orientan esta consulta. No se añaden a tu historial ni cambian tu nivel.</small></section>}
   <label className="exercisePositionFilter">Posición de los ejercicios<select aria-label="Posición de los ejercicios" value={position} onChange={event=>choosePreference({exercisePosition:event.target.value})}>{Object.entries(positions).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
   {level==='suave'&&['todas','sentado'].includes(position)&&<SeatedRoutine key={mode+'-'+position} profile={profile} onPreferencesChange={onPreferencesChange} onSave={onSaveSession} mode={mode} readinessStatus={advice.status}/>}
+  {level==='inicial'&&mode==='empezar'&&position==='todas'&&<BeginnerRoutine profile={profile} onPreferencesChange={onPreferencesChange} onSave={onSaveSession}/>}
   <div className="exerciseGuideIndex" role="group" aria-label="Accesos a las guías"><p role="status">{guides.length} {guides.length===1?'guía disponible':'guías disponibles'} · {levels[level].label} · {positions[position]}</p>{guides.length?<div>{guides.map(guide=><button type="button" key={guide.id} id={'exercise-choice-'+guide.id} aria-current={selectedGuide===guide.id?'true':undefined} aria-controls={'exercise-category-'+guide.category} onClick={()=>openGuide(guide)}>{guide.title} →</button>)}</div>:<><p>No hay guías para esta combinación. Puedes cambiar la posición o el nivel.</p><button type="button" onClick={()=>choosePreference({exercisePosition:'todas'})}>Ver todas las posiciones</button></>}</div>
   <div className="exercisePhotoGrid">{categories.map(category=><article key={category.id} className={'exercisePhotoCard'+(openCategories.includes(category.id)?' exercisePhotoCardOpen':'')}>
    <div className="exercisePhoto"><Image src={category.image} alt={category.alt} width={960} height={640} sizes="(max-width:600px) 100vw, (max-width:1000px) 50vw, 33vw" style={{objectFit:'contain'}}/><span>{String(category.number).padStart(2,'0')}</span></div>
