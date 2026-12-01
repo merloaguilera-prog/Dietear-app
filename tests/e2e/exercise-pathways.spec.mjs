@@ -37,6 +37,7 @@ test('direct guide access opens below its photograph, focuses instructions and s
  await root.locator('.exerciseGuideIndex').getByRole('button',{name:'Flexiones en la pared →',exact:true}).click();
  const guide=root.getByRole('region',{name:'Guía de Flexiones en la pared',exact:true});await expect(guide).toBeFocused();
  await expect(guide.getByRole('heading',{name:'Flexiones en la pared',exact:true})).toBeInViewport();
+ await expect(root.locator('.exerciseGuide')).toHaveCount(1);
  await testInfo.attach('guia-abierta',{body:await page.screenshot(),contentType:'image/png'});
  const reading=guide.getByRole('region',{name:'Lectura de Flexiones en la pared',exact:true});
  await reading.getByLabel('Velocidad de lectura de Flexiones en la pared',{exact:true}).selectOption('2');await closeHelp(page);await reading.getByRole('button',{name:'Escuchar',exact:true}).click();
@@ -77,4 +78,18 @@ test('empty filters can be reset and a new floor guide prepares a manual record 
  expect((await saved(page)).history.find(item=>item.type==='actividad').value).toBe(15);
  await page.getByRole('button',{name:'💎 Abrir mi informe semanal',exact:true}).click();
  await expect(page.getByRole('article',{name:'Actividad anotada del periodo',exact:true})).toContainText('15 min');
+});
+
+
+test('one chosen guide opens at a time and returning lets the user switch without recording activity',async({page},testInfo)=>{
+ await seed(page,{profile:{},history:[]});const root=gallery(page);
+ await root.locator('.exerciseGuideIndex').getByRole('button',{name:'Movilidad suave sentada →',exact:true}).click();
+ const first=root.getByRole('region',{name:'Guía de Movilidad suave sentada',exact:true});await expect(first).toBeFocused();await expect(root.locator('.exerciseGuide')).toHaveCount(1);
+ await expect(first.getByRole('heading',{name:'Movilidad suave sentada',exact:true})).toBeInViewport();
+ await testInfo.attach('primera-guia',{body:await page.screenshot(),contentType:'image/png'});
+ await first.getByRole('button',{name:'← Elegir otra guía',exact:true}).click();
+ const choice=root.locator('.exerciseGuideIndex').getByRole('button',{name:'Movilidad suave sentada →',exact:true});await expect(choice).toBeFocused();await expect(choice).toBeInViewport();
+ await root.locator('.exerciseGuideIndex').getByRole('button',{name:'Movilidad de tobillos sentada →',exact:true}).click();
+ await expect(root.getByRole('region',{name:'Guía de Movilidad de tobillos sentada',exact:true})).toBeFocused();await expect(root.locator('.exerciseGuide')).toHaveCount(1);
+ await expect(first).toHaveCount(0);expect((await saved(page)).history).toEqual([]);
 });
