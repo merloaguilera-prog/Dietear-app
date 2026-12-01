@@ -65,7 +65,7 @@ export default function SeatedRoutine({profile,onPreferencesChange,onSave,mode,r
  return <details className="seatedRoutine" onToggle={event=>{if(!event.currentTarget.open)send('pause');}}>
   <summary>Mi rutina sentada · movilidad suave</summary>
   <section aria-label="Rutina de movilidad sentada">
-   <p>Prepara tu silla, mueve hombros y tobillos, abre suavemente el pecho y termina con calma. Todos los movimientos se realizan sentado, sin bandas ni pesas.</p>
+   <p>Elige una sesión breve o combina hasta seis movimientos de hombros, pecho, tronco, cadera, rodillas y tobillos. Solo necesitas una silla estable, sin ruedas.</p>
    <p>Esta propuesta es general. Si necesitas rehabilitación o tienes restricciones de movimiento, sigue la pauta de tu profesional. Ante dolor o mareo, detente.</p>
    <fieldset disabled={session.status!=='idle'} className="seatedSettings"><legend>Elige tu sesión y tu ritmo</legend>
     <label>Sesión sentada<select value={routine} onChange={event=>setRoutine(event.target.value)}>{Object.entries(MOBILITY_ROUTINES).map(([id,title])=><option key={id} value={id}>{title}</option>)}</select></label>
