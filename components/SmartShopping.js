@@ -1,5 +1,7 @@
 "use client";
 import {useMemo} from "react";
+import {foodKey,quantity,shoppingQuantityLabel} from "../lib/pantry.mjs";
+import {shoppingBudget} from "../lib/shopping-budget.mjs";
 
 const norm=value=>String(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const AISLES=[
@@ -16,24 +18,19 @@ const aisleFor=name=>{
   const match=AISLES.find(([, ,words])=>words.some(word=>text.includes(word)));
   return match?match.slice(0,2):["Otros","🛒"];
 };
-const safeNumber=value=>{
-  const parsed=Number(String(value??"").replace(",","."));
-  return Number.isFinite(parsed)&&parsed>=0?parsed:0;
-};
-
-export default function SmartShopping({shopping,setShopping,fridge,profile,setProfile,flash}){
-  const budget=safeNumber(profile.shoppingBudget);
-  const total=useMemo(()=>shopping.reduce((sum,item)=>sum+safeNumber(item.estimatedPrice),0),[shopping]);
-  const pending=shopping.filter(item=>!item.done);
-  const inFridge=pending.filter(item=>item.inFridge||fridge.some(food=>norm(item.name||item.text).includes(norm(food.name))||norm(food.name).includes(norm(item.name||item.text))));
+export default function SmartShopping({shopping,view,setShopping,fridge,profile,setProfile,flash}){
+  const summary=shoppingBudget(view,profile.shoppingBudget);
+  const pending=view.filter(item=>!item.done&&!item.covered);
+  const covered=view.filter(item=>item.covered).length;
   const duplicates=useMemo(()=>{
     const counts={};
-    shopping.forEach(item=>{const key=norm(item.name||item.text);counts[key]=(counts[key]||0)+1;});
+    shopping.forEach(item=>{const key=foodKey(item.name||item.text);counts[key]=(counts[key]||0)+1;});
     return Object.values(counts).filter(count=>count>1).length;
   },[shopping]);
-
+  const money=value=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(value);
   function setPrice(index,value){
-    setShopping(list=>list.map((item,i)=>i===index?{...item,estimatedPrice:value}:item));
+    const current=view[index];
+    setShopping(list=>list.map((item,i)=>i===index?{...item,estimatedPrice:value,priceForQty:quantity(current.qty),priceForUnit:item.unit||''}:item));
   }
   function order(){
     const rank=name=>{
@@ -44,46 +41,33 @@ export default function SmartShopping({shopping,setShopping,fridge,profile,setPr
     setShopping(list=>[...list].sort((a,b)=>rank(a.name||a.text)-rank(b.name||b.text)||String(a.name||a.text).localeCompare(String(b.name||b.text),"es")));
     flash("🛒 Lista ordenada por pasillos");
   }
-  function removeFridgeItems(){
-    setShopping(list=>list.filter(item=>!inFridge.includes(item)));
-    flash("🧊 He retirado de la compra los productos que ya aparecen en Mi Nevera");
-  }
-
   if(!shopping.length)return null;
-
-  return <section aria-label="Resumen inteligente de la compra" style={{display:"grid",gap:14,margin:"18px 0"}}>
-    <div className="gentleResult">
+  return <section aria-label="Resumen inteligente de la compra" className="smartShopping">
+    <div className="gentleResult" role="region" aria-label="Presupuesto de la compra">
       <b>💶 Presupuesto de la compra</b>
-      <label>Presupuesto máximo (€)<input inputMode="decimal" value={profile.shoppingBudget||""} onChange={event=>setProfile(current=>({...current,shoppingBudget:event.target.value}))} placeholder="Ej.: 80"/></label>
-      <span>Estimación anotada: <b>{total.toFixed(2)} €</b>{budget>0?" de "+budget.toFixed(2)+" €":""}</span>
-      {budget>0&&total>budget&&<span role="alert">⚠️ La estimación supera el presupuesto en {(total-budget).toFixed(2)} €.</span>}
-      {budget>0&&total>0&&total<=budget&&<span>✅ Quedan aproximadamente {(budget-total).toFixed(2)} € de margen.</span>}
+      <label>Presupuesto máximo (€)<input inputMode="decimal" value={profile.shoppingBudget??""} onChange={event=>setProfile(current=>({...current,shoppingBudget:event.target.value}))} placeholder="Ej.: 80"/></label>
+      <span>{summary.complete?'Estimación completa: ':'Subtotal conocido: '}<b>{money(summary.total)}</b></span>
+      {summary.missing>0&&<span role="status">{summary.missing} precio(s) pendientes o por revisar. El total final y el margen aún no están calculados.</span>}
+      {summary.overBudget&&<span role="alert">La {summary.complete?'estimación':'parte conocida'} supera el presupuesto en {money(summary.total-summary.budget)}.</span>}
+      {summary.remaining!==null&&summary.remaining>=0&&<span>Margen estimado: {money(summary.remaining)}.</span>}
+      {profile.shoppingBudget!==''&&profile.shoppingBudget!=null&&summary.budget===null&&<span role="status">Revisa el presupuesto: escribe una cantidad válida en euros.</span>}
     </div>
-
-    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:10}}>
-      <article className="gentleResult"><b>🛒 {pending.length}</b><span>Pendientes</span></article>
-      <article className="gentleResult"><b>🧊 {inFridge.length}</b><span>Ya aparecen en nevera</span></article>
+    <div className="shoppingCounts">
+      <article className="gentleResult"><b>🛒 {pending.length}</b><span>Pendientes de compra</span></article>
+      <article className="gentleResult"><b>🧊 {covered}</b><span>Cubiertos en casa</span></article>
       <article className="gentleResult"><b>🔁 {duplicates}</b><span>Productos repetidos</span></article>
     </div>
-
     <div className="branchActions">
       <button type="button" onClick={order}>🧭 Ordenar por pasillos</button>
-      {inFridge.length>0&&<button type="button" onClick={removeFridgeItems}>🧊 Quitar lo que ya tengo</button>}
+      <button type="button" aria-pressed={profile.shoppingUsePantry===true} onClick={()=>{setProfile(current=>({...current,shoppingUsePantry:!current.shoppingUsePantry}));flash(profile.shoppingUsePantry?'Se muestran las cantidades completas del plan':'Se descuentan solo cantidades disponibles y compatibles')}}>🧊 Descontar cantidades de Mi Nevera</button>
     </div>
-
-    <details>
-      <summary>Añadir precios estimados</summary>
-      <div style={{display:"grid",gap:8,marginTop:12}}>
-        {shopping.map((item,index)=>{
-          const [aisle,icon]=aisleFor(item.name||item.text);
-          return <label key={index} style={{display:"grid",gridTemplateColumns:"minmax(120px,1fr) auto minmax(80px,110px)",gap:8,alignItems:"center"}}>
-            <span><b>{icon} {item.text||item.name}</b><small style={{display:"block"}}>{aisle} · {item.qty||1} {item.unit||"ud"}</small></span>
-            <span>Coste total</span>
-            <input aria-label={"Precio estimado de "+(item.text||item.name)} inputMode="decimal" value={item.estimatedPrice||""} onChange={event=>setPrice(index,event.target.value)} placeholder="0,00"/>
-          </label>;
-        })}
-      </div>
-    </details>
-    <small>Los precios son estimaciones introducidas por ti; pueden variar según tienda, formato y localidad.</small>
+    <small>{fridge.length?'Se conservan las cantidades del plan y los envases. El descuento se recalcula al cambiar existencias o fechas. No convierte gramos en mililitros ni sustituye productos distintos.':'Añade envases y cantidades en Mi Nevera para ajustar la compra.'}</small>
+    <details><summary>Añadir precios estimados</summary><div className="shoppingPrices">
+      {view.map((item,index)=>{
+        const [aisle,icon]=aisleFor(item.name||item.text);
+        return <label key={index} className="shoppingPriceRow"><span><b>{icon} {item.text||item.name}</b><small>{aisle} · {shoppingQuantityLabel(item)}</small>{item.priceNeedsReview&&<small>La cantidad ha cambiado: revisa el coste.</small>}</span><span>Coste total de compra (€)</span><input aria-label={"Precio estimado de "+(item.text||item.name)} inputMode="decimal" value={item.covered||item.priceNeedsReview?'':item.estimatedPrice??''} disabled={item.covered} onChange={event=>setPrice(index,event.target.value)} placeholder={item.covered?'Cubierto':'Pendiente'}/></label>;
+      })}
+    </div></details>
+    <small>Introduce el importe de los envases que necesitas comprar, también si comprar un envase deja sobrante. Los precios son estimaciones tuyas y pueden variar según tienda, formato y localidad.</small>
   </section>;
 }

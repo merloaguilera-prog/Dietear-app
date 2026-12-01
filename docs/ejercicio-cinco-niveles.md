@@ -1,5 +1,5 @@
 # DIETEAR · Ejercicio para todos — especificación v1
-Fecha: 2026-11-30. Estado: propuesta de implementación, NO funcionalidad desplegada.
+Fecha: 2026-11-30. Estado: plan de referencia con alcance implementado y pendientes detallados al final.
 
 ## Experiencia
 Entrada desde Actividad > Elegir entrenamiento. Tres preguntas opcionales: objetivo, experiencia y adaptaciones de movilidad. Nunca deducir capacidad solo de la edad. Cambiar nivel manualmente en cualquier momento; guardar preferencias y progreso por perfil.
@@ -38,3 +38,40 @@ Duración y días editables; calentamiento, bloque principal, vuelta a la calma;
 - Las marcas de oposiciones incluyen organismo, convocatoria, fecha y URL oficial.
 - No se afirma que una conexión wearable existe hasta verificar permisos, sincronización y errores.
 - No se activa cobro ni publicación sin validación.
+
+## Implementación de este bloque · 30/11/2026
+
+Este bloque incorpora los selectores, filtros y contenido educativo. El plan
+anterior sigue describiendo el objetivo completo; los puntos pendientes no se
+presentan como funciones disponibles.
+
+| Entregable | Alcance del código de este bloque |
+| --- | --- |
+| Cinco recorridos | Movilidad suave, inicial, intermedio, avanzado y oposiciones; IDs antiguos conservados. Oposiciones es un itinerario y no una intensidad superior. |
+| Empezar / Mantener / Mejorar | Orientaciones distintas. Mejorar pide esfuerzo, fatiga y dolor/mareo, sin aumentar cargas ni cambiar nivel automáticamente. Respuestas temporales, sin registro de salud. |
+| Catálogo y adaptaciones | Doce guías, material, objetivo, tres pasos o más, práctica/descanso y alternativas. Filtros de posición; sin resultados ofrece volver a todas. Acceso directo enfoca la guía bajo su fotografía. |
+| Planificador semanal | Pendiente; no hay rutina completa ni carga individualizada. |
+| Cronómetro y descansos | Pendiente; no se infiere una duración a partir de abrir o leer una guía. |
+| Guías visuales | Se conservan ocho fotos locales diferentes con créditos. Representan categorías; las posturas y vídeos específicos siguen pendientes. |
+| Narración | Resumen y pasos con ×1/×2/×3. Cerrar la ficha, cambiar filtros o navegar detiene la lectura. Preferencia compartida con las demás lecturas. |
+| Historial y gráficas | Registro manual explícito existente, enlazado al informe semanal. Seleccionar recorrido o guía no crea actividad. Preferencias persistentes en el perfil local; no es una cuenta ni aislamiento familiar. |
+| Oposiciones oficiales | Pendiente selección y contraste de cada convocatoria. No se incluyen baremos, marcas, pruebas máximas ni garantía de aptitud. |
+| Verificación | Unitarias, compilación y recorridos de navegador en escritorio/tamaño Android. Resultados concretos en el PR; no equivale a instalación desde Play ni a validación clínica. |
+
+Las cantidades breves sugeridas son una orientación educativa que puede reducirse,
+no una prescripción por edad o diagnóstico. Las alternativas y el filtro de
+posición no garantizan aptitud individual. La pauta de un profesional prevalece.
+Las guías de avanzado cubren técnica y recuperación, no entrenamientos avanzados
+completos. No hay cambios en cobros, permisos de dispositivos ni conexiones.
+
+Referencias consultadas el **30 de noviembre de 2026**: redacción propia basada
+en recursos educativos. Las instituciones no avalan DIETEAR. No se reutilizan
+sus fotografías, vídeos ni programas de rehabilitación personalizados.
+
+- NHS: [ejercicio sentado](https://www.nhs.uk/live-well/exercise/sitting-exercises/),
+  [fuerza](https://www.nhs.uk/live-well/exercise/strength-exercises/),
+  [equilibrio](https://www.nhs.uk/live-well/exercise/balance-exercises/) y
+  [caminar](https://www.nhs.uk/live-well/exercise/walking-for-health/).
+- Cambridge University Hospitals: [estabilidad y puente básico](https://www.cuh.nhs.uk/patient-information/general-stability-exercises1/).
+- NCHPAD: [ejercicios de fuerza con bandas](https://www.nchpad.org/resources/strengthening-exercises-with-weights-and-elastic-resistance-bands/).
+- Mayo Clinic: [postura de la montaña](https://www.mayoclinic.org/healthy-lifestyle/stress-management/multimedia/mountain-pose/vid-20453579).
