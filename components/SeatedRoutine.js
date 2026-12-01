@@ -86,7 +86,7 @@ export default function SeatedRoutine({profile,onPreferencesChange,onSave,mode,r
    <p>Elige una sesión breve o combina hasta seis movimientos de hombros, pecho, tronco, cadera, rodillas y tobillos. Solo necesitas una silla estable, sin ruedas.</p>
    <p>Esta propuesta es general. Si necesitas rehabilitación o tienes restricciones de movimiento, sigue la pauta de tu profesional. Ante dolor o mareo, detente.</p>
    <fieldset disabled={session.status!=='idle'} className="seatedSettings"><legend>Elige tu sesión y tu ritmo</legend>
-    <label>Sesión sentada<select value={routine} onChange={event=>setRoutine(event.target.value)}>{Object.entries(MOBILITY_ROUTINES).map(([id,title])=><option key={id} value={id}>{title}</option>)}</select></label>
+    <label>Sesión sentada<select aria-label="Sesión sentada" value={routine} onChange={event=>setRoutine(event.target.value)}>{Object.entries(MOBILITY_ROUTINES).map(([id,title])=><option key={id} value={id}>{title}</option>)}</select></label>
     <label>Repeticiones por movimiento<select aria-label="Repeticiones por movimiento" value={plan.repetitions} onChange={event=>change({repetitions:Number(event.target.value)})}>{MOBILITY_REPETITIONS.map(value=><option key={value} value={value}>{value}{value===1?' · la opción más suave':''}</option>)}</select></label>
     <label>Descanso entre movimientos<select aria-label="Descanso entre movimientos" value={plan.restSeconds} onChange={event=>change({restSeconds:Number(event.target.value)})}>{MOBILITY_RESTS.map(value=><option key={value} value={value}>{value} segundos</option>)}</select></label>
     <p>Empieza por pocas repeticiones. Puedes reducir el recorrido, omitir un movimiento o descansar más. Aumenta una sola cosa cuando la práctica te resulte cómoda.</p>
