@@ -64,6 +64,40 @@ posición no garantizan aptitud individual. La pauta de un profesional prevalece
 Las guías de avanzado cubren técnica y recuperación, no entrenamientos avanzados
 completos. No hay cambios en cobros, permisos de dispositivos ni conexiones.
 
+## Primer bloque de rutinas · 01/12/2026
+
+Orden solicitado: empezar por la menor exigencia y avanzar después. En movilidad
+suave se incorpora «Mi rutina sentada»: preparación, hombros, tobillos, apertura
+del pecho y vuelta a la calma. La secuencia no requiere ponerse de pie, bajar al
+suelo, pesas ni bandas. Las fotografías existentes siguen siendo de categoría.
+
+- Repeticiones de 1 a 5 y pausas de 30, 45, 60, 90 o 120 segundos; valores
+  iniciales de 2 repeticiones y 60 segundos de descanso. Se eligen manualmente.
+- Preferencias semanales de días, conservadas con la configuración en el perfil
+  local. Elegir días no crea sesiones realizadas ni recordatorios.
+- Avance por confirmación, pausa/reanudación y posibilidad de terminar antes.
+  El descanso permite sumar 30 segundos; llegar a cero no inicia otro ejercicio.
+  Pasar a segundo plano o cerrar la rutina la pausa; cambiar nivel, modo o filtro
+  cierra la sesión en curso sin guardarla.
+- Lectura de cada movimiento a ×1/×2/×3. Pausar o cerrar detiene la lectura.
+  En «Mejorar» no se inicia ni reanuda sin revisar las tres respuestas; dolor,
+  mareo o fatiga alta impiden continuar desde ese modo. No se guardan respuestas.
+- Al terminar, guardar exige introducir y confirmar los minutos realmente
+  realizados, sin descansos. Admite coma decimal y evita un segundo guardado de
+  la misma sesión. El registro alimenta el historial, objetivo diario e informe
+  semanal. El cronómetro de pausas no se convierte en actividad.
+
+La secuencia y las cantidades son una propuesta editorial general, no un programa
+de rehabilitación ni una pauta del NHS. Se conservaron las guías existentes y se
+contrastó la referencia de ejercicio sentado del NHS el 01/12/2026. La progresión
+se mantiene voluntaria, sin cambios automáticos. Si una persona necesita
+adaptaciones clínicas, prevalece la pauta de su profesional.
+
+Este bloque no completa rutinas iniciales, intermedias, avanzadas ni preparación
+de convocatorias: son los siguientes pasos, en ese orden. No modifica cobros,
+conexiones, permisos ni el binario de Google Play. Las verificaciones concretas
+se registran en el PR correspondiente; el tamaño móvil no acredita hardware real.
+
 Referencias consultadas el **30 de noviembre de 2026**: redacción propia basada
 en recursos educativos. Las instituciones no avalan DIETEAR. No se reutilizan
 sus fotografías, vídeos ni programas de rehabilitación personalizados.
