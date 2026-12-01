@@ -6,6 +6,8 @@ for (const [routine, expected] of Object.entries({
  completa:['movilidad-sentada','tobillos-sentada','apertura-pecho'],
  superior:['movilidad-sentada','apertura-pecho'],
  tobillos:['tobillos-sentada'],
+ piernas:['tobillos-sentada','talones-sentada','rodilla-sentada','marcha-cadera'],
+ variada:['movilidad-sentada','tobillos-sentada','rodilla-sentada','marcha-cadera','giro-sentado','apertura-pecho'],
 })) {
  test(MOBILITY_ROUTINES[routine]+' conserva las pausas y finaliza en el último paso',()=>{
   const stages=seatedRoutine({},routine);
