@@ -85,3 +85,19 @@ test('improving requires reviewing readiness and leaving the selected level neve
  await page.getByRole('button',{name:'Inicial',exact:true}).click();await expect(routine(page)).toHaveCount(0);
  expect((await saved(page)).history).toEqual([]);expect((await saved(page)).profile.exerciseLevel).toBe('inicial');
 });
+
+test('a complete seated routine includes recovery and leaves recording voluntary',async({page})=>{
+ await seed(page);const root=routine(page);
+ await root.getByRole('button',{name:'Comenzar mi rutina sentada',exact:true}).click();
+ await root.getByRole('button',{name:'Estoy preparado/a',exact:true}).click();
+ for(const name of ['Movilidad suave sentada','Movilidad de tobillos sentada','Apertura suave del pecho']){
+  await expect(root.getByRole('heading',{name,exact:true})).toBeFocused();
+  await root.getByRole('button',{name:'Pasar al descanso',exact:true}).click();
+  await root.getByRole('button',{name:'Continuar cuando esté preparado/a',exact:true}).click();
+ }
+ await expect(root.getByRole('heading',{name:'Termina con calma',exact:true})).toBeFocused();
+ await root.getByRole('button',{name:'Completar rutina',exact:true}).click();
+ await expect(root.getByRole('heading',{name:'Has terminado por hoy',exact:true})).toBeFocused();
+ await expect(root.getByLabel('Minutos realizados',{exact:true})).toHaveValue('');
+ expect((await saved(page)).history).toEqual([]);expect((await saved(page)).profile.exerciseLevel||'suave').toBe('suave');
+});
