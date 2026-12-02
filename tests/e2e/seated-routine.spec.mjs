@@ -132,3 +132,26 @@ test('ankle-only routine shows the matching demonstration and completes independ
  await expect(root.getByRole('heading',{name:'Has terminado por hoy'})).toBeVisible();
  expect((await saved(page)).history).toEqual([]);
 });
+
+test('six-movement mobility session shows a guide at every stage and saves only confirmed minutes',async({page})=>{
+ await seed(page);
+ const root=routine(page);
+ await root.getByLabel('Sesión sentada',{exact:true}).selectOption('variada');
+ await closeHelp(page);
+ await root.getByRole('button',{name:'Comenzar mi rutina sentada',exact:true}).click();
+ await root.getByRole('button',{name:'Estoy preparado/a',exact:true}).click();
+ for(const movement of ['hombros','tobillos','extensión de rodilla','marcha sentada','giro del tronco','apertura del pecho']){
+  await expect(root.getByRole('img')).toHaveCount(1);
+  await expect(root.getByRole('button',{name:'Cargar vídeo de '+movement+' (YouTube)',exact:true})).toBeVisible();
+  await root.getByRole('button',{name:'Pasar al descanso',exact:true}).click();
+  await root.getByRole('button',{name:'Continuar cuando esté preparado/a',exact:true}).click();
+ }
+ await root.getByRole('button',{name:'Completar rutina',exact:true}).click();
+ expect((await saved(page)).history).toEqual([]);
+ await root.getByLabel('Minutos realizados',{exact:true}).fill('4,5');
+ await closeHelp(page);
+ await root.getByRole('button',{name:'Guardar minutos realizados',exact:true}).click();
+ await expect.poll(async()=>(await saved(page)).history).toMatchObject([{type:'actividad',value:4.5}]);
+ await page.reload();
+ await expect.poll(async()=>(await saved(page)).history).toMatchObject([{type:'actividad',value:4.5}]);
+});
