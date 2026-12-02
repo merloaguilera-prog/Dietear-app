@@ -3,13 +3,15 @@
 import {useEffect, useRef, useState} from 'react';
 import ReadingControls from './ReadingControls';
 import {advanceBeginnerSession, beginnerSessionView, createBeginnerSession} from '../lib/exercise-beginner-view.mjs';
+import {BEGINNER_PLANS} from '../lib/exercise-beginner-catalogue.mjs';
 import {mobilityMinutes} from '../lib/seated-routine.mjs';
 
-const planId = 'inicial-empezar-1';
+const startingPlans = BEGINNER_PLANS.filter(plan => plan.mode === 'empezar');
+const planNames = ['Movimiento general','Equilibrio y coordinación','Movilidad y fuerza con apoyo'];
 const stages = ['Calentamiento', 'Bloque principal', 'Bloque principal', 'Bloque principal', 'Vuelta a la calma'];
 
 export default function BeginnerRoutine({profile, onPreferencesChange, onSave}) {
-  const [session, setSession] = useState(() => createBeginnerSession(planId));
+  const [session, setSession] = useState(() => createBeginnerSession(startingPlans[0].id));
   const [rest, setRest] = useState(0);
   const [paused, setPaused] = useState(false);
   const [minutes, setMinutes] = useState('');
@@ -37,7 +39,7 @@ export default function BeginnerRoutine({profile, onPreferencesChange, onSave}) 
   }
 
   function reset() {
-    setSession(createBeginnerSession(planId));
+    setSession(createBeginnerSession(session.planId, {restSeconds:view.restSeconds, repetitions:view.repetitions}));
     setPaused(false);
     setRest(0);
     setMinutes('');
@@ -65,13 +67,17 @@ export default function BeginnerRoutine({profile, onPreferencesChange, onSave}) 
     <section aria-label="Primera rutina de principiante">
       <p>Prepara una silla estable, una pared y espacio para dar unos pasos. Si notas dolor o mareo, detente.</p>
       {view.controls.canStart && <>
+        <label>Sesión de principiante <select aria-label="Sesión de principiante" value={session.planId}
+          onChange={event => setSession(createBeginnerSession(event.target.value, {restSeconds:view.restSeconds, repetitions:view.repetitions}))}>
+          {startingPlans.map((plan,index)=><option key={plan.id} value={plan.id}>{planNames[index]}</option>)}
+        </select></label>
         <ol className="seatedOutline">
           {session.exercises.map((item, index) => <li key={item.id}>
             <b>{item.title}</b><span>{stages[index]}</span>
           </li>)}
         </ol>
         <label>Descanso entre pasos <select value={view.restSeconds} onChange={event => {
-          setSession(createBeginnerSession(planId, {restSeconds: Number(event.target.value)}));
+          setSession(createBeginnerSession(session.planId, {restSeconds: Number(event.target.value), repetitions:view.repetitions}));
         }}>
           {[30, 60, 90, 120].map(seconds => <option key={seconds} value={seconds}>{seconds} segundos</option>)}
         </select></label>
