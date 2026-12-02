@@ -147,6 +147,8 @@ test('six-movement mobility session shows a guide at every stage and saves only 
   await root.getByRole('button',{name:'Continuar cuando esté preparado/a',exact:true}).click();
  }
  await root.getByRole('button',{name:'Completar rutina',exact:true}).click();
+ await expect(root.getByRole('heading',{name:'Has terminado por hoy',exact:true})).toBeVisible();
+ await expect(root.locator('iframe')).toHaveCount(0);
  expect((await saved(page)).history).toEqual([]);
  await root.getByLabel('Minutos realizados',{exact:true}).fill('4,5');
  await closeHelp(page);
