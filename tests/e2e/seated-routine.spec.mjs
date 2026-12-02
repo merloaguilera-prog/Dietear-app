@@ -116,6 +116,12 @@ test('ankle-only routine shows the matching demonstration and completes independ
  await page.route('https://www.youtube-nocookie.com/**',route=>route.fulfill({body:'Video fixture'}));
  await root.getByRole('button',{name:'Cargar vídeo de tobillos (YouTube)',exact:true}).click();
  await expect(player).toHaveAttribute('src',/embed\/bAsTJg24gck\?start=710$/);
+ await root.getByRole('button',{name:'Pausar rutina',exact:true}).click();
+ await expect(player).toHaveCount(0);
+ await root.getByRole('button',{name:'Reanudar rutina',exact:true}).click();
+ await expect(player).toHaveCount(0);
+ await root.getByRole('button',{name:'Cargar vídeo de tobillos (YouTube)',exact:true}).click();
+ await expect(player).toHaveCount(1);
 
  await root.getByRole('button',{name:'Pasar al descanso',exact:true}).click();
  await expect(player).toHaveCount(0);
