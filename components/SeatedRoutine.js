@@ -99,8 +99,8 @@ export default function SeatedRoutine({profile,onPreferencesChange,onSave,mode,r
     <h3 ref={stageHeading} tabIndex={-1}>{session.phase==='rest'?'Descansa a tu ritmo':stage.title}</h3>
     {session.phase==='rest'?<><p className="seatedClock" role="timer" aria-label="Descanso restante">{Math.ceil(session.restMs/1000)} s</p><p>{session.restMs?'Puedes prolongar esta pausa si lo necesitas.':'El descanso previsto ha terminado. Continúa solo cuando te encuentres preparado/a.'}</p><p>Después: {stages[session.step+1].title}.</p></>:<><p><b>{stage.amount}</b></p><ol>{stage.steps.map(step=><li key={step}>{step}</li>)}</ol>{stage.adaptations&&<p><b>Más suave:</b> {stage.adaptations.join(' ')}</p>}
      <SeatedMovementDiagram movementId={stage.id}/>
-     {session.status==='running'&&<SeatedDemonstration key={stage.id} movementId={stage.id}/>}
-     {session.status==='running'&&<ReadingControls key={stage.id} title={'rutina sentada: '+stage.title} summary={`${stage.title}. ${stage.amount}. ${stage.adaptations?.join(' ')||''}`} steps={stage.steps} preferredRate={profile.readingRate} onRateChange={readingRate=>onPreferencesChange?.({readingRate})}/>}
+     {session.status==='running'&&<SeatedDemonstration key={`video-${stage.id}`} movementId={stage.id}/>}
+     {session.status==='running'&&<ReadingControls key={`reading-${stage.id}`} title={'rutina sentada: '+stage.title} summary={`${stage.title}. ${stage.amount}. ${stage.adaptations?.join(' ')||''}`} steps={stage.steps} preferredRate={profile.readingRate} onRateChange={readingRate=>onPreferencesChange?.({readingRate})}/>}
      {stage.source&&<small>Referencia: <a href={EXERCISE_SOURCES[stage.source].url} target="_blank" rel="noreferrer">{EXERCISE_SOURCES[stage.source].name}</a>.</small>}
     </>}
     {session.status==='paused'&&<p role="status">Rutina en pausa. Retómala cuando quieras.</p>}
