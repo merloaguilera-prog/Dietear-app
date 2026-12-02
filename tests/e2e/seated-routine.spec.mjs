@@ -111,6 +111,7 @@ test('ankle-only routine shows the matching demonstration and completes independ
  await root.getByRole('button',{name:'Estoy preparado/a',exact:true}).click();
  await expect(root.getByRole('heading',{name:'Movilidad de tobillos sentada'})).toBeVisible();
  await expect(root.getByRole('link',{name:/Ver vídeo de tobillos/})).toHaveAttribute('href',/t=710s$/);
+ await expect(root.getByRole('img',{name:'Punta del pie hacia arriba y hacia abajo'})).toBeVisible();
  const player=root.locator('iframe[title="Vídeo de tobillos"]');
  await expect(player).toHaveCount(0);
  await page.route('https://www.youtube-nocookie.com/**',route=>route.fulfill({body:'Video fixture'}));
