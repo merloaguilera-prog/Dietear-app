@@ -90,7 +90,7 @@ test('a complete seated routine includes recovery and leaves recording voluntary
  await seed(page);const root=routine(page);
  await root.getByRole('button',{name:'Comenzar mi rutina sentada',exact:true}).click();
  await root.getByRole('button',{name:'Estoy preparado/a',exact:true}).click();
- for(const name of ['Movilidad suave sentada','Movilidad de tobillos sentada','Apertura suave del pecho']){
+ for(const name of ['Movilidad suave sentada','Movilidad de tobillos sentada','Extensión suave de rodilla sentada','Marcha suave en silla','Apertura suave del pecho']){
   await expect(root.getByRole('heading',{name,exact:true})).toBeFocused();
   await root.getByRole('button',{name:'Pasar al descanso',exact:true}).click();
   await root.getByRole('button',{name:'Continuar cuando esté preparado/a',exact:true}).click();

@@ -6,8 +6,8 @@ import {sanitizeSavedState} from '../lib/state-validation.js';
 import {exerciseCategories} from '../lib/exercise-catalog.js';
 
 test('expanded guides cover every category with unique IDs, instructions, alternatives and primary references',()=>{
- assert.equal(EXERCISE_GUIDES.length,12);
- assert.equal(new Set(EXERCISE_GUIDES.map(guide=>guide.id)).size,12);
+ assert.equal(EXERCISE_GUIDES.length,14);
+ assert.equal(new Set(EXERCISE_GUIDES.map(guide=>guide.id)).size,EXERCISE_GUIDES.length);
  for(const category of exerciseCategories)assert.ok(EXERCISE_GUIDES.some(guide=>guide.category===category.id),category.id);
  for(const guide of EXERCISE_GUIDES){
   assert.ok(guide.steps.length>=3);assert.ok(guide.adaptations.length);assert.ok(guide.practice);assert.ok(guide.equipment);assert.ok(guide.goal);
