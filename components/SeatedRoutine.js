@@ -25,6 +25,7 @@ function SeatedDemonstration({movementId}) {
  const {name,video,seconds,photos}=demonstration;
  return <aside aria-label={`Demostración de ${name}`}>
   <p>La demostración puede mostrar una variante sentada. Mantén el recorrido y el ritmo indicados en DIETEAR.</p>
+    <p><a href={`https://www.youtube.com/watch?v=${video}&t=${seconds}s`} target="_blank" rel="noreferrer">Ver vídeo de {name} (abre otra página)</a></p>
   <button type="button" aria-expanded={showVideo} onClick={()=>setShowVideo(value=>!value)}>
    {showVideo?'Cerrar reproductor':`Cargar vídeo de ${name} (YouTube)`}
   </button>
@@ -36,7 +37,6 @@ function SeatedDemonstration({movementId}) {
    allowFullScreen
   />}
   <ul>
-   <li><a href={`https://www.youtube.com/watch?v=${video}&t=${seconds}s`} target="_blank" rel="noreferrer">Ver vídeo de {name} (abre otra página)</a></li>
    {photos&&<li><a href={photos} target="_blank" rel="noreferrer">Ver guía con fotos (en inglés, abre otra página)</a></li>}
   </ul>
  </aside>;
