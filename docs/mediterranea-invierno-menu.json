@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "diet": "mediterranea",
+  "season": "invierno",
+  "days": [
+    {
+      "day": 1,
+      "meals": [
+        {
+          "id": "med-inv-1-desayuno",
+          "slot": "desayuno",
+          "name": "Tostada integral con tomate y AOVE"
+        },
+        {
+          "id": "med-inv-1-mediaManana",
+          "slot": "mediaManana",
+          "name": "Mandarina y nueces"
+        },
+        {
+          "id": "med-inv-1-almuerzo",
+          "slot": "almuerzo",
+          "name": "Lentejas con verduras"
+        },
+        {
+          "id": "med-inv-1-merienda",
+          "slot": "merienda",
+          "name": "Yogur natural y pera"
+        },
+        {
+          "id": "med-inv-1-cena",
+          "slot": "cena",
+          "name": "Merluza al horno con patata y brócoli"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "meals": [
+        {
+          "id": "med-inv-2-desayuno",
+          "slot": "desayuno",
+          "name": "Avena con leche y manzana"
+        },
+        {
+          "id": "med-inv-2-mediaManana",
+          "slot": "mediaManana",
+          "name": "Kiwi y almendras"
+        },
+        {
+          "id": "med-inv-2-almuerzo",
+          "slot": "almuerzo",
+          "name": "Pollo al limón con arroz integral y judías verdes"
+        },
+        {
+          "id": "med-inv-2-merienda",
+          "slot": "merienda",
+          "name": "Pan integral con queso fresco"
+        },
+        {
+          "id": "med-inv-2-cena",
+          "slot": "cena",
+          "name": "Crema de calabaza y tortilla de espinacas"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "meals": [
+        {
+          "id": "med-inv-3-desayuno",
+          "slot": "desayuno",
+          "name": "Yogur con avena y frutos rojos"
+        },
+        {
+          "id": "med-inv-3-mediaManana",
+          "slot": "mediaManana",
+          "name": "Pera y avellanas"
+        },
+        {
+          "id": "med-inv-3-almuerzo",
+          "slot": "almuerzo",
+          "name": "Garbanzos con espinacas"
+        },
+        {
+          "id": "med-inv-3-merienda",
+          "slot": "merienda",
+          "name": "Mandarina y yogur"
+        },
+        {
+          "id": "med-inv-3-cena",
+          "slot": "cena",
+          "name": "Sardinas a la plancha con ensalada templada"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "meals": [
+        {
+          "id": "med-inv-4-desayuno",
+          "slot": "desayuno",
+          "name": "Tostada integral con aguacate y huevo"
+        },
+        {
+          "id": "med-inv-4-mediaManana",
+          "slot": "mediaManana",
+          "name": "Manzana"
+        },
+        {
+          "id": "med-inv-4-almuerzo",
+          "slot": "almuerzo",
+          "name": "Pavo guisado con setas y patata"
+        },
+        {
+          "id": "med-inv-4-merienda",
+          "slot": "merienda",
+          "name": "Queso fresco y fruta"
+        },
+        {
+          "id": "med-inv-4-cena",
+          "slot": "cena",
+          "name": "Sopa de verduras con alubias blancas"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "meals": [
+        {
+          "id": "med-inv-5-desayuno",
+          "slot": "desayuno",
+          "name": "Gachas de avena con pera y canela"
+        },
+        {
+          "id": "med-inv-5-mediaManana",
+          "slot": "mediaManana",
+          "name": "Naranja y nueces"
+        },
+        {
+          "id": "med-inv-5-almuerzo",
+          "slot": "almuerzo",
+          "name": "Arroz integral con verduras y bacalao"
+        },
+        {
+          "id": "med-inv-5-merienda",
+          "slot": "merienda",
+          "name": "Yogur y kiwi"
+        },
+        {
+          "id": "med-inv-5-cena",
+          "slot": "cena",
+          "name": "Revuelto de champiñones con ensalada"
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "meals": [
+        {
+          "id": "med-inv-6-desayuno",
+          "slot": "desayuno",
+          "name": "Pan integral con tomate y queso fresco"
+        },
+        {
+          "id": "med-inv-6-mediaManana",
+          "slot": "mediaManana",
+          "name": "Plátano pequeño"
+        },
+        {
+          "id": "med-inv-6-almuerzo",
+          "slot": "almuerzo",
+          "name": "Estofado de ternera magra con zanahoria y guisantes"
+        },
+        {
+          "id": "med-inv-6-merienda",
+          "slot": "merienda",
+          "name": "Mandarina y almendras"
+        },
+        {
+          "id": "med-inv-6-cena",
+          "slot": "cena",
+          "name": "Dorada al papillote con verduras"
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "meals": [
+        {
+          "id": "med-inv-7-desayuno",
+          "slot": "desayuno",
+          "name": "Yogur natural con fruta y semillas"
+        },
+        {
+          "id": "med-inv-7-mediaManana",
+          "slot": "mediaManana",
+          "name": "Pera"
+        },
+        {
+          "id": "med-inv-7-almuerzo",
+          "slot": "almuerzo",
+          "name": "Alubias pintas estofadas con verduras"
+        },
+        {
+          "id": "med-inv-7-merienda",
+          "slot": "merienda",
+          "name": "Tostada con hummus"
+        },
+        {
+          "id": "med-inv-7-cena",
+          "slot": "cena",
+          "name": "Pechuga de pollo con coliflor asada"
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "meals": [
+        {
+          "id": "med-inv-8-desayuno",
+          "slot": "desayuno",
+          "name": "Tostada integral con AOVE y naranja"
+        },
+        {
+          "id": "med-inv-8-mediaManana",
+          "slot": "mediaManana",
+          "name": "Nueces y kiwi"
+        },
+        {
+          "id": "med-inv-8-almuerzo",
+          "slot": "almuerzo",
+          "name": "Pasta integral con tomate casero y atún"
+        },
+        {
+          "id": "med-inv-8-merienda",
+          "slot": "merienda",
+          "name": "Yogur y manzana"
+        },
+        {
+          "id": "med-inv-8-cena",
+          "slot": "cena",
+          "name": "Crema de puerro y salmón al horno"
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "meals": [
+        {
+          "id": "med-inv-9-desayuno",
+          "slot": "desayuno",
+          "name": "Avena con yogur y plátano"
+        },
+        {
+          "id": "med-inv-9-mediaManana",
+          "slot": "mediaManana",
+          "name": "Mandarina"
+        },
+        {
+          "id": "med-inv-9-almuerzo",
+          "slot": "almuerzo",
+          "name": "Cuscús integral con garbanzos y verduras"
+        },
+        {
+          "id": "med-inv-9-merienda",
+          "slot": "merienda",
+          "name": "Queso fresco y pera"
+        },
+        {
+          "id": "med-inv-9-cena",
+          "slot": "cena",
+          "name": "Tortilla de calabacín con ensalada"
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "meals": [
+        {
+          "id": "med-inv-10-desayuno",
+          "slot": "desayuno",
+          "name": "Pan integral con huevo y tomate"
+        },
+        {
+          "id": "med-inv-10-mediaManana",
+          "slot": "mediaManana",
+          "name": "Manzana y almendras"
+        },
+        {
+          "id": "med-inv-10-almuerzo",
+          "slot": "almuerzo",
+          "name": "Potaje de judías blancas con acelgas"
+        },
+        {
+          "id": "med-inv-10-merienda",
+          "slot": "merienda",
+          "name": "Yogur y naranja"
+        },
+        {
+          "id": "med-inv-10-cena",
+          "slot": "cena",
+          "name": "Lubina al horno con boniato"
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "meals": [
+        {
+          "id": "med-inv-11-desayuno",
+          "slot": "desayuno",
+          "name": "Yogur natural con avena y manzana"
+        },
+        {
+          "id": "med-inv-11-mediaManana",
+          "slot": "mediaManana",
+          "name": "Kiwi y nueces"
+        },
+        {
+          "id": "med-inv-11-almuerzo",
+          "slot": "almuerzo",
+          "name": "Pollo guisado con alcachofas y arroz"
+        },
+        {
+          "id": "med-inv-11-merienda",
+          "slot": "merienda",
+          "name": "Pan integral con requesón"
+        },
+        {
+          "id": "med-inv-11-cena",
+          "slot": "cena",
+          "name": "Berenjena rellena de verduras y lentejas"
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "meals": [
+        {
+          "id": "med-inv-12-desayuno",
+          "slot": "desayuno",
+          "name": "Tostada integral con queso fresco y pera"
+        },
+        {
+          "id": "med-inv-12-mediaManana",
+          "slot": "mediaManana",
+          "name": "Mandarina y avellanas"
+        },
+        {
+          "id": "med-inv-12-almuerzo",
+          "slot": "almuerzo",
+          "name": "Paella de verduras y marisco"
+        },
+        {
+          "id": "med-inv-12-merienda",
+          "slot": "merienda",
+          "name": "Yogur y fruta"
+        },
+        {
+          "id": "med-inv-12-cena",
+          "slot": "cena",
+          "name": "Crema de zanahoria y caballa con patata cocida"
+        }
+      ]
+    }
+  ]
+}
