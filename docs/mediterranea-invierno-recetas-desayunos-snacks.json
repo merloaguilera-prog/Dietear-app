@@ -193,7 +193,7 @@
       "minutes": 12,
       "allergens": [
         "gluten",
-        "huevo"
+        "huevos"
       ],
       "allergenStatus": "ingredient-based-pending-review",
       "nutrition": null,
@@ -534,7 +534,7 @@
       "minutes": 12,
       "allergens": [
         "gluten",
-        "huevo"
+        "huevos"
       ],
       "allergenStatus": "ingredient-based-pending-review",
       "nutrition": null,
