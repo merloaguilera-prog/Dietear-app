@@ -1,6 +1,6 @@
 {
   "status": "draft",
-  "note": "Raciones orientativas para adultos, no prescripción. Pendientes revisión nutricional, alérgenos, fotos y cálculo documentado.",
+  "note": "Raciones orientativas para adultos. Alérgenos preliminares por ingredientes; pendientes revisión, nutrición documentada y fotos.",
   "recipes": [
     {
       "id": "med-inv-1-almuerzo",
@@ -18,7 +18,10 @@
       "minutes": 40,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-1-cena",
@@ -35,7 +38,12 @@
       "minutes": 35,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-2-almuerzo",
@@ -53,7 +61,10 @@
       "minutes": 40,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-2-cena",
@@ -72,7 +83,12 @@
       "minutes": 30,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [
+        "huevos"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-3-almuerzo",
@@ -90,7 +106,10 @@
       "minutes": 20,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-3-cena",
@@ -108,7 +127,12 @@
       "minutes": 30,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-4-almuerzo",
@@ -126,7 +150,10 @@
       "minutes": 35,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-4-cena",
@@ -144,7 +171,10 @@
       "minutes": 30,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-5-almuerzo",
@@ -162,7 +192,12 @@
       "minutes": 45,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-5-cena",
@@ -181,7 +216,13 @@
       "minutes": 20,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [
+        "huevos",
+        "gluten"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-6-almuerzo",
@@ -200,7 +241,10 @@
       "minutes": 60,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-6-cena",
@@ -218,7 +262,12 @@
       "minutes": 35,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-7-almuerzo",
@@ -236,7 +285,10 @@
       "minutes": 25,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-7-cena",
@@ -253,7 +305,10 @@
       "minutes": 35,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-8-almuerzo",
@@ -271,7 +326,13 @@
       "minutes": 25,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [
+        "gluten",
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-8-cena",
@@ -288,7 +349,12 @@
       "minutes": 30,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-9-almuerzo",
@@ -306,7 +372,12 @@
       "minutes": 20,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [
+        "gluten"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-9-cena",
@@ -325,7 +396,13 @@
       "minutes": 25,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [
+        "huevos",
+        "gluten"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-10-almuerzo",
@@ -343,7 +420,10 @@
       "minutes": 30,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-10-cena",
@@ -360,7 +440,12 @@
       "minutes": 40,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-11-almuerzo",
@@ -378,7 +463,10 @@
       "minutes": 40,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-11-cena",
@@ -396,7 +484,10 @@
       "minutes": 45,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-12-almuerzo",
@@ -415,7 +506,13 @@
       "minutes": 35,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [
+        "crustáceos",
+        "moluscos"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     },
     {
       "id": "med-inv-12-cena",
@@ -433,7 +530,12 @@
       "minutes": 30,
       "nutrition": null,
       "photo": null,
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "allergens": [
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
     }
   ]
 }
