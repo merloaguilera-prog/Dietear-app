@@ -21,3 +21,13 @@ test('malformed ingredient entries cannot crash calculation or yield partial tot
  const result=calculateRecipeNutrition(['Alimento 50 g',null,42],{alimento:row});
  assert.equal(result.complete,false);assert.equal(result.nutrition,null);assert.deepEqual(result.missing,[null,42]);
 });
+
+test('sodium is scaled in milligrams and missing sodium remains unknown',()=>{
+ const rows={alimento:{...row,sodiumMg:120},otro:{...row,sodiumMg:0}};
+ assert.equal(calculateRecipeNutrition(['Alimento 50 g','Otro 100 g'],rows).nutrition.sodiumMg,60);
+ assert.equal(calculateRecipeNutrition(['Otro 100 g'],rows).nutrition.sodiumMg,0);
+ for(const sodiumMg of [null,undefined,-1,NaN]){
+  const result=calculateRecipeNutrition(['Alimento 50 g'],{alimento:{...row,sodiumMg}});
+  assert.equal(result.complete,true);assert.equal(result.nutrition.sodiumMg,null);
+ }
+});
