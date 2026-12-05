@@ -12,3 +12,12 @@ test('unknown or unsourced ingredients prevent misleading totals',()=>{
  assert.equal(calculateRecipeNutrition(['Huevo 1 unidad'],{huevo:row}).complete,false);
  assert.equal(calculateRecipeNutrition(['Huevo 1 unidad'],{huevo:row},{eggGrams:50}).nutrition.kcal,50);
 });
+
+test('normalizes uppercase units and surrounding whitespace without losing ingredient weights',()=>{
+ assert.equal(calculateRecipeNutrition(['  Alimento 50 G  '],{alimento:row}).nutrition.kcal,50);
+ assert.equal(calculateRecipeNutrition(['Huevo 1 UNIDAD'],{huevo:row},{eggGrams:50}).nutrition.kcal,50);
+});
+test('malformed ingredient entries cannot crash calculation or yield partial totals',()=>{
+ const result=calculateRecipeNutrition(['Alimento 50 g',null,42],{alimento:row});
+ assert.equal(result.complete,false);assert.equal(result.nutrition,null);assert.deepEqual(result.missing,[null,42]);
+});
