@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "status": "editorial-draft-not-for-production",
+  "season": "invierno",
+  "days": [
+    {
+      "day": 1,
+      "breakfast": "Tostada integral con tomate y aceite de oliva",
+      "midMorning": "Mandarina y nueces",
+      "lunch": "Lentejas estofadas con verduras",
+      "afternoon": "Yogur natural con fresas",
+      "dinner": "Crema de calabacín y tortilla francesa"
+    },
+    {
+      "day": 2,
+      "breakfast": "Yogur natural con avena y fruta",
+      "midMorning": "Pera y yogur natural",
+      "lunch": "Arroz integral con pollo y verduras",
+      "afternoon": "Tostada integral con hummus",
+      "dinner": "Ensalada de tomate y caballa"
+    },
+    {
+      "day": 3,
+      "breakfast": "Pan integral con aguacate y huevo",
+      "midMorning": "Manzana y almendras",
+      "lunch": "Garbanzos con espinacas",
+      "afternoon": "Fruta de temporada",
+      "dinner": "Sopa de verduras con garbanzos"
+    },
+    {
+      "day": 4,
+      "breakfast": "Gachas de avena con manzana",
+      "midMorning": "Plátano pequeño",
+      "lunch": "Pescado al horno con patata y tomate",
+      "afternoon": "Kéfir natural y fruta",
+      "dinner": "Revuelto de champiñones y espárragos"
+    },
+    {
+      "day": 5,
+      "breakfast": "Tostada integral con tomate y aceite de oliva",
+      "midMorning": "Mandarina y nueces",
+      "lunch": "Pisto andaluz con huevo",
+      "afternoon": "Yogur natural con fresas",
+      "dinner": "Merluza a la plancha con brócoli"
+    },
+    {
+      "day": 6,
+      "breakfast": "Yogur natural con avena y fruta",
+      "midMorning": "Pera y yogur natural",
+      "lunch": "Ensalada templada de alubias blancas",
+      "afternoon": "Tostada integral con hummus",
+      "dinner": "Tortilla de espinacas con ensalada"
+    },
+    {
+      "day": 7,
+      "breakfast": "Pan integral con aguacate y huevo",
+      "midMorning": "Manzana y almendras",
+      "lunch": "Pasta integral con tomate y atún",
+      "afternoon": "Fruta de temporada",
+      "dinner": "Ensalada de quinoa y hortalizas"
+    },
+    {
+      "day": 8,
+      "breakfast": "Gachas de avena con manzana",
+      "midMorning": "Plátano pequeño",
+      "lunch": "Pollo al limón con verduras",
+      "afternoon": "Kéfir natural y fruta",
+      "dinner": "Crema de zanahoria con huevo cocido"
+    },
+    {
+      "day": 9,
+      "breakfast": "Tostada integral con tomate y aceite de oliva",
+      "midMorning": "Mandarina y nueces",
+      "lunch": "Gazpachuelo malagueño adaptado",
+      "afternoon": "Yogur natural con fresas",
+      "dinner": "Salteado de verduras con tofu"
+    },
+    {
+      "day": 10,
+      "breakfast": "Yogur natural con avena y fruta",
+      "midMorning": "Pera y yogur natural",
+      "lunch": "Berenjenas rellenas de verduras y pavo",
+      "afternoon": "Tostada integral con hummus",
+      "dinner": "Sopa de tomate y tostada integral"
+    },
+    {
+      "day": 11,
+      "breakfast": "Pan integral con aguacate y huevo",
+      "midMorning": "Manzana y almendras",
+      "lunch": "Potaje de garbanzos con calabaza",
+      "afternoon": "Fruta de temporada",
+      "dinner": "Pechuga de pavo con judías verdes"
+    },
+    {
+      "day": 12,
+      "breakfast": "Gachas de avena con manzana",
+      "midMorning": "Plátano pequeño",
+      "lunch": "Sardinas al horno con ensalada",
+      "afternoon": "Kéfir natural y fruta",
+      "dinner": "Ensalada de lentejas con pimientos"
+    }
+  ],
+  "notes": [
+    "Menú editorial orientativo; no es prescripción clínica individual.",
+    "Las raciones, ingredientes exactos, alérgenos y valores nutricionales requieren revisión y validación antes de mostrar cálculos o filtros.",
+    "No marcar como apto para alergias, embarazo o patologías sin validación.",
+    "No sustituye el catálogo actual ni activa pagos."
+  ]
+}
