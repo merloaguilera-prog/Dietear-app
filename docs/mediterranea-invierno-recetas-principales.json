@@ -1,0 +1,541 @@
+{
+  "status": "draft",
+  "note": "Raciones orientativas para adultos. Alérgenos preliminares por ingredientes; pendientes revisión, nutrición documentada y fotos.",
+  "recipes": [
+    {
+      "id": "med-inv-1-almuerzo",
+      "slot": "almuerzo",
+      "name": "Lentejas con verduras",
+      "servings": 1,
+      "ingredients": [
+        "Lentejas secas 70 g",
+        "zanahoria 80 g",
+        "cebolla 50 g",
+        "tomate 100 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Sofríe las verduras; añade lentejas y agua; cuece hasta que estén tiernas.",
+      "minutes": 40,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-1-cena",
+      "slot": "cena",
+      "name": "Merluza al horno con patata y brócoli",
+      "servings": 1,
+      "ingredients": [
+        "Merluza 150 g",
+        "patata 180 g",
+        "brócoli 150 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Hornea la patata en rodajas a 200 °C durante 20 minutos; añade merluza y brócoli y cocina hasta que el pescado esté hecho.",
+      "minutes": 35,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-2-almuerzo",
+      "slot": "almuerzo",
+      "name": "Pollo al limón con arroz integral y judías verdes",
+      "servings": 1,
+      "ingredients": [
+        "Pollo 150 g",
+        "arroz integral seco 70 g",
+        "judías verdes 150 g",
+        "limón 30 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Cuece arroz y judías; cocina el pollo con aceite y limón hasta alcanzar 74 °C en el centro; sirve junto.",
+      "minutes": 40,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-2-cena",
+      "slot": "cena",
+      "name": "Crema de calabaza y tortilla de espinacas",
+      "servings": 1,
+      "ingredients": [
+        "Calabaza 250 g",
+        "cebolla 50 g",
+        "patata 100 g",
+        "huevos 2 unidades",
+        "espinacas 80 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Cuece calabaza, cebolla y patata y tritura; saltea espinacas y cuaja los huevos en tortilla.",
+      "minutes": 30,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [
+        "huevos"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-3-almuerzo",
+      "slot": "almuerzo",
+      "name": "Garbanzos con espinacas",
+      "servings": 1,
+      "ingredients": [
+        "Garbanzos cocidos escurridos 180 g",
+        "espinacas 150 g",
+        "tomate 100 g",
+        "ajo 5 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Sofríe ajo y tomate; añade espinacas y garbanzos; cocina 10 minutos.",
+      "minutes": 20,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-3-cena",
+      "slot": "cena",
+      "name": "Sardinas a la plancha con ensalada templada",
+      "servings": 1,
+      "ingredients": [
+        "Sardinas limpias 150 g",
+        "patata 150 g",
+        "pimiento 100 g",
+        "tomate 100 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Cuece patata y asa pimiento; mezcla con tomate; cocina las sardinas a la plancha hasta que estén hechas.",
+      "minutes": 30,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-4-almuerzo",
+      "slot": "almuerzo",
+      "name": "Pavo guisado con setas y patata",
+      "servings": 1,
+      "ingredients": [
+        "Pavo 150 g",
+        "setas 150 g",
+        "patata 180 g",
+        "cebolla 50 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Dora pavo y cebolla; añade setas, patata y agua; guisa hasta que la patata esté tierna y el pavo alcance 74 °C.",
+      "minutes": 35,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-4-cena",
+      "slot": "cena",
+      "name": "Sopa de verduras con alubias blancas",
+      "servings": 1,
+      "ingredients": [
+        "Alubias blancas cocidas escurridas 160 g",
+        "puerro 80 g",
+        "zanahoria 80 g",
+        "calabacín 100 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Trocea y cuece verduras en agua; añade alubias y cocina 10 minutos más.",
+      "minutes": 30,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-5-almuerzo",
+      "slot": "almuerzo",
+      "name": "Arroz integral con verduras y bacalao",
+      "servings": 1,
+      "ingredients": [
+        "Arroz integral seco 70 g",
+        "bacalao desalado 150 g",
+        "pimiento 80 g",
+        "tomate 100 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Sofríe verduras; incorpora arroz y agua; añade bacalao al final y cocina completamente.",
+      "minutes": 45,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-5-cena",
+      "slot": "cena",
+      "name": "Revuelto de champiñones con ensalada",
+      "servings": 1,
+      "ingredients": [
+        "Huevos 2 unidades",
+        "champiñones 180 g",
+        "lechuga 80 g",
+        "tomate 100 g",
+        "pan integral 60 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Saltea champiñones y añade huevos hasta cuajar; acompaña con ensalada y pan.",
+      "minutes": 20,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [
+        "huevos",
+        "gluten"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-6-almuerzo",
+      "slot": "almuerzo",
+      "name": "Estofado de ternera magra con zanahoria y guisantes",
+      "servings": 1,
+      "ingredients": [
+        "Ternera magra 150 g",
+        "zanahoria 100 g",
+        "guisantes 100 g",
+        "patata 150 g",
+        "cebolla 50 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Dora carne y cebolla; añade verduras y agua; guisa hasta que carne y patata estén tiernas.",
+      "minutes": 60,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-6-cena",
+      "slot": "cena",
+      "name": "Dorada al papillote con verduras",
+      "servings": 1,
+      "ingredients": [
+        "Dorada limpia 150 g",
+        "calabacín 120 g",
+        "zanahoria 80 g",
+        "patata 150 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Precocina patata; envuelve pescado y verduras en papel de horno; hornea a 190 °C hasta que el pescado esté hecho.",
+      "minutes": 35,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-7-almuerzo",
+      "slot": "almuerzo",
+      "name": "Alubias pintas estofadas con verduras",
+      "servings": 1,
+      "ingredients": [
+        "Alubias pintas cocidas escurridas 180 g",
+        "zanahoria 80 g",
+        "pimiento 80 g",
+        "tomate 100 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Sofríe verduras; añade alubias y agua; cocina a fuego suave 15 minutos.",
+      "minutes": 25,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-7-cena",
+      "slot": "cena",
+      "name": "Pechuga de pollo con coliflor asada",
+      "servings": 1,
+      "ingredients": [
+        "Pechuga de pollo 150 g",
+        "coliflor 250 g",
+        "patata 150 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Asa coliflor y patata a 200 °C; cocina el pollo hasta alcanzar 74 °C y sirve.",
+      "minutes": 35,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-8-almuerzo",
+      "slot": "almuerzo",
+      "name": "Pasta integral con tomate casero y atún",
+      "servings": 1,
+      "ingredients": [
+        "Pasta integral seca 75 g",
+        "atún al natural escurrido 100 g",
+        "tomate 200 g",
+        "cebolla 50 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Cuece pasta; prepara salsa con tomate y cebolla; incorpora atún y mezcla.",
+      "minutes": 25,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [
+        "gluten",
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-8-cena",
+      "slot": "cena",
+      "name": "Crema de puerro y salmón al horno",
+      "servings": 1,
+      "ingredients": [
+        "Puerro 150 g",
+        "patata 150 g",
+        "salmón 150 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Cuece puerro y patata y tritura; hornea el salmón a 190 °C hasta que esté hecho.",
+      "minutes": 30,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-9-almuerzo",
+      "slot": "almuerzo",
+      "name": "Cuscús integral con garbanzos y verduras",
+      "servings": 1,
+      "ingredients": [
+        "Cuscús integral seco 60 g",
+        "garbanzos cocidos escurridos 120 g",
+        "calabacín 100 g",
+        "zanahoria 80 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Hidrata cuscús según envase; saltea verduras y garbanzos; mezcla.",
+      "minutes": 20,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [
+        "gluten"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-9-cena",
+      "slot": "cena",
+      "name": "Tortilla de calabacín con ensalada",
+      "servings": 1,
+      "ingredients": [
+        "Huevos 2 unidades",
+        "calabacín 180 g",
+        "tomate 100 g",
+        "lechuga 80 g",
+        "pan integral 60 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Saltea calabacín; mezcla con huevo y cuaja; acompaña con ensalada y pan.",
+      "minutes": 25,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [
+        "huevos",
+        "gluten"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-10-almuerzo",
+      "slot": "almuerzo",
+      "name": "Potaje de judías blancas con acelgas",
+      "servings": 1,
+      "ingredients": [
+        "Judías blancas cocidas escurridas 180 g",
+        "acelgas 150 g",
+        "patata 120 g",
+        "tomate 100 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Cuece patata y acelgas; añade tomate sofrito y judías; cocina 10 minutos.",
+      "minutes": 30,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-10-cena",
+      "slot": "cena",
+      "name": "Lubina al horno con boniato",
+      "servings": 1,
+      "ingredients": [
+        "Lubina limpia 150 g",
+        "boniato 200 g",
+        "AOVE 10 g",
+        "limón 30 g"
+      ],
+      "preparation": "Asa boniato a 200 °C; añade lubina con limón y cocina hasta que esté hecha.",
+      "minutes": 40,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-11-almuerzo",
+      "slot": "almuerzo",
+      "name": "Pollo guisado con alcachofas y arroz",
+      "servings": 1,
+      "ingredients": [
+        "Pollo 150 g",
+        "alcachofas limpias 150 g",
+        "arroz seco 70 g",
+        "cebolla 50 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Sofríe cebolla y pollo; añade alcachofas y agua; guisa hasta alcanzar 74 °C; sirve con arroz cocido.",
+      "minutes": 40,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-11-cena",
+      "slot": "cena",
+      "name": "Berenjena rellena de verduras y lentejas",
+      "servings": 1,
+      "ingredients": [
+        "Berenjena 250 g",
+        "lentejas cocidas escurridas 160 g",
+        "tomate 120 g",
+        "cebolla 50 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Asa berenjena partida; extrae pulpa y mezcla con lentejas y verduras sofritas; rellena y hornea.",
+      "minutes": 45,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-12-almuerzo",
+      "slot": "almuerzo",
+      "name": "Paella de verduras y marisco",
+      "servings": 1,
+      "ingredients": [
+        "Arroz seco 75 g",
+        "gambas peladas 120 g",
+        "mejillones sin concha 60 g",
+        "pimiento 80 g",
+        "tomate 100 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Sofríe verduras; añade arroz y agua; incorpora marisco al final y cocina completamente.",
+      "minutes": 35,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [
+        "crustáceos",
+        "moluscos"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    },
+    {
+      "id": "med-inv-12-cena",
+      "slot": "cena",
+      "name": "Crema de zanahoria y caballa con patata cocida",
+      "servings": 1,
+      "ingredients": [
+        "Zanahoria 200 g",
+        "cebolla 50 g",
+        "caballa limpia 150 g",
+        "patata 180 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Cuece zanahoria y cebolla y tritura; cuece patata y cocina caballa a la plancha hasta que esté hecha.",
+      "minutes": 30,
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending",
+      "allergens": [
+        "pescado"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "allergenNote": "Declaración preliminar según ingredientes; comprobar etiquetas, trazas y contaminación cruzada. Una lista vacía no garantiza ausencia de alérgenos."
+    }
+  ]
+}
