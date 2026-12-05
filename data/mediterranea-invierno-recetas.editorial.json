@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "status": "editorial-review-required",
+  "notes": [
+    "Cantidades orientativas por una ración para revisión editorial, no validadas por profesional sanitario.",
+    "Las etiquetas reviewFlags son pistas de revisión, NO declaraciones completas de alérgenos ni garantía de ausencia.",
+    "Comprobar ingredientes comerciales, contaminación cruzada y equivalencias en seco/cocido antes de publicar.",
+    "No mostrar valores nutricionales calculados hasta contrastar tablas de composición y rendimientos."
+  ],
+  "recipes": [
+    {
+      "name": "Lentejas estofadas con verduras",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "lentejas secas",
+          "quantity": 70,
+          "unit": "g"
+        },
+        {
+          "name": "zanahoria",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "name": "pimiento rojo",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "name": "tomate triturado",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "agua",
+          "quantity": 350,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Lavar las verduras y cortarlas.",
+        "Pochar cebolla y pimiento con aceite; incorporar zanahoria y tomate.",
+        "Añadir lentejas y agua; cocer hasta que estén tiernas, ajustando líquido y tiempo según variedad."
+      ],
+      "reviewFlags": [
+        "legumbres"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Crema de calabacín y tortilla francesa",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "calabacín",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "name": "patata",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 40,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "huevo",
+          "quantity": 2,
+          "unit": "unidades"
+        },
+        {
+          "name": "agua",
+          "quantity": 250,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Cocer calabacín, patata y cebolla con agua hasta ablandar.",
+        "Triturar con parte del aceite y ajustar textura.",
+        "Cuajar dos huevos batidos en sartén con el aceite restante, asegurando cocción completa."
+      ],
+      "reviewFlags": [
+        "huevo"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Arroz integral con pollo y verduras",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "arroz integral seco",
+          "quantity": 70,
+          "unit": "g"
+        },
+        {
+          "name": "pechuga de pollo",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "name": "calabacín",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "name": "pimiento",
+          "quantity": 70,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 40,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Cocer el arroz integral según el envase.",
+        "Saltear verduras troceadas con aceite.",
+        "Añadir pollo cortado y cocinar completamente; mezclar con arroz."
+      ],
+      "reviewFlags": [],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Ensalada de tomate y caballa",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "tomate",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "name": "caballa en conserva al natural",
+          "quantity": 90,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "pan integral",
+          "quantity": 50,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Lavar y trocear tomate y cebolla.",
+        "Escurrir la caballa y mezclar con las verduras.",
+        "Aliñar con aceite y servir con pan integral."
+      ],
+      "reviewFlags": [
+        "pescado",
+        "gluten (si el pan contiene trigo)"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Garbanzos con espinacas",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "garbanzos cocidos escurridos",
+          "quantity": 180,
+          "unit": "g"
+        },
+        {
+          "name": "espinacas",
+          "quantity": 160,
+          "unit": "g"
+        },
+        {
+          "name": "ajo",
+          "quantity": 5,
+          "unit": "g"
+        },
+        {
+          "name": "tomate triturado",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Lavar las espinacas y escurrir los garbanzos.",
+        "Saltear ajo y tomate en aceite; incorporar espinacas.",
+        "Agregar garbanzos y calentar hasta servir."
+      ],
+      "reviewFlags": [
+        "legumbres"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Sopa de verduras con garbanzos",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "garbanzos cocidos escurridos",
+          "quantity": 130,
+          "unit": "g"
+        },
+        {
+          "name": "zanahoria",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "puerro",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "name": "calabacín",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "agua",
+          "quantity": 400,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Lavar y cortar verduras.",
+        "Cocerlas en agua hasta ablandar.",
+        "Añadir garbanzos escurridos y aceite y calentar."
+      ],
+      "reviewFlags": [
+        "legumbres"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Pescado al horno con patata y tomate",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "merluza",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "patata",
+          "quantity": 180,
+          "unit": "g"
+        },
+        {
+          "name": "tomate",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Precalentar el horno a 190 °C.",
+        "Cortar patata y cebolla finas y hornear con aceite hasta casi tiernas.",
+        "Añadir tomate y merluza; hornear hasta que el pescado esté bien cocinado."
+      ],
+      "reviewFlags": [
+        "pescado"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Revuelto de champiñones y espárragos",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "huevo",
+          "quantity": 2,
+          "unit": "unidades"
+        },
+        {
+          "name": "champiñones",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "espárragos verdes",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "pan integral",
+          "quantity": 50,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Limpiar y trocear verduras.",
+        "Saltearlas en aceite hasta tiernas.",
+        "Añadir huevo batido y cocinar completamente; servir con pan."
+      ],
+      "reviewFlags": [
+        "huevo",
+        "gluten (si el pan contiene trigo)"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    }
+  ]
+}
