@@ -1,0 +1,702 @@
+{
+  "status": "draft",
+  "note": "Raciones orientativas, no prescripción. Pesos comestibles. Alérgenos declarados por ingredientes; comprobar etiquetas y contaminación cruzada. Nutrición y fotos pendientes.",
+  "recipes": [
+    {
+      "id": "med-inv-1-desayuno",
+      "slot": "desayuno",
+      "name": "Tostada integral con tomate y AOVE",
+      "servings": 1,
+      "ingredients": [
+        "Pan integral 60 g",
+        "Tomate 100 g",
+        "AOVE 10 g"
+      ],
+      "preparation": "Tuesta el pan, ralla el tomate y reparte el aceite.",
+      "minutes": 5,
+      "allergens": [
+        "gluten"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-1-mediaManana",
+      "slot": "mediaManana",
+      "name": "Mandarina y nueces",
+      "servings": 1,
+      "ingredients": [
+        "Mandarina pelada 150 g",
+        "Nueces 20 g"
+      ],
+      "preparation": "Pela la mandarina y sirve con las nueces.",
+      "minutes": 3,
+      "allergens": [
+        "frutos de cáscara"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-1-merienda",
+      "slot": "merienda",
+      "name": "Yogur natural y pera",
+      "servings": 1,
+      "ingredients": [
+        "Yogur natural 125 g",
+        "Pera 150 g"
+      ],
+      "preparation": "Lava y corta la pera; acompaña con yogur.",
+      "minutes": 3,
+      "allergens": [
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-2-desayuno",
+      "slot": "desayuno",
+      "name": "Avena con leche y manzana",
+      "servings": 1,
+      "ingredients": [
+        "Avena seca 45 g",
+        "Leche 200 g",
+        "Manzana 150 g"
+      ],
+      "preparation": "Cuece la avena en leche cinco minutos y añade manzana troceada.",
+      "minutes": 10,
+      "allergens": [
+        "gluten",
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-2-mediaManana",
+      "slot": "mediaManana",
+      "name": "Kiwi y almendras",
+      "servings": 1,
+      "ingredients": [
+        "Kiwi pelado 120 g",
+        "Almendras 20 g"
+      ],
+      "preparation": "Pela y corta el kiwi; sirve con almendras.",
+      "minutes": 3,
+      "allergens": [
+        "frutos de cáscara"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-2-merienda",
+      "slot": "merienda",
+      "name": "Pan integral con queso fresco",
+      "servings": 1,
+      "ingredients": [
+        "Pan integral 50 g",
+        "Queso fresco 60 g"
+      ],
+      "preparation": "Tuesta el pan y coloca encima el queso.",
+      "minutes": 5,
+      "allergens": [
+        "gluten",
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-3-desayuno",
+      "slot": "desayuno",
+      "name": "Yogur con avena y frutos rojos",
+      "servings": 1,
+      "ingredients": [
+        "Yogur natural 150 g",
+        "Avena seca 40 g",
+        "Frutos rojos 100 g"
+      ],
+      "preparation": "Lava la fruta y mezcla con yogur y avena.",
+      "minutes": 5,
+      "allergens": [
+        "leche",
+        "gluten"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-3-mediaManana",
+      "slot": "mediaManana",
+      "name": "Pera y avellanas",
+      "servings": 1,
+      "ingredients": [
+        "Pera 150 g",
+        "Avellanas 20 g"
+      ],
+      "preparation": "Lava la pera y acompaña con avellanas.",
+      "minutes": 3,
+      "allergens": [
+        "frutos de cáscara"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-3-merienda",
+      "slot": "merienda",
+      "name": "Mandarina y yogur",
+      "servings": 1,
+      "ingredients": [
+        "Mandarina pelada 150 g",
+        "Yogur natural 125 g"
+      ],
+      "preparation": "Pela la mandarina y sirve con yogur.",
+      "minutes": 3,
+      "allergens": [
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-4-desayuno",
+      "slot": "desayuno",
+      "name": "Tostada integral con aguacate y huevo",
+      "servings": 1,
+      "ingredients": [
+        "Pan integral 60 g",
+        "Aguacate 60 g",
+        "Huevo 1 unidad"
+      ],
+      "preparation": "Tuesta el pan, aplasta el aguacate y añade el huevo completamente cocinado.",
+      "minutes": 12,
+      "allergens": [
+        "gluten",
+        "huevos"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-4-mediaManana",
+      "slot": "mediaManana",
+      "name": "Manzana",
+      "servings": 1,
+      "ingredients": [
+        "Manzana 180 g"
+      ],
+      "preparation": "Lava la manzana y retira el corazón.",
+      "minutes": 2,
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-4-merienda",
+      "slot": "merienda",
+      "name": "Queso fresco y fruta",
+      "servings": 1,
+      "ingredients": [
+        "Queso fresco 80 g",
+        "Naranja pelada 150 g"
+      ],
+      "preparation": "Corta el queso y pela la naranja.",
+      "minutes": 4,
+      "allergens": [
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-5-desayuno",
+      "slot": "desayuno",
+      "name": "Gachas de avena con pera y canela",
+      "servings": 1,
+      "ingredients": [
+        "Avena seca 45 g",
+        "Agua 200 g",
+        "Pera 150 g",
+        "Canela 1 g"
+      ],
+      "preparation": "Cuece la avena con agua y canela; añade pera troceada.",
+      "minutes": 10,
+      "allergens": [
+        "gluten"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-5-mediaManana",
+      "slot": "mediaManana",
+      "name": "Naranja y nueces",
+      "servings": 1,
+      "ingredients": [
+        "Naranja pelada 180 g",
+        "Nueces 20 g"
+      ],
+      "preparation": "Pela la naranja y sirve con nueces.",
+      "minutes": 3,
+      "allergens": [
+        "frutos de cáscara"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-5-merienda",
+      "slot": "merienda",
+      "name": "Yogur y kiwi",
+      "servings": 1,
+      "ingredients": [
+        "Yogur natural 125 g",
+        "Kiwi pelado 120 g"
+      ],
+      "preparation": "Corta el kiwi y mezcla con yogur.",
+      "minutes": 3,
+      "allergens": [
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-6-desayuno",
+      "slot": "desayuno",
+      "name": "Pan integral con tomate y queso fresco",
+      "servings": 1,
+      "ingredients": [
+        "Pan integral 60 g",
+        "Tomate 100 g",
+        "Queso fresco 60 g"
+      ],
+      "preparation": "Tuesta el pan y añade tomate rallado y queso.",
+      "minutes": 5,
+      "allergens": [
+        "gluten",
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-6-mediaManana",
+      "slot": "mediaManana",
+      "name": "Plátano pequeño",
+      "servings": 1,
+      "ingredients": [
+        "Plátano pelado 100 g"
+      ],
+      "preparation": "Pela el plátano y sirve.",
+      "minutes": 2,
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-6-merienda",
+      "slot": "merienda",
+      "name": "Mandarina y almendras",
+      "servings": 1,
+      "ingredients": [
+        "Mandarina pelada 150 g",
+        "Almendras 20 g"
+      ],
+      "preparation": "Pela la mandarina y acompaña con almendras.",
+      "minutes": 3,
+      "allergens": [
+        "frutos de cáscara"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-7-desayuno",
+      "slot": "desayuno",
+      "name": "Yogur natural con fruta y semillas",
+      "servings": 1,
+      "ingredients": [
+        "Yogur natural 150 g",
+        "Manzana 150 g",
+        "Semillas de chía 10 g"
+      ],
+      "preparation": "Lava y corta la manzana, mezcla con yogur y deja hidratar la chía.",
+      "minutes": 15,
+      "allergens": [
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-7-mediaManana",
+      "slot": "mediaManana",
+      "name": "Pera",
+      "servings": 1,
+      "ingredients": [
+        "Pera 180 g"
+      ],
+      "preparation": "Lava la pera y retira el corazón.",
+      "minutes": 2,
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-7-merienda",
+      "slot": "merienda",
+      "name": "Tostada con hummus",
+      "servings": 1,
+      "ingredients": [
+        "Pan integral 50 g",
+        "Hummus con tahini 50 g"
+      ],
+      "preparation": "Tuesta el pan y unta el hummus.",
+      "minutes": 5,
+      "allergens": [
+        "gluten",
+        "sésamo"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-8-desayuno",
+      "slot": "desayuno",
+      "name": "Tostada integral con AOVE y naranja",
+      "servings": 1,
+      "ingredients": [
+        "Pan integral 60 g",
+        "AOVE 10 g",
+        "Naranja pelada 180 g"
+      ],
+      "preparation": "Tuesta el pan y añade aceite; acompaña con naranja.",
+      "minutes": 5,
+      "allergens": [
+        "gluten"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-8-mediaManana",
+      "slot": "mediaManana",
+      "name": "Nueces y kiwi",
+      "servings": 1,
+      "ingredients": [
+        "Nueces 20 g",
+        "Kiwi pelado 120 g"
+      ],
+      "preparation": "Pela el kiwi y sirve con nueces.",
+      "minutes": 3,
+      "allergens": [
+        "frutos de cáscara"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-8-merienda",
+      "slot": "merienda",
+      "name": "Yogur y manzana",
+      "servings": 1,
+      "ingredients": [
+        "Yogur natural 125 g",
+        "Manzana 150 g"
+      ],
+      "preparation": "Lava y corta la manzana; acompaña con yogur.",
+      "minutes": 3,
+      "allergens": [
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-9-desayuno",
+      "slot": "desayuno",
+      "name": "Avena con yogur y plátano",
+      "servings": 1,
+      "ingredients": [
+        "Avena seca 40 g",
+        "Yogur natural 150 g",
+        "Plátano pelado 100 g"
+      ],
+      "preparation": "Mezcla la avena con yogur y plátano en rodajas.",
+      "minutes": 5,
+      "allergens": [
+        "gluten",
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-9-mediaManana",
+      "slot": "mediaManana",
+      "name": "Mandarina",
+      "servings": 1,
+      "ingredients": [
+        "Mandarina pelada 180 g"
+      ],
+      "preparation": "Pela y sirve la mandarina.",
+      "minutes": 2,
+      "allergens": [],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-9-merienda",
+      "slot": "merienda",
+      "name": "Queso fresco y pera",
+      "servings": 1,
+      "ingredients": [
+        "Queso fresco 80 g",
+        "Pera 150 g"
+      ],
+      "preparation": "Lava y corta la pera; acompaña con queso.",
+      "minutes": 3,
+      "allergens": [
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-10-desayuno",
+      "slot": "desayuno",
+      "name": "Pan integral con huevo y tomate",
+      "servings": 1,
+      "ingredients": [
+        "Pan integral 60 g",
+        "Huevo 1 unidad",
+        "Tomate 100 g"
+      ],
+      "preparation": "Tuesta el pan, añade tomate y huevo completamente cocinado.",
+      "minutes": 12,
+      "allergens": [
+        "gluten",
+        "huevos"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-10-mediaManana",
+      "slot": "mediaManana",
+      "name": "Manzana y almendras",
+      "servings": 1,
+      "ingredients": [
+        "Manzana 150 g",
+        "Almendras 20 g"
+      ],
+      "preparation": "Lava la manzana y sirve con almendras.",
+      "minutes": 3,
+      "allergens": [
+        "frutos de cáscara"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-10-merienda",
+      "slot": "merienda",
+      "name": "Yogur y naranja",
+      "servings": 1,
+      "ingredients": [
+        "Yogur natural 125 g",
+        "Naranja pelada 150 g"
+      ],
+      "preparation": "Pela la naranja y acompaña con yogur.",
+      "minutes": 3,
+      "allergens": [
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-11-desayuno",
+      "slot": "desayuno",
+      "name": "Yogur natural con avena y manzana",
+      "servings": 1,
+      "ingredients": [
+        "Yogur natural 150 g",
+        "Avena seca 40 g",
+        "Manzana 150 g"
+      ],
+      "preparation": "Lava y trocea la manzana; mezcla con avena y yogur.",
+      "minutes": 5,
+      "allergens": [
+        "gluten",
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-11-mediaManana",
+      "slot": "mediaManana",
+      "name": "Kiwi y nueces",
+      "servings": 1,
+      "ingredients": [
+        "Kiwi pelado 120 g",
+        "Nueces 20 g"
+      ],
+      "preparation": "Pela el kiwi y sirve con nueces.",
+      "minutes": 3,
+      "allergens": [
+        "frutos de cáscara"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-11-merienda",
+      "slot": "merienda",
+      "name": "Pan integral con requesón",
+      "servings": 1,
+      "ingredients": [
+        "Pan integral 50 g",
+        "Requesón 60 g"
+      ],
+      "preparation": "Tuesta el pan y añade requesón.",
+      "minutes": 5,
+      "allergens": [
+        "gluten",
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-12-desayuno",
+      "slot": "desayuno",
+      "name": "Tostada integral con queso fresco y pera",
+      "servings": 1,
+      "ingredients": [
+        "Pan integral 60 g",
+        "Queso fresco 60 g",
+        "Pera 150 g"
+      ],
+      "preparation": "Tuesta el pan, añade queso y pera lavada en láminas.",
+      "minutes": 5,
+      "allergens": [
+        "gluten",
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-12-mediaManana",
+      "slot": "mediaManana",
+      "name": "Mandarina y avellanas",
+      "servings": 1,
+      "ingredients": [
+        "Mandarina pelada 150 g",
+        "Avellanas 20 g"
+      ],
+      "preparation": "Pela la mandarina y sirve con avellanas.",
+      "minutes": 3,
+      "allergens": [
+        "frutos de cáscara"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "med-inv-12-merienda",
+      "slot": "merienda",
+      "name": "Yogur y fruta",
+      "servings": 1,
+      "ingredients": [
+        "Yogur natural 125 g",
+        "Manzana 150 g"
+      ],
+      "preparation": "Lava y corta la manzana; sirve con yogur.",
+      "minutes": 3,
+      "allergens": [
+        "leche"
+      ],
+      "allergenStatus": "ingredient-based-pending-review",
+      "nutrition": null,
+      "photo": null,
+      "reviewStatus": "pending"
+    }
+  ]
+}
