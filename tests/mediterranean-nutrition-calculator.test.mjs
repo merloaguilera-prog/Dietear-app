@@ -31,3 +31,14 @@ test('sodium is scaled in milligrams and missing sodium remains unknown',()=>{
   assert.equal(result.complete,true);assert.equal(result.nutrition.sodiumMg,null);
  }
 });
+
+test('invalid recipe or source collections fail closed',()=>{
+ for(const ingredients of [null,undefined,{},'Alimento 50 g']){
+  const result=calculateRecipeNutrition(ingredients,{alimento:row});
+  assert.equal(result.complete,false);assert.equal(result.nutrition,null);
+ }
+ for(const rows of [null,undefined,[],42]){
+  const result=calculateRecipeNutrition(['Alimento 50 g'],rows);
+  assert.equal(result.complete,false);assert.equal(result.nutrition,null);
+ }
+});
