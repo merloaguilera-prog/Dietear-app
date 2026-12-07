@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "status": "editorial-draft-not-for-production",
+  "diet": "equilibrada",
+  "notes": [
+    "Cantidades culinarias orientativas por ración.",
+    "Pendientes fichas de comidas intermedias y desayunos, datos nutricionales, validación de alérgenos, imágenes, vídeos e integración."
+  ],
+  "days": [
+    {
+      "day": 1,
+      "breakfast": "Yogur natural con avena y pera",
+      "midMorning": "Naranja",
+      "lunch": {
+        "name": "Merluza con patatas y judías verdes",
+        "servings": 1,
+        "ingredients": [
+          "140 g merluza",
+          "180 g patata",
+          "150 g judías verdes",
+          "8 g aceite de oliva"
+        ],
+        "instructions": "Cuece patata y judías. Cocina la merluza a la plancha y sirve con las verduras."
+      },
+      "afternoon": "Yogur natural",
+      "dinner": {
+        "name": "Ensalada de alubias y pimiento asado",
+        "servings": 1,
+        "ingredients": [
+          "160 g alubias cocidas",
+          "120 g pimiento asado",
+          "100 g pepino",
+          "8 g aceite"
+        ],
+        "instructions": "Escurre las alubias, corta las hortalizas y mezcla con el aceite."
+      }
+    },
+    {
+      "day": 2,
+      "breakfast": "Tostada de tomate y queso fresco",
+      "midMorning": "Pera y almendras",
+      "lunch": {
+        "name": "Pollo con bulgur y calabacín",
+        "servings": 1,
+        "ingredients": [
+          "130 g pollo",
+          "65 g bulgur seco",
+          "150 g calabacín",
+          "8 g aceite"
+        ],
+        "instructions": "Cuece el bulgur. Saltea el calabacín y cocina el pollo por completo antes de mezclar."
+      },
+      "afternoon": "Tostada integral con hummus",
+      "dinner": {
+        "name": "Tortilla de puerro y champiñón",
+        "servings": 1,
+        "ingredients": [
+          "2 huevos",
+          "80 g puerro",
+          "150 g champiñón",
+          "60 g pan integral",
+          "8 g aceite"
+        ],
+        "instructions": "Saltea el puerro y los champiñones. Cuaja los huevos con las verduras y sirve con el pan."
+      }
+    },
+    {
+      "day": 3,
+      "breakfast": "Gachas con plátano y canela",
+      "midMorning": "Manzana",
+      "lunch": {
+        "name": "Lentejas con arroz y zanahoria",
+        "servings": 1,
+        "ingredients": [
+          "150 g lentejas cocidas",
+          "50 g arroz seco",
+          "100 g zanahoria",
+          "60 g cebolla",
+          "8 g aceite"
+        ],
+        "instructions": "Cuece el arroz. Sofríe cebolla y zanahoria, añade las lentejas escurridas y mezcla."
+      },
+      "afternoon": "Plátano",
+      "dinner": {
+        "name": "Caballa con boniato y col lombarda",
+        "servings": 1,
+        "ingredients": [
+          "120 g caballa",
+          "180 g boniato",
+          "120 g lombarda",
+          "8 g aceite"
+        ],
+        "instructions": "Asa el boniato en dados. Saltea la lombarda y cocina la caballa a la plancha."
+      }
+    },
+    {
+      "day": 4,
+      "breakfast": "Pan integral con huevo y tomate",
+      "midMorning": "Mandarina",
+      "lunch": {
+        "name": "Pasta integral con pavo y berenjena",
+        "servings": 1,
+        "ingredients": [
+          "70 g pasta seca",
+          "120 g pavo",
+          "150 g berenjena",
+          "100 g tomate triturado",
+          "8 g aceite"
+        ],
+        "instructions": "Cuece la pasta. Dora la berenjena y cocina el pavo por completo en el tomate antes de mezclar."
+      },
+      "afternoon": "Pera con yogur",
+      "dinner": {
+        "name": "Crema de calabaza con garbanzos",
+        "servings": 1,
+        "ingredients": [
+          "220 g calabaza",
+          "140 g garbanzos cocidos",
+          "70 g puerro",
+          "8 g aceite"
+        ],
+        "instructions": "Cuece calabaza y puerro. Tritura con algo de agua de cocción y añade los garbanzos calientes."
+      }
+    },
+    {
+      "day": 5,
+      "breakfast": "Yogur natural con manzana y nueces",
+      "midMorning": "Kiwi",
+      "lunch": {
+        "name": "Salmón con quinoa y brócoli",
+        "servings": 1,
+        "ingredients": [
+          "130 g salmón",
+          "60 g quinoa seca",
+          "160 g brócoli",
+          "8 g aceite"
+        ],
+        "instructions": "Cuece la quinoa y cocina el brócoli al vapor. Cocina el salmón a la plancha y sirve conjuntamente."
+      },
+      "afternoon": "Zanahoria con hummus",
+      "dinner": {
+        "name": "Patata asada con requesón y espinacas",
+        "servings": 1,
+        "ingredients": [
+          "230 g patata",
+          "100 g requesón",
+          "100 g espinacas",
+          "8 g aceite"
+        ],
+        "instructions": "Asa la patata hasta que esté tierna. Saltea las espinacas y rellena la patata con ellas y el requesón."
+      }
+    },
+    {
+      "day": 6,
+      "breakfast": "Yogur natural con avena y pera",
+      "midMorning": "Naranja",
+      "lunch": {
+        "name": "Garbanzos con acelga y tomate",
+        "servings": 1,
+        "ingredients": [
+          "165 g garbanzos cocidos",
+          "150 g acelga",
+          "110 g tomate",
+          "8 g aceite"
+        ],
+        "instructions": "Saltea primero los tallos de acelga, añade las hojas y el tomate, e incorpora los garbanzos."
+      },
+      "afternoon": "Yogur natural",
+      "dinner": {
+        "name": "Arroz con gambas y guisantes",
+        "servings": 1,
+        "ingredients": [
+          "60 g arroz seco",
+          "130 g gambas peladas",
+          "110 g guisantes",
+          "8 g aceite"
+        ],
+        "instructions": "Cuece el arroz y los guisantes. Cocina las gambas en sartén y mezcla."
+      }
+    },
+    {
+      "day": 7,
+      "breakfast": "Tostada de tomate y queso fresco",
+      "midMorning": "Pera y almendras",
+      "lunch": {
+        "name": "Lomo de cerdo con cebada y coliflor",
+        "servings": 1,
+        "ingredients": [
+          "120 g lomo",
+          "60 g cebada seca",
+          "160 g coliflor",
+          "8 g aceite"
+        ],
+        "instructions": "Cuece la cebada y cocina la coliflor al vapor. Cocina el lomo por completo y sirve."
+      },
+      "afternoon": "Tostada integral con hummus",
+      "dinner": {
+        "name": "Ensalada templada de tofu y calabaza",
+        "servings": 1,
+        "ingredients": [
+          "130 g tofu",
+          "200 g calabaza",
+          "80 g rúcula",
+          "55 g pan integral",
+          "8 g aceite"
+        ],
+        "instructions": "Asa la calabaza, dora el tofu y colócalos sobre la rúcula con el pan."
+      }
+    },
+    {
+      "day": 8,
+      "breakfast": "Gachas con plátano y canela",
+      "midMorning": "Manzana",
+      "lunch": {
+        "name": "Bacalao fresco con cuscús y tomate",
+        "servings": 1,
+        "ingredients": [
+          "140 g bacalao fresco",
+          "65 g cuscús seco",
+          "160 g tomate",
+          "8 g aceite"
+        ],
+        "instructions": "Hidrata el cuscús según el envase. Cocina el bacalao al horno con el tomate y sirve."
+      },
+      "afternoon": "Plátano",
+      "dinner": {
+        "name": "Sopa de minestrone con alubias",
+        "servings": 1,
+        "ingredients": [
+          "145 g alubias cocidas",
+          "45 g pasta seca",
+          "80 g zanahoria",
+          "100 g calabacín",
+          "100 g tomate",
+          "8 g aceite"
+        ],
+        "instructions": "Cuece las verduras troceadas. Añade la pasta y los últimos minutos incorpora las alubias."
+      }
+    },
+    {
+      "day": 9,
+      "breakfast": "Pan integral con huevo y tomate",
+      "midMorning": "Mandarina",
+      "lunch": {
+        "name": "Pavo al limón con boniato y espárragos",
+        "servings": 1,
+        "ingredients": [
+          "130 g pavo",
+          "200 g boniato",
+          "150 g espárragos",
+          "15 g zumo de limón",
+          "8 g aceite"
+        ],
+        "instructions": "Asa el boniato y los espárragos. Cocina el pavo por completo y añade el limón al final."
+      },
+      "afternoon": "Pera con yogur",
+      "dinner": {
+        "name": "Tostadas con huevo y aguacate",
+        "servings": 1,
+        "ingredients": [
+          "2 huevos",
+          "65 g pan integral",
+          "70 g aguacate",
+          "100 g tomate"
+        ],
+        "instructions": "Tuesta el pan, aplasta el aguacate encima y añade tomate y huevos cocidos."
+      }
+    },
+    {
+      "day": 10,
+      "breakfast": "Yogur natural con manzana y nueces",
+      "midMorning": "Kiwi",
+      "lunch": {
+        "name": "Arroz integral con pollo y alcachofas",
+        "servings": 1,
+        "ingredients": [
+          "65 g arroz seco",
+          "125 g pollo",
+          "150 g alcachofas",
+          "8 g aceite"
+        ],
+        "instructions": "Cuece el arroz. Saltea las alcachofas tiernas y cocina el pollo por completo antes de mezclar."
+      },
+      "afternoon": "Zanahoria con hummus",
+      "dinner": {
+        "name": "Sardinas al horno con patata y ensalada",
+        "servings": 1,
+        "ingredients": [
+          "140 g sardinas limpias",
+          "180 g patata",
+          "70 g lechuga",
+          "100 g tomate",
+          "8 g aceite"
+        ],
+        "instructions": "Asa primero la patata en rodajas. Añade las sardinas al horno y sirve con la ensalada."
+      }
+    }
+  ]
+}
