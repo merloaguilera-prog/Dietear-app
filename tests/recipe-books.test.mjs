@@ -15,7 +15,7 @@ test('eight distinct books contain real recipes compatible with their ingredient
  assert.equal(books.length,8);
  const byId=new Map(recipes.map(recipe=>[recipe.id,recipe]));
  for(const book of books){
-  const expected=book.name==="Vegana"?20:16;
+  const expected=["Vegana","Vegetariana"].includes(book.name)?20:16;
   assert.equal(book.recipeIds.length,expected,book.name);
   assert.equal(new Set(book.recipeIds).size,expected,book.name);
   for(const id of book.recipeIds){assert.ok(byId.has(id),id);assert.equal(recipeFitsStyle(byId.get(id),book.name),true,book.name+': '+id);}
@@ -106,4 +106,22 @@ test('the vegan book has twenty exclusive dishes, documented portions and reprod
  for(const book of books.filter(b=>b.name!=='Vegana')){
   assert.equal(selectRecipeBook(recipes,book.name).some(r=>list.includes(r)),false);
  }
+});
+
+test('vegetarian collection has complete meal coverage, independent recipes and documented nutrition',()=>{
+ const source=JSON.parse(readFileSync(new URL('../docs/recetario-vegetariano-fuentes.json',import.meta.url),'utf8'));
+ const list=selectRecipeBook(recipes,'Vegetariana');
+ assert.equal(list.length,20);
+ assert.ok(recipeBookAudit(RECIPE_BOOKS.vegetarian,recipes).meetsMinimum);
+ for(const recipe of list){
+  assert.match(recipe.id,/^vegetariana-/);
+  assert.ok(recipe.allergens.length>0);
+  for(const key of ['kcal','protein','carbs','fat']){
+   const total=recipe.ingredients.reduce((sum,[name,g])=>sum+source.reference[name].nutrients[key]*g/100,0);
+   assert.ok(Math.abs(total-recipe.nutrition[key])<=0.051,recipe.id+' '+key);
+  }
+  assert.ok(readFileSync(new URL('../public/recetas/vegetariana/'+recipe.id+'.mp4',import.meta.url)).length>0);
+ }
+ assert.ok(selectRecipeBook(recipes,'Vegetariana',{restrictions:['leche']}).every(r=>!r.allergens.includes('Leche')));
+ assert.ok(selectRecipeBook(recipes,'Vegetariana',{restrictions:['huevos']}).every(r=>!r.allergens.includes('Huevo')));
 });

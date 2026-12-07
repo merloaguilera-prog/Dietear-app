@@ -50,20 +50,21 @@ export default function RecipeIdeas({onChoose, maxMinutes=null, mealType='all', 
     <p className="recipeCount" role="status">{bookPending?"Recetario específico en preparación":visible.length+" recetas disponibles"}</p>
     {!bookPending&&!visible.length&&<p>No hay coincidencias. Prueba otro ingrediente, revisa tus exclusiones o cambia los filtros.</p>}
     <div className="recipeBookGrid">{visible.map(r=>{
+      const illustrated=Number.isInteger(r.veganPhoto)||Number.isInteger(r.vegetarianPhoto);
       const people=portions[r.id]||Math.max(1,Math.min(20,Number(profile.people)||1)), slot=slots[r.id]||r.mealTypes[0];
       return <article className="recipeIdea" id={'recipe-'+r.id} key={r.id}>
         <div className="recipeImageWrap"><RecipePhoto recipe={r}/><span className="recipeTime">{r.minutes} min</span><button type="button" className="recipeFavorite" aria-label={(favorites.includes(r.id)?'Quitar de favoritas: ':'Guardar favorita: ')+r.name} aria-pressed={favorites.includes(r.id)} onClick={()=>toggleFavorite(r.id)}>{favorites.includes(r.id)?'♥':'♡'}</button></div>
         <div className="recipeCardBody"><h3>{r.name}</h3><p>{r.ingredients.length} ingredientes · Preparación sencilla</p>
-          {Number.isInteger(r.veganPhoto)&&<VeganRecipeNutrition recipe={r}/>}
+          {illustrated&&<VeganRecipeNutrition recipe={r}/>}
           <label>Añadir a<select aria-label={'Destino de '+r.name} value={slot} onChange={event=>setSlots({...slots,[r.id]:event.target.value})}>{MEAL_FIELDS.map(([key,label])=><option key={key} value={key}>{label.replace(/^[^A-Za-zÁÉÍÓÚáéíóúÑñ]+/,'')}</option>)}</select></label>
           <div className="recipeIdeaActions"><button type="button" aria-expanded={openId===r.id} onClick={()=>setOpenId(openId===r.id?null:r.id)}>{openId===r.id?'Ocultar preparación':'Ver cómo se hace'}</button><button type="button" onClick={()=>onChoose(r.name,slot,people)}>Añadir al plan de hoy →</button></div>
           <div className="recipeActionsExtra"><button type="button" onClick={()=>change(r)} disabled={!visible.some(item=>item.id!==r.id&&item.mealTypes.some(type=>r.mealTypes.includes(type)))}>Cambiar propuesta</button>{onPreferencesChange&&<button type="button" onClick={()=>dislike(r.id)}>No me gusta</button>}</div>
           {openId===r.id&&<div className="recipeIdeaDetail"><label>Raciones<input type="number" min="1" max="20" step="1" aria-label={'Raciones de '+r.name} value={people} onChange={event=>setPortions({...portions,[r.id]:Math.max(1,Math.min(20,Math.floor(Number(event.target.value)||1)))})}/></label>
             <h4>Ingredientes para {people} ración(es)</h4><ul>{r.ingredients.map(([name,qty,unit])=><li key={name}>{name}: {new Intl.NumberFormat('es-ES',{maximumFractionDigits:1}).format(qty*people)} {unit}</li>)}</ul>
             <h4>Preparación</h4><ol>{r.steps.map((step,index)=><li key={index}>{step}</li>)}</ol>
-            {Number.isInteger(r.veganPhoto)&&<VeganRecipeVideo key={r.id} recipe={r}/>}
+            {illustrated&&<VeganRecipeVideo key={r.id} recipe={r} collection={Number.isInteger(r.vegetarianPhoto)?"vegetariana":"vegana"}/>}
             <ReadingControls title={r.name} summary={`${r.name}. Preparación: ${r.minutes} minutos. Para ${people} ración(es). Ingredientes: ${r.ingredients.map(([name,qty,unit])=>`${qty*people} ${unit} de ${name}`).join(', ')}.`} steps={r.steps} preferredRate={profile.readingRate} onRateChange={readingRate=>onPreferencesChange?.({readingRate})}/>
-            <small>Cantidades culinarias orientativas. {!Number.isInteger(r.veganPhoto)&&"Los nutrientes de estas recetas aún no están verificados. "}Adapta según tus necesidades y revisa alergias y etiquetas.</small>
+            <small>Cantidades culinarias orientativas. {!illustrated&&"Los nutrientes de estas recetas aún no están verificados. "}Adapta según tus necesidades y revisa alergias y etiquetas.</small>
           </div>}
         </div>
       </article>;

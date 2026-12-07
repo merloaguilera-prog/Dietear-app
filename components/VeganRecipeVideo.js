@@ -1,9 +1,9 @@
 "use client";
 import {useState} from 'react';
 
-export default function VeganRecipeVideo({recipe}) {
+export default function VeganRecipeVideo({recipe,collection="vegana"}) {
  const [open,setOpen]=useState(false),[failed,setFailed]=useState(false);
- const url='/recetas/vegana/'+recipe.id+'.mp4';
+ const url='/recetas/'+collection+'/'+recipe.id+'.mp4';
  return <div>
   <button type="button" className="secondaryBtn" aria-expanded={open} onClick={()=>{setOpen(!open);setFailed(false);}}>
    {open?'Cerrar vídeo':'Ver vídeo paso a paso'}
