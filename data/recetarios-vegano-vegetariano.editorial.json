@@ -1,0 +1,193 @@
+{
+  "status": "editorial-draft-not-for-production",
+  "notes": [
+    "Cantidades orientativas por ración. Desayunos y tentempiés pendientes de ficha.",
+    "Pendientes validación de nutrientes y alérgenos, fotografías e integración."
+  ],
+  "menus": {
+    "vegana": [
+      {
+        "day": 1,
+        "breakfast": "Gachas de avena con pera",
+        "midMorning": "Mandarina",
+        "lunch": {
+          "name": "Guiso de lentejas y calabaza",
+          "servings": 1,
+          "ingredients": "70 g lentejas secas, 180 g calabaza, 60 g cebolla",
+          "instructions": "Cuece las lentejas con la cebolla e incorpora la calabaza al final hasta que esté tierna."
+        },
+        "afternoon": "Pan integral con tomate",
+        "dinner": {
+          "name": "Tofu con arroz y judías verdes",
+          "servings": 1,
+          "ingredients": "120 g tofu, 60 g arroz seco, 150 g judías verdes",
+          "instructions": "Cuece el arroz y las judías por separado. Dora el tofu y mezcla."
+        }
+      },
+      {
+        "day": 2,
+        "breakfast": "Tostada con crema de almendra",
+        "midMorning": "Manzana",
+        "lunch": {
+          "name": "Garbanzos con coliflor asada",
+          "servings": 1,
+          "ingredients": "160 g garbanzos cocidos, 220 g coliflor",
+          "instructions": "Asa la coliflor a 200 °C hasta dorarla. Añade los garbanzos escurridos y calienta."
+        },
+        "afternoon": "Yogur de soja natural",
+        "dinner": {
+          "name": "Patata rellena de frijoles y tomate",
+          "servings": 1,
+          "ingredients": "250 g patata, 130 g frijoles cocidos, 100 g tomate",
+          "instructions": "Hornea la patata hasta que esté tierna. Ábrela y rellena con los frijoles calentados con tomate."
+        }
+      },
+      {
+        "day": 3,
+        "breakfast": "Yogur de soja con avena",
+        "midMorning": "Pera",
+        "lunch": {
+          "name": "Cuscús integral con alubias y pimiento",
+          "servings": 1,
+          "ingredients": "65 g cuscús seco, 140 g alubias cocidas, 120 g pimiento",
+          "instructions": "Hidrata el cuscús según el envase. Saltea el pimiento y añade las alubias y el cuscús."
+        },
+        "afternoon": "Zanahoria con hummus",
+        "dinner": {
+          "name": "Crema de guisantes y puerro",
+          "servings": 1,
+          "ingredients": "200 g guisantes, 80 g puerro, 130 g patata",
+          "instructions": "Cuece todo hasta que la patata esté tierna y tritura con parte del agua de cocción."
+        }
+      },
+      {
+        "day": 4,
+        "breakfast": "Pan integral con aguacate",
+        "midMorning": "Naranja",
+        "lunch": {
+          "name": "Pasta integral con soja y tomate",
+          "servings": 1,
+          "ingredients": "70 g pasta seca, 35 g soja texturizada seca, 180 g tomate triturado",
+          "instructions": "Hidrata la soja, cocínala en el tomate y sirve con la pasta cocida."
+        },
+        "afternoon": "Compota de manzana",
+        "dinner": {
+          "name": "Quinoa con edamame y zanahoria",
+          "servings": 1,
+          "ingredients": "60 g quinoa seca, 120 g edamame pelado, 100 g zanahoria",
+          "instructions": "Cuece la quinoa y el edamame. Saltea la zanahoria y mezcla."
+        }
+      },
+      {
+        "day": 5,
+        "breakfast": "Avena con manzana y canela",
+        "midMorning": "Kiwi",
+        "lunch": {
+          "name": "Arroz con tempeh y champiñones",
+          "servings": 1,
+          "ingredients": "65 g arroz seco, 100 g tempeh, 150 g champiñones",
+          "instructions": "Cuece el arroz. Dora el tempeh y los champiñones y mezcla."
+        },
+        "afternoon": "Tostada con hummus",
+        "dinner": {
+          "name": "Alubias rojas con boniato y espinacas",
+          "servings": 1,
+          "ingredients": "150 g alubias cocidas, 180 g boniato, 80 g espinacas",
+          "instructions": "Asa el boniato en dados. Calienta las alubias con las espinacas y añade el boniato."
+        }
+      }
+    ],
+    "vegetariana": [
+      {
+        "day": 1,
+        "breakfast": "Yogur natural con pera y avena",
+        "midMorning": "Mandarina",
+        "lunch": {
+          "name": "Tortilla de patata y espinacas",
+          "servings": 1,
+          "ingredients": "2 huevos, 180 g patata, 80 g espinacas",
+          "instructions": "Cuece la patata, saltéala con las espinacas y cuaja por completo con los huevos batidos."
+        },
+        "afternoon": "Pan integral con ricota",
+        "dinner": {
+          "name": "Cebada con garbanzos y yogur",
+          "servings": 1,
+          "ingredients": "60 g cebada seca, 130 g garbanzos cocidos, 70 g yogur natural",
+          "instructions": "Cuece la cebada hasta que esté tierna. Añade los garbanzos calientes y sirve con yogur."
+        }
+      },
+      {
+        "day": 2,
+        "breakfast": "Tostada integral con queso fresco",
+        "midMorning": "Manzana",
+        "lunch": {
+          "name": "Pasta con ricota y brócoli",
+          "servings": 1,
+          "ingredients": "70 g pasta seca, 80 g ricota, 160 g brócoli",
+          "instructions": "Cuece la pasta y el brócoli. Mezcla con la ricota y un poco de agua de cocción."
+        },
+        "afternoon": "Pera con yogur natural",
+        "dinner": {
+          "name": "Pimientos rellenos de quinoa y huevo",
+          "servings": 1,
+          "ingredients": "1 pimiento, 60 g quinoa seca, 1 huevo",
+          "instructions": "Cuece la quinoa. Rellena el pimiento con quinoa y huevo y hornea hasta que el huevo cuaje por completo."
+        }
+      },
+      {
+        "day": 3,
+        "breakfast": "Gachas de avena con leche y manzana",
+        "midMorning": "Naranja",
+        "lunch": {
+          "name": "Lentejas con verduras y huevo cocido",
+          "servings": 1,
+          "ingredients": "160 g lentejas cocidas, 100 g zanahoria, 100 g calabacín, 1 huevo",
+          "instructions": "Guisa las verduras con las lentejas y sirve con el huevo cocido."
+        },
+        "afternoon": "Yogur natural con nueces",
+        "dinner": {
+          "name": "Berenjena al horno con alubias y queso",
+          "servings": 1,
+          "ingredients": "1 berenjena, 140 g alubias cocidas, 35 g queso con cuajo microbiano",
+          "instructions": "Asa la berenjena partida, cubre con alubias y queso y gratina."
+        }
+      },
+      {
+        "day": 4,
+        "breakfast": "Pan integral con tomate y queso fresco",
+        "midMorning": "Kiwi",
+        "lunch": {
+          "name": "Arroz con calabacín y garbanzos",
+          "servings": 1,
+          "ingredients": "65 g arroz seco, 130 g garbanzos cocidos, 160 g calabacín",
+          "instructions": "Cuece el arroz, saltea el calabacín y añade los garbanzos escurridos."
+        },
+        "afternoon": "Compota de pera con yogur",
+        "dinner": {
+          "name": "Revuelto de champiñones con tostada",
+          "servings": 1,
+          "ingredients": "2 huevos, 160 g champiñones, 60 g pan integral",
+          "instructions": "Saltea los champiñones y añade los huevos hasta cuajarlos por completo. Sirve con pan tostado."
+        }
+      },
+      {
+        "day": 5,
+        "breakfast": "Yogur natural con plátano y avena",
+        "midMorning": "Pera",
+        "lunch": {
+          "name": "Boniato relleno de lentejas y ricota",
+          "servings": 1,
+          "ingredients": "230 g boniato, 150 g lentejas cocidas, 60 g ricota",
+          "instructions": "Asa el boniato entero. Ábrelo y rellénalo con las lentejas calientes y la ricota."
+        },
+        "afternoon": "Pan integral con crema de almendra",
+        "dinner": {
+          "name": "Sopa de tomate con alubias blancas y huevo",
+          "servings": 1,
+          "ingredients": "200 g tomate triturado, 140 g alubias cocidas, 1 huevo",
+          "instructions": "Cuece el tomate con las alubias y un poco de agua. Añade el huevo y cuece hasta cuajarlo por completo."
+        }
+      }
+    ]
+  }
+}
