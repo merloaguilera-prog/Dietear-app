@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {availablePantry, daysUntil, migratePantry, pantryStatus, shoppingWithPantry, quantity} from '../lib/pantry.mjs';
+import {availablePantry, daysUntil, migratePantry, pantryStatus, pantryUseFirst, shoppingWithPantry, quantity} from '../lib/pantry.mjs';
 import {price, shoppingBudget} from '../lib/shopping-budget.mjs';
 const today='2026-11-30';
 const lot=(fields={})=>({id:'a',name:'Arroz',qty:200,unit:'g',expiryDate:'2026-12-01',dateType:'useBy',...fields});
@@ -102,4 +102,18 @@ test('migration normalizes known units but never guesses the meaning of an unkno
  const rows=migratePantry([lot({unit:' KG '}),lot({unit:'pack'})]);
  assert.equal(rows[0].unit,'kg');assert.equal(rows[1].unit,'');
  assert.equal(view([need()],[rows[1]])[0].qty,600);
+});
+
+test('use first orders upcoming eligible packages without resurfacing past dates or empty stock', () => {
+ const items = [
+   lot({id:'later',expiryDate:'2026-12-03'}),
+   lot({id:'reviewed',expiryDate:'2026-11-29',dateType:'bestBefore',bestBeforeChecked:true}),
+   lot({id:'preferente',expiryDate:today,dateType:'bestBefore'}),
+   lot({id:'caducidad',expiryDate:today}),
+   lot({id:'expired',expiryDate:'2026-11-29'}),
+   lot({id:'empty',qty:0,expiryDate:today}),
+   lot({id:'unknown',expiryDate:today,dateType:'unknown'}),
+   lot({id:'beyond',expiryDate:'2026-12-04'}),
+ ];
+ assert.deepEqual(pantryUseFirst(items,today).map(({item,index})=>[item.id,index]),[['caducidad',3],['preferente',2],['later',0]]);
 });
