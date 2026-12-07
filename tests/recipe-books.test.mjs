@@ -15,8 +15,9 @@ test('eight distinct books contain real recipes compatible with their ingredient
  assert.equal(books.length,8);
  const byId=new Map(recipes.map(recipe=>[recipe.id,recipe]));
  for(const book of books){
-  assert.equal(book.recipeIds.length,16,book.name);
-  assert.equal(new Set(book.recipeIds).size,16,book.name);
+  const expected=book.name==="Vegana"?20:16;
+  assert.equal(book.recipeIds.length,expected,book.name);
+  assert.equal(new Set(book.recipeIds).size,expected,book.name);
   for(const id of book.recipeIds){assert.ok(byId.has(id),id);assert.equal(recipeFitsStyle(byId.get(id),book.name),true,book.name+': '+id);}
   assert.deepEqual(selectRecipeBook(recipes,book.name).slice(0,book.recipeIds.length).map(recipe=>recipe.id),book.recipeIds);
  }
@@ -84,3 +85,25 @@ test('seven clinical collections remain blocked from automatic planning',()=>{fo
 test('publication audit rejects duplicate IDs and insufficient meal variety',()=>{const book={recipeIds:['receta-20','receta-20','receta-13']};const audit=recipeBookAudit(book,recipes);assert.deepEqual(audit.duplicates,['receta-20']);assert.equal(audit.meetsMinimum,false);assert.equal(RECIPE_BOOK_TARGET.total,20);});
 
 test('expanded books have at least twenty distinct recipes and meal coverage',()=>{for(const book of [...Object.values(RECIPE_BOOKS),...Object.values(ADDITIONAL_RECIPE_BOOKS)]){const expanded=expandRecipeBook(book,recipes);const audit=recipeBookAudit(expanded,recipes);assert.equal(audit.meetsMinimum,true,book.name+': '+JSON.stringify(audit));}});
+
+test('the vegan book has twenty exclusive dishes, documented portions and reproducible estimates',()=>{
+ const source=JSON.parse(readFileSync(new URL('../docs/recetario-vegano-fuentes.json',import.meta.url),'utf8'));
+ const list=selectRecipeBook(recipes,'Vegana');
+ assert.equal(list.length,20);
+ assert.equal(recipeBookAudit(RECIPE_BOOKS.vegan,recipes).meetsMinimum,true);
+ for(const recipe of list){
+  assert.ok(recipe.steps.length>=2);
+  assert.ok(Array.isArray(recipe.allergens));
+  for(const [name,grams,unit] of recipe.ingredients){
+   assert.ok(grams>0 && unit==='g' && source.reference[name]?.ndb);
+  }
+  for(const key of ['kcal','protein','carbs','fat','fiber']){
+   const total=recipe.ingredients.reduce((sum,[name,g])=>sum+source.reference[name].nutrients[key]*g/100,0);
+   assert.ok(Math.abs(total-recipe.nutrition[key])<=0.051,recipe.id+' '+key);
+  }
+ }
+ assert.equal(selectRecipeBook(recipes,'Vegana',{restrictions:['soja']}).some(r=>r.allergens.includes('Soja')),false);
+ for(const book of books.filter(b=>b.name!=='Vegana')){
+  assert.equal(selectRecipeBook(recipes,book.name).some(r=>list.includes(r)),false);
+ }
+});
