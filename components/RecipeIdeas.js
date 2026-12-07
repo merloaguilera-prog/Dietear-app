@@ -7,6 +7,7 @@ import {recipeFitsStyle, recipeHasRestriction, recipeStyle} from '../lib/recipe-
 import {recipeBookForStyle, selectRecipeBook} from '../lib/recipe-books.mjs';
 import RecipePhoto from './RecipePhoto';
 import VeganRecipeNutrition from './VeganRecipeNutrition';
+import VeganRecipeVideo from './VeganRecipeVideo';
 import ReadingControls from './ReadingControls';
 import {dietGuide} from '../lib/diet-guides.mjs';
 
@@ -60,6 +61,7 @@ export default function RecipeIdeas({onChoose, maxMinutes=null, mealType='all', 
           {openId===r.id&&<div className="recipeIdeaDetail"><label>Raciones<input type="number" min="1" max="20" step="1" aria-label={'Raciones de '+r.name} value={people} onChange={event=>setPortions({...portions,[r.id]:Math.max(1,Math.min(20,Math.floor(Number(event.target.value)||1)))})}/></label>
             <h4>Ingredientes para {people} ración(es)</h4><ul>{r.ingredients.map(([name,qty,unit])=><li key={name}>{name}: {new Intl.NumberFormat('es-ES',{maximumFractionDigits:1}).format(qty*people)} {unit}</li>)}</ul>
             <h4>Preparación</h4><ol>{r.steps.map((step,index)=><li key={index}>{step}</li>)}</ol>
+            {Number.isInteger(r.veganPhoto)&&<VeganRecipeVideo key={r.id} recipe={r}/>}
             <ReadingControls title={r.name} summary={`${r.name}. Preparación: ${r.minutes} minutos. Para ${people} ración(es). Ingredientes: ${r.ingredients.map(([name,qty,unit])=>`${qty*people} ${unit} de ${name}`).join(', ')}.`} steps={r.steps} preferredRate={profile.readingRate} onRateChange={readingRate=>onPreferencesChange?.({readingRate})}/>
             <small>Cantidades culinarias orientativas. {!Number.isInteger(r.veganPhoto)&&"Los nutrientes de estas recetas aún no están verificados. "}Adapta según tus necesidades y revisa alergias y etiquetas.</small>
           </div>}

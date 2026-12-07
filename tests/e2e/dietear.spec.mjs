@@ -339,4 +339,13 @@ test('the vegan book shows twenty illustrated recipes with nutrition and scalabl
  await card.getByRole('spinbutton',{name:/Raciones de/}).fill('2');
  await expect(card.getByText('Copos de avena secos: 100 g')).toBeVisible();
  await expect(card.getByText('Aporte estimado por ración:')).toBeVisible();
+ await expect(card.locator('video')).toHaveCount(0);
+ await card.getByRole('button',{name:'Ver vídeo paso a paso'}).click();
+ const video=card.locator('video');
+ await expect(video).toBeVisible();
+ await expect.poll(()=>video.evaluate(el=>el.duration)).toBeGreaterThan(0);
+ await video.evaluate(el=>el.play());
+ await expect.poll(()=>video.evaluate(el=>el.currentTime)).toBeGreaterThan(0);
+ await card.getByRole('button',{name:'Cerrar vídeo'}).click();
+ await expect(video).toHaveCount(0);
 });
