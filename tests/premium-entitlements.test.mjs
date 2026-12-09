@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { accessFor, demoAllowed, validPlan } from '../lib/premium/entitlements.mjs';
+const record = { accountId:'a', environment:'sandbox', provider:'stripe', months:3, status:'active', startsAt:100, expiresAt:200, revoked:false };
+const access = (patch={}, now=150, accountId='a') => accessFor({accountId, now, records:[{...record,...patch}]});
+test('four explicit plans only',()=>{ for(const m of [1,3,6,12]) assert.equal(validPlan(m),true); for(const m of [0,2,'3',null]) assert.equal(validPlan(m),false); });
+test('access and expiry boundaries',()=>{assert.equal(access({},100),true);assert.equal(access({},99),false);assert.equal(access({},200),false);});
+test('cancelled remains accessible until expiry; revoked never',()=>{assert.equal(access({status:'cancelled'}),true);assert.equal(access({status:'cancelled'},200),false);assert.equal(access({revoked:true}),false);});
+test('fail closed for account mismatch, live, pending, malformed',()=>{assert.equal(access({},150,'b'),false);for(const patch of [{environment:'live'},{status:'pending'},{provider:'unknown'},{revoked:undefined},{expiresAt:Infinity},{months:'3'}]) assert.equal(access(patch),false);});
+test('Google sandbox and explicit public demo',()=>{assert.equal(access({provider:'google-play'}),true);assert.equal(demoAllowed('sample',['sample']),true);assert.equal(demoAllowed('private',['sample']),false);});
