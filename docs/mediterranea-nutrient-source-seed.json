@@ -1,0 +1,75 @@
+{
+  "status": "draft-source-crosscheck-pending",
+  "basis": "100 g edible portion; carbohydrate by difference includes fibre",
+  "dataset": "USDA FoodData Central SR Legacy",
+  "retrieved": "2026-12-05",
+  "secondarySource": "https://smallplatepantry.com/method/",
+  "ingredients": [
+    {
+      "name": "tomate crudo",
+      "fdcId": 170457,
+      "sourceUrl": "https://fdc.nal.usda.gov/food-details/170457/nutrients",
+      "kcal": 18,
+      "proteinG": 0.88,
+      "carbsG": 3.89,
+      "fatG": 0.2,
+      "fiberG": 1.2,
+      "sodiumMg": 5
+    },
+    {
+      "name": "cebolla cruda",
+      "fdcId": 170000,
+      "sourceUrl": "https://fdc.nal.usda.gov/food-details/170000/nutrients",
+      "kcal": 40,
+      "proteinG": 1.1,
+      "carbsG": 9.34,
+      "fatG": 0.1,
+      "fiberG": 1.7,
+      "sodiumMg": 4
+    },
+    {
+      "name": "ajo crudo",
+      "fdcId": 169230,
+      "sourceUrl": "https://fdc.nal.usda.gov/food-details/169230/nutrients",
+      "kcal": 149,
+      "proteinG": 6.36,
+      "carbsG": 33.1,
+      "fatG": 0.5,
+      "fiberG": 2.1,
+      "sodiumMg": 17
+    },
+    {
+      "name": "espinacas crudas",
+      "fdcId": 168462,
+      "sourceUrl": "https://fdc.nal.usda.gov/food-details/168462/nutrients",
+      "kcal": 23,
+      "proteinG": 2.86,
+      "carbsG": 3.63,
+      "fatG": 0.39,
+      "fiberG": 2.2,
+      "sodiumMg": 79
+    },
+    {
+      "name": "aceite de oliva genérico",
+      "fdcId": 171413,
+      "sourceUrl": "https://fdc.nal.usda.gov/food-details/171413/nutrients",
+      "kcal": 884,
+      "proteinG": 0,
+      "carbsG": 0,
+      "fatG": 100,
+      "fiberG": 0,
+      "sodiumMg": 2
+    },
+    {
+      "name": "garbanzos en conserva escurridos",
+      "fdcId": 173800,
+      "sourceUrl": "https://fdc.nal.usda.gov/food-details/173800/nutrients",
+      "kcal": 139,
+      "proteinG": 7.05,
+      "carbsG": 22.5,
+      "fatG": 2.77,
+      "fiberG": 6.4,
+      "sodiumMg": 246
+    }
+  ]
+}
