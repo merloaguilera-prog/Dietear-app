@@ -15,7 +15,7 @@ test('eight distinct books contain real recipes compatible with their ingredient
  assert.equal(books.length,8);
  const byId=new Map(recipes.map(recipe=>[recipe.id,recipe]));
  for(const book of books){
-  const expected=["Vegana","Vegetariana"].includes(book.name)?20:16;
+  const expected=["Vegana","Vegetariana","Mantenimiento"].includes(book.name)?20:16;
   assert.equal(book.recipeIds.length,expected,book.name);
   assert.equal(new Set(book.recipeIds).size,expected,book.name);
   for(const id of book.recipeIds){assert.ok(byId.has(id),id);assert.equal(recipeFitsStyle(byId.get(id),book.name),true,book.name+': '+id);}
@@ -124,4 +124,15 @@ test('vegetarian collection has complete meal coverage, independent recipes and 
  }
  assert.ok(selectRecipeBook(recipes,'Vegetariana',{restrictions:['leche']}).every(r=>!r.allergens.includes('Leche')));
  assert.ok(selectRecipeBook(recipes,'Vegetariana',{restrictions:['huevos']}).every(r=>!r.allergens.includes('Huevo')));
+});
+
+test('Mantenimiento shows twenty recipes with full meal coverage and at most five shared with each other default book',()=>{
+ const maintenance=selectRecipeBook(recipes,'Mantenimiento');
+ const ids=maintenance.map(recipe=>recipe.id);
+ assert.equal(maintenance.length,20);
+ assert.equal(recipeBookAudit({recipeIds:ids},recipes).meetsMinimum,true);
+ for(const book of books.filter(book=>book!==RECIPE_BOOKS.maintenance)){
+  const shared=selectRecipeBook(recipes,book.name).filter(recipe=>ids.includes(recipe.id));
+  assert.ok(shared.length<=MAX_SHARED_RECIPES,book.name+': '+shared.map(recipe=>recipe.id).join(', '));
+ }
 });
