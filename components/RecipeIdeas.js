@@ -6,6 +6,9 @@ import {MEAL_FIELDS} from '../lib/week-plan';
 import {recipeFitsStyle, recipeHasRestriction, recipeStyle} from '../lib/recipe-selection.mjs';
 import {recipeBookForStyle, selectRecipeBook} from '../lib/recipe-books.mjs';
 import RecipePhoto from './RecipePhoto';
+import VeganRecipeNutrition from './VeganRecipeNutrition';
+import VeganRecipeVideo from './VeganRecipeVideo';
+import VeganMenuIdeas from './VeganMenuIdeas';
 import ReadingControls from './ReadingControls';
 import {dietGuide} from '../lib/diet-guides.mjs';
 
@@ -29,6 +32,11 @@ export default function RecipeIdeas({onChoose, maxMinutes=null, mealType='all', 
   function dislike(id) {onPreferencesChange?.({recipeDislikes:[...new Set([...dislikes,id])],recipeFavorites:favorites.filter(item=>item!==id)});}
   const collection=curated?selectRecipeBook(recipes,style,{restrictions,expanded:expandedBook||onlyFavorites}):recipes.filter(recipe=>recipeFitsStyle(recipe,style)&&!recipeHasRestriction(recipe,restrictions));
   const visible=collection.filter(r=>!dislikes.includes(r.id)&&(!maxMinutes||r.minutes<=maxMinutes)&&(time==='all'||r.minutes<=Number(time))&&(mealType==='all'||r.mealTypes.includes(mealType))&&(category==='all'||(category==='snack'?r.mealTypes.some(type=>['midmorning1','snack1','snack2'].includes(type)):r.mealTypes.includes(category)))&&(!onlyFavorites||favorites.includes(r.id))&&matchesMeal(r,query));
+  function viewMenuRecipe(recipe) {
+    setExpandedBook(!selectRecipeBook(recipes,style,{restrictions}).some(item=>item.id===recipe.id));
+    setOnlyFavorites(false);setCategory('all');setTime('all');setQuery(recipe.name);setOpenId(recipe.id);
+    window.setTimeout(()=>document.getElementById('recipe-'+recipe.id)?.scrollIntoView({block:'center',behavior:'smooth'}),0);
+  }
   function change(recipe) {
     const alternative=visible.find(item=>item.id!==recipe.id&&item.mealTypes.some(type=>recipe.mealTypes.includes(type)));
     if(alternative) {setOpenId(alternative.id);window.setTimeout(()=>document.getElementById('recipe-'+alternative.id)?.scrollIntoView({block:'center',behavior:'smooth'}),0);}
@@ -36,6 +44,7 @@ export default function RecipeIdeas({onChoose, maxMinutes=null, mealType='all', 
   return <div className="recipeBook" id="diet-recipe-book" role="region" aria-label={"Libro de recetas: "+style} tabIndex={-1}>
     <header className="recipeBookHead">{onChangeStyle&&<button type="button" className="changeDietStyle" onClick={onChangeStyle}>← Cambiar estilo de alimentación</button>}<small>DIETEAR · EL PLACER DE COMER BIEN</small><h3>{bookPending?'Recetario específico pendiente: ':!book?'Ideas generales · ':'Tu libro: '}{style}</h3>{!bookPending&&<p>{collection.length} recetas {curated&&book&&!expandedBook&&!onlyFavorites?'seleccionadas para este estilo':'de la biblioteca actual'}. Ingredientes, cantidades y preparación para elegir sin complicarte.</p>}</header>
     {curated && <section className="dietGuide" aria-label={"En qué consiste la dieta "+style}><h4>¿En qué consiste la dieta {style}?</h4><ReadingControls key={style} title={"la dieta "+style} summary={dietGuide(style)} preferredRate={profile.readingRate} onRateChange={readingRate=>onPreferencesChange?.({readingRate})}/><p>Después de esta explicación encontrarás el recetario disponible para este estilo. Las dietas terapéuticas sin recetario validado se identifican como pendientes.</p></section>}
+    {curated&&styleInfo.key==='vegan'&&mealType==='all'&&!maxMinutes&&<VeganMenuIdeas recipes={recipes} restrictions={restrictions} dislikes={dislikes} onViewRecipe={viewMenuRecipe}/>}
     {requiresClinicalReview&&<p className="recipeStyleNote" role="status"><strong>Selección de ideas en revisión, no dieta terapéutica validada.</strong> Estas recetas no garantizan la cantidad de sodio, fibra, energía o hidratos adecuada, ni certificación halal. No generes un plan clínico automático: revisa ingredientes, etiquetas, porciones y necesidades con un profesional sanitario cuando corresponda.</p>}
     <p className="recipeStyleNote">{styleInfo.note} Las fotografías son ilustrativas; revisa siempre los ingredientes de la ficha.</p>
     {curated&&<div className="recipeBookScope">
@@ -52,14 +61,16 @@ export default function RecipeIdeas({onChoose, maxMinutes=null, mealType='all', 
       return <article className="recipeIdea" id={'recipe-'+r.id} key={r.id}>
         <div className="recipeImageWrap"><RecipePhoto recipe={r}/><span className="recipeTime">{r.minutes} min</span><button type="button" className="recipeFavorite" aria-label={(favorites.includes(r.id)?'Quitar de favoritas: ':'Guardar favorita: ')+r.name} aria-pressed={favorites.includes(r.id)} onClick={()=>toggleFavorite(r.id)}>{favorites.includes(r.id)?'♥':'♡'}</button></div>
         <div className="recipeCardBody"><h3>{r.name}</h3><p>{r.ingredients.length} ingredientes · Preparación sencilla</p>
+          {Number.isInteger(r.veganPhoto)&&<VeganRecipeNutrition recipe={r}/>}
           <label>Añadir a<select aria-label={'Destino de '+r.name} value={slot} onChange={event=>setSlots({...slots,[r.id]:event.target.value})}>{MEAL_FIELDS.map(([key,label])=><option key={key} value={key}>{label.replace(/^[^A-Za-zÁÉÍÓÚáéíóúÑñ]+/,'')}</option>)}</select></label>
           <div className="recipeIdeaActions"><button type="button" aria-expanded={openId===r.id} onClick={()=>setOpenId(openId===r.id?null:r.id)}>{openId===r.id?'Ocultar preparación':'Ver cómo se hace'}</button><button type="button" onClick={()=>onChoose(r.name,slot,people)}>Añadir al plan de hoy →</button></div>
           <div className="recipeActionsExtra"><button type="button" onClick={()=>change(r)} disabled={!visible.some(item=>item.id!==r.id&&item.mealTypes.some(type=>r.mealTypes.includes(type)))}>Cambiar propuesta</button>{onPreferencesChange&&<button type="button" onClick={()=>dislike(r.id)}>No me gusta</button>}</div>
           {openId===r.id&&<div className="recipeIdeaDetail"><label>Raciones<input type="number" min="1" max="20" step="1" aria-label={'Raciones de '+r.name} value={people} onChange={event=>setPortions({...portions,[r.id]:Math.max(1,Math.min(20,Math.floor(Number(event.target.value)||1)))})}/></label>
             <h4>Ingredientes para {people} ración(es)</h4><ul>{r.ingredients.map(([name,qty,unit])=><li key={name}>{name}: {new Intl.NumberFormat('es-ES',{maximumFractionDigits:1}).format(qty*people)} {unit}</li>)}</ul>
             <h4>Preparación</h4><ol>{r.steps.map((step,index)=><li key={index}>{step}</li>)}</ol>
+            {Number.isInteger(r.veganPhoto)&&<VeganRecipeVideo key={r.id} recipe={r}/>}
             <ReadingControls title={r.name} summary={`${r.name}. Preparación: ${r.minutes} minutos. Para ${people} ración(es). Ingredientes: ${r.ingredients.map(([name,qty,unit])=>`${qty*people} ${unit} de ${name}`).join(', ')}.`} steps={r.steps} preferredRate={profile.readingRate} onRateChange={readingRate=>onPreferencesChange?.({readingRate})}/>
-            <small>Cantidades culinarias orientativas. Los nutrientes de estas recetas aún no están verificados. Adapta según tus necesidades y revisa alergias y etiquetas.</small>
+            <small>Cantidades culinarias orientativas. {!Number.isInteger(r.veganPhoto)&&"Los nutrientes de estas recetas aún no están verificados. "}Adapta según tus necesidades y revisa alergias y etiquetas.</small>
           </div>}
         </div>
       </article>;
