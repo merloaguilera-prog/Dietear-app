@@ -8,6 +8,7 @@ import {recipeBookForStyle, selectRecipeBook} from '../lib/recipe-books.mjs';
 import RecipePhoto from './RecipePhoto';
 import VeganRecipeNutrition from './VeganRecipeNutrition';
 import VeganRecipeVideo from './VeganRecipeVideo';
+import VeganMenuIdeas from './VeganMenuIdeas';
 import ReadingControls from './ReadingControls';
 import {dietGuide} from '../lib/diet-guides.mjs';
 
@@ -31,6 +32,11 @@ export default function RecipeIdeas({onChoose, maxMinutes=null, mealType='all', 
   function dislike(id) {onPreferencesChange?.({recipeDislikes:[...new Set([...dislikes,id])],recipeFavorites:favorites.filter(item=>item!==id)});}
   const collection=curated?selectRecipeBook(recipes,style,{restrictions,expanded:expandedBook||onlyFavorites}):recipes.filter(recipe=>recipeFitsStyle(recipe,style)&&!recipeHasRestriction(recipe,restrictions));
   const visible=collection.filter(r=>!dislikes.includes(r.id)&&(!maxMinutes||r.minutes<=maxMinutes)&&(time==='all'||r.minutes<=Number(time))&&(mealType==='all'||r.mealTypes.includes(mealType))&&(category==='all'||(category==='snack'?r.mealTypes.some(type=>['midmorning1','snack1','snack2'].includes(type)):r.mealTypes.includes(category)))&&(!onlyFavorites||favorites.includes(r.id))&&matchesMeal(r,query));
+  function viewMenuRecipe(recipe) {
+    setExpandedBook(!selectRecipeBook(recipes,style,{restrictions}).some(item=>item.id===recipe.id));
+    setOnlyFavorites(false);setCategory('all');setTime('all');setQuery(recipe.name);setOpenId(recipe.id);
+    window.setTimeout(()=>document.getElementById('recipe-'+recipe.id)?.scrollIntoView({block:'center',behavior:'smooth'}),0);
+  }
   function change(recipe) {
     const alternative=visible.find(item=>item.id!==recipe.id&&item.mealTypes.some(type=>recipe.mealTypes.includes(type)));
     if(alternative) {setOpenId(alternative.id);window.setTimeout(()=>document.getElementById('recipe-'+alternative.id)?.scrollIntoView({block:'center',behavior:'smooth'}),0);}
@@ -38,6 +44,7 @@ export default function RecipeIdeas({onChoose, maxMinutes=null, mealType='all', 
   return <div className="recipeBook" id="diet-recipe-book" role="region" aria-label={"Libro de recetas: "+style} tabIndex={-1}>
     <header className="recipeBookHead">{onChangeStyle&&<button type="button" className="changeDietStyle" onClick={onChangeStyle}>← Cambiar estilo de alimentación</button>}<small>DIETEAR · EL PLACER DE COMER BIEN</small><h3>{bookPending?'Recetario específico pendiente: ':!book?'Ideas generales · ':'Tu libro: '}{style}</h3>{!bookPending&&<p>{collection.length} recetas {curated&&book&&!expandedBook&&!onlyFavorites?'seleccionadas para este estilo':'de la biblioteca actual'}. Ingredientes, cantidades y preparación para elegir sin complicarte.</p>}</header>
     {curated && <section className="dietGuide" aria-label={"En qué consiste la dieta "+style}><h4>¿En qué consiste la dieta {style}?</h4><ReadingControls key={style} title={"la dieta "+style} summary={dietGuide(style)} preferredRate={profile.readingRate} onRateChange={readingRate=>onPreferencesChange?.({readingRate})}/><p>Después de esta explicación encontrarás el recetario disponible para este estilo. Las dietas terapéuticas sin recetario validado se identifican como pendientes.</p></section>}
+    {curated&&styleInfo.key==='vegan'&&mealType==='all'&&!maxMinutes&&<VeganMenuIdeas recipes={recipes} restrictions={restrictions} dislikes={dislikes} onViewRecipe={viewMenuRecipe}/>}
     {requiresClinicalReview&&<p className="recipeStyleNote" role="status"><strong>Selección de ideas en revisión, no dieta terapéutica validada.</strong> Estas recetas no garantizan la cantidad de sodio, fibra, energía o hidratos adecuada, ni certificación halal. No generes un plan clínico automático: revisa ingredientes, etiquetas, porciones y necesidades con un profesional sanitario cuando corresponda.</p>}
     <p className="recipeStyleNote">{styleInfo.note} Las fotografías son ilustrativas; revisa siempre los ingredientes de la ficha.</p>
     {curated&&<div className="recipeBookScope">
