@@ -15,5 +15,19 @@ test('vegan menu mobile visual evidence',async({page},testInfo)=>{
   await expect(menu).toBeVisible();
   expect(await menu.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
   await testInfo.attach('vegan-day-'+(Number(day)+1),{body:await menu.screenshot({animations:'disabled'}),contentType:'image/png'});
+  // The fixed bottom navigation must not intercept the last recipe after scrolling.
+  const dinner=menu.locator('li').last().getByRole('button');
+  await dinner.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+  await expect(dinner).toBeInViewport({ratio:1});
+  await expect.poll(()=>dinner.evaluate(el=>{
+   const rect=el.getBoundingClientRect();
+   const hit=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+   return hit===el||el.contains(hit);
+  })).toBe(true);
+  await testInfo.attach('vegan-dinner-reachable-'+(Number(day)+1),{body:await page.screenshot({animations:'disabled'}),contentType:'image/png'});
  }
+ await menu.locator('li').last().getByRole('button').click();
+ const card=page.locator('#recipe-receta-52');
+ await expect(card).toBeVisible();
+ await expect(card.getByRole('heading',{name:'Preparación',exact:true})).toBeVisible();
 });
