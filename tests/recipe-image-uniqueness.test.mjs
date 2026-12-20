@@ -20,7 +20,13 @@ test("cada receta tiene un nombre único",()=>{
 });
 
 test("cada receta dispone de una celda fotográfica exclusiva",()=>{
- const count=allIds.length;
+ const ownPhotos=expanded.filter(r=>Number.isInteger(r.veganPhoto));
+ const vegetarianPhotos=expanded.filter(r=>Number.isInteger(r.vegetarianPhoto));
+ assert.deepEqual(vegetarianPhotos.map(r=>r.vegetarianPhoto),Array.from({length:20},(_,i)=>i));
+ assert.ok(fs.statSync(new URL("../public/dietear-visuals/recipe-sheet-vegetarian.webp",import.meta.url)).size>0);
+ const count=allIds.length-ownPhotos.length-vegetarianPhotos.length;
+ assert.deepEqual(ownPhotos.map(r=>r.veganPhoto),Array.from({length:20},(_,i)=>i));
+ assert.ok(fs.statSync(new URL("../public/dietear-visuals/recipe-sheet-vegan.webp",import.meta.url)).size>0);
  const sheets=[...photoSource.matchAll(/\{x:\[[\d,]+\],y:\[[\d,]+\]\}/g)];
  const available=sheets.length*16;
  assert.ok(count<=available,`Hay ${count} recetas para ${available} celdas; ampliar imágenes antes de añadir recetas`);
@@ -31,6 +37,6 @@ test("cada receta dispone de una celda fotográfica exclusiva",()=>{
  assert.match(source,/imageSheet:Math\.floor\(index\/16\),imageCell:index%16/,"La asignación de imágenes debe seguir siendo exclusiva por receta");
  assert.match(photoSource,/recipe(?:\?\.|\.)imageSheet/);
  assert.match(photoSource,/recipe(?:\?\.|\.)imageCell/);
- const cells=allIds.map((_,index)=>Math.floor(index/16)+":"+index%16);
+ const cells=allIds.slice(0,count).map((_,index)=>Math.floor(index/16)+":"+index%16);
  assert.equal(new Set(cells).size,count);
 });
