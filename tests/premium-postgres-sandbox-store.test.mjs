@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createPostgresSandboxStore as createStore } from '../lib/premium/postgres-sandbox-store.mjs';
 import { accessFor } from '../lib/premium/entitlements.mjs';
+import { runOneStripeSandboxJob as runJob } from '../lib/premium/stripe-sandbox-job-runner.mjs';
 
 // Real local transactions with portable SQL, NOT a PostgreSQL integration test.
 // This test-only pool mimics pg's parameter and BIGINT result interfaces.
@@ -17,7 +18,7 @@ function fixture(t) {
   const db = new DatabaseSync(file);
   db.exec(schema);
   db.close();
-  let failCommit = false, opens = 0, releases = 0;
+  let failCommit = false, failJobInsert = false, opens = 0, releases = 0;
   const pool = {
     async connect() {
       opens++;
@@ -36,12 +37,16 @@ function fixture(t) {
             db.exec(sql);
             return { rows: [], rowCount: 0 };
           }
+          if (failJobInsert && sql.startsWith('INSERT INTO stripe_sandbox_jobs')) {
+            failJobInsert = false;
+            throw new Error('private job store error');
+          }
           const args = [];
           const translated = sql.replace(/\$(\d+)/g, (_, i) => { args.push(params[Number(i)-1]); return '?'; });
           const stmt = db.prepare(translated);
           if (/^SELECT\b|\bRETURNING\b/i.test(sql)) {
             const rows = stmt.all(...args).map(row => Object.fromEntries(Object.entries(row).map(([k,v]) =>
-              [k, v !== null && ['revision','starts_at_ms','expires_at_ms','created_at_seconds'].includes(k) ? String(v) : v])));
+              [k, v !== null && ['revision','starts_at_ms','expires_at_ms','created_at_seconds','received_at_ms','attempts'].includes(k) ? String(v) : v])));
             return { rows, rowCount: rows.length };
           }
           return { rows: [], rowCount: Number(stmt.run(...args).changes) };
@@ -53,6 +58,18 @@ function fixture(t) {
   return {
     store: () => createStore({ enabled: true, environment: 'sandbox', dedicatedSandboxDatabase: true, pool }),
     failCommit: () => { failCommit = true; },
+    failJobInsert: () => { failJobInsert = true; },
+    insertLegacyReference(ref) {
+      const db = new DatabaseSync(file);
+      try {
+        db.prepare('INSERT INTO stripe_sandbox_inbox VALUES (?,?,?,?,?)')
+          .run(ref.eventId,ref.eventType,ref.objectId,ref.createdAtSeconds,ref.receivedAtMs);
+      } finally { db.close(); }
+    },
+    migrate() {
+      const db = new DatabaseSync(file);
+      try { db.exec(schema); } finally { db.close(); }
+    },
     counts: () => [opens, releases],
   };
 }
@@ -164,4 +181,136 @@ test('commit failure rolls back inbox and entitlement, hides details and release
   assert.deepEqual(await f.store().claimSource(key), {status:'claimed',revision:0});
   assert.deepEqual(await store.applyVerified({...key,expectedRevision:0,record}), {status:'applied',revision:1});
   assert.deepEqual(f.counts(), [7,7]);
+});
+
+test('inbox reference and its job commit atomically; failed job creation rolls back receipt', async t => {
+  const f = fixture(t), store = f.store();
+  f.failJobInsert();
+  await assert.rejects(store.enqueue(ref),{message:'SANDBOX_STORE_UNAVAILABLE'});
+  assert.deepEqual(await store.leaseNextStripeEvent({now:200}),{status:'empty'});
+  assert.equal(await store.enqueue(ref),'queued');
+  const job = await store.leaseNextStripeEvent({now:200});
+  assert.equal(job.status,'leased');
+  assert.deepEqual(job.lease.reference,ref);
+  assert.equal(job.lease.attempt,1);
+});
+
+test('leases isolate workers and reclaim abandoned jobs; late workers cannot complete or retry', async t => {
+  const f = fixture(t), a=f.store(), b=f.store();
+  await a.enqueue(ref);
+  const first=(await a.leaseNextStripeEvent({now:200,leaseMs:1000})).lease;
+  assert.equal(first.leaseUntilMs,1200);
+  assert.deepEqual(await b.leaseNextStripeEvent({now:1199,leaseMs:1000}),{status:'empty'});
+  assert.deepEqual(await a.completeStripeEvent({eventId:ref.eventId,leaseId:first.leaseId,now:1200}),{status:'lease-lost'});
+  const second=(await b.leaseNextStripeEvent({now:1200,leaseMs:1000})).lease;
+  assert.notEqual(first.leaseId,second.leaseId);
+  assert.equal(second.attempt,2);
+  assert.deepEqual(await a.retryStripeEvent({eventId:ref.eventId,leaseId:first.leaseId,now:1201,delayMs:1000}),{status:'lease-lost'});
+  assert.deepEqual(await b.completeStripeEvent({eventId:ref.eventId,leaseId:second.leaseId,now:1201}),{status:'completed'});
+  assert.equal(await a.enqueue({...ref,receivedAtMs:5000}),'duplicate');
+  assert.deepEqual(await a.leaseNextStripeEvent({now:5000}),{status:'empty'});
+});
+
+test('retry delays persist across independent connections and duplicates do not reset availability', async t => {
+  const f = fixture(t), a=f.store(), b=f.store();
+  await a.enqueue(ref);
+  const first=(await a.leaseNextStripeEvent({now:200})).lease;
+  assert.deepEqual(await a.retryStripeEvent({eventId:ref.eventId,leaseId:first.leaseId,now:300,delayMs:1000}),{status:'retry-scheduled'});
+  assert.equal(await b.enqueue({...ref,receivedAtMs:301}),'duplicate');
+  assert.deepEqual(await b.leaseNextStripeEvent({now:1299}),{status:'empty'});
+  const next=(await b.leaseNextStripeEvent({now:1300})).lease;
+  assert.equal(next.attempt,2);
+  assert.deepEqual(next.reference,ref);
+});
+
+test('legacy references are backfilled once; rerunning the migration never reopens completed work', async t => {
+  const f = fixture(t), store=f.store();
+  f.insertLegacyReference(ref);
+  assert.deepEqual(await store.leaseNextStripeEvent({now:200}),{status:'empty'});
+  f.migrate();
+  const {lease} = await store.leaseNextStripeEvent({now:200});
+  assert.deepEqual(lease.reference,ref);
+  await store.completeStripeEvent({eventId:ref.eventId,leaseId:lease.leaseId,now:201});
+  f.migrate();
+  assert.deepEqual(await store.leaseNextStripeEvent({now:100000}),{status:'empty'});
+  const legacy={...ref,eventId:'evt_other'};
+  f.insertLegacyReference(legacy);
+  assert.equal(await store.enqueue({...legacy,receivedAtMs:500}),'duplicate');
+  const repaired = await store.leaseNextStripeEvent({now:200});
+  assert.deepEqual(repaired.lease.reference,legacy);
+});
+
+test('job completion failure rolls back and the same lease can finish after reconnecting', async t => {
+  const f=fixture(t), store=f.store();
+  await store.enqueue(ref);
+  const {lease}=await store.leaseNextStripeEvent({now:200});
+  f.failCommit();
+  const input={eventId:ref.eventId,leaseId:lease.leaseId,now:201};
+  await assert.rejects(store.completeStripeEvent(input),{message:'SANDBOX_STORE_UNAVAILABLE'});
+  assert.deepEqual(await f.store().completeStripeEvent(input),{status:'completed'});
+  assert.deepEqual(await store.leaseNextStripeEvent({now:1000000}),{status:'empty'});
+});
+
+test('runner retries provider errors and unresolved ownership, acknowledges only a committed reconciliation', async t => {
+  const f=fixture(t), store=f.store();
+  await store.enqueue(ref);
+  let now=200, reads=0;
+  const base={enabled:true,environment:'sandbox',store,clock:()=>now};
+  assert.deepEqual(await runJob({...base,reconcileReference:async actual=>{
+    assert.deepEqual(actual,ref);reads++;throw new Error('private provider details');
+  }}),{status:'retry-scheduled'});
+  now=30199;
+  assert.deepEqual(await runJob({...base,reconcileReference:async()=>{reads++;}}),{status:'empty'});
+  now=30200;
+  assert.deepEqual(await runJob({...base,reconcileReference:async()=>{reads++;return {status:'not-owned'};}}),
+    {status:'retry-scheduled'});
+  now=90200;
+  assert.deepEqual(await runJob({...base,reconcileReference:async()=>{reads++;return {status:'reconciled'};}}),
+    {status:'retry-scheduled'});
+  now=210200;
+  assert.deepEqual(await runJob({...base,reconcileReference:async()=>{reads++;return {status:'reconciled',access:'revoked',revision:4};}}),
+    {status:'completed'});
+  now=9999999;
+  assert.deepEqual(await runJob({...base,reconcileReference:async()=>{reads++;}}),{status:'empty'});
+  assert.equal(reads,4);
+});
+
+test('disabled runner, unsafe lease durations and wrong lease identifiers never complete jobs', async t => {
+  const f=fixture(t), store=f.store();
+  await store.enqueue(ref);
+  await assert.rejects(runJob({enabled:true,environment:'live',store,reconcileReference:async()=>{throw new Error('unexpected');}}),
+    {message:'STRIPE_JOB_RUNNER_DISABLED'});
+  for (const leaseMs of [0,999,300001,Infinity]) {
+    await assert.rejects(store.leaseNextStripeEvent({now:200,leaseMs}),{message:'INVALID_SANDBOX_STORE_INPUT'});
+  }
+  const {lease}=await store.leaseNextStripeEvent({now:200});
+  await assert.rejects(store.completeStripeEvent({eventId:ref.eventId,leaseId:'forged',now:201}),
+    {message:'INVALID_SANDBOX_STORE_INPUT'});
+  assert.deepEqual(await store.completeStripeEvent({eventId:'evt_other',leaseId:lease.leaseId,now:201}),{status:'lease-lost'});
+  assert.deepEqual(await store.completeStripeEvent({eventId:ref.eventId,leaseId:lease.leaseId,now:201}),{status:'completed'});
+});
+
+test('lease acquisition commit failure leaves the job immediately recoverable', async t => {
+  const f=fixture(t), store=f.store();
+  await store.enqueue(ref);
+  f.failCommit();
+  await assert.rejects(store.leaseNextStripeEvent({now:200}),{message:'SANDBOX_STORE_UNAVAILABLE'});
+  const next=await f.store().leaseNextStripeEvent({now:200});
+  assert.equal(next.status,'leased');
+  assert.equal(next.lease.attempt,1);
+});
+
+test('runner cannot acknowledge after its lease expires even if reconciliation finished', async t => {
+  const f=fixture(t), store=f.store();
+  await store.enqueue(ref);
+  let now=200;
+  const opts={enabled:true,environment:'sandbox',store,clock:()=>now};
+  assert.deepEqual(await runJob({...opts,reconcileReference:async()=>{
+    now=180200;
+    return {status:'reconciled',access:'active',revision:1};
+  }}),{status:'lease-lost'});
+  // The repeated job must obtain canonical data and a new revision again.
+  assert.deepEqual(await runJob({...opts,reconcileReference:async()=>({status:'reconciled',access:'revoked',revision:2})}),
+    {status:'completed'});
+  assert.deepEqual(await store.leaseNextStripeEvent({now:180201}),{status:'empty'});
 });

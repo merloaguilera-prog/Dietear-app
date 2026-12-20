@@ -7,6 +7,24 @@ CREATE TABLE IF NOT EXISTS stripe_sandbox_inbox (
   received_at_ms BIGINT NOT NULL CHECK (received_at_ms >= 0)
 );
 
+-- A durable job for each immutable inbox reference. Apply migrations with
+-- old sandbox writers paused; rerunning the backfill never reopens a job.
+CREATE TABLE IF NOT EXISTS stripe_sandbox_jobs (
+  event_id TEXT PRIMARY KEY NOT NULL REFERENCES stripe_sandbox_inbox(event_id),
+  available_at_ms BIGINT NOT NULL CHECK (available_at_ms >= 0),
+  attempts BIGINT NOT NULL DEFAULT 0 CHECK (attempts >= 0),
+  lease_id TEXT,
+  lease_until_ms BIGINT CHECK (lease_until_ms >= 0),
+  completed_at_ms BIGINT CHECK (completed_at_ms >= 0),
+  CHECK ((lease_id IS NULL AND lease_until_ms IS NULL) OR
+         (lease_id IS NOT NULL AND lease_until_ms IS NOT NULL AND completed_at_ms IS NULL))
+);
+INSERT INTO stripe_sandbox_jobs (event_id,available_at_ms)
+  SELECT event_id,received_at_ms FROM stripe_sandbox_inbox WHERE 1=1
+  ON CONFLICT(event_id) DO NOTHING;
+CREATE INDEX IF NOT EXISTS stripe_sandbox_jobs_pending
+  ON stripe_sandbox_jobs (available_at_ms,event_id) WHERE completed_at_ms IS NULL;
+
 CREATE TABLE IF NOT EXISTS premium_sandbox_sources (
   provider TEXT NOT NULL CHECK (provider IN ('stripe', 'google-play')),
   source_ref TEXT NOT NULL,
