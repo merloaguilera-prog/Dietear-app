@@ -97,6 +97,19 @@ test('claim alone grants nothing; restored same source stays bound to original a
   assert.deepEqual(await f.store().listRecords('account-b'), []);
 });
 
+test('owned revision lookup is read-only and never exposes another account or creates sources', async t => {
+  const f = fixture(t), store = f.store();
+  assert.deepEqual(await store.getOwnedRevision(key), {status:'not-owned'});
+  assert.deepEqual(await store.applyVerified({...key,expectedRevision:0,record}), {status:'stale-or-unowned'});
+  await store.claimSource(key);
+  assert.deepEqual(await store.getOwnedRevision(key), {status:'owned',revision:0});
+  assert.deepEqual(await store.getOwnedRevision({...key,accountId:'account-b'}), {status:'not-owned'});
+  await store.applyVerified({...key,expectedRevision:0,record});
+  assert.deepEqual(await store.getOwnedRevision(key), {status:'owned',revision:1});
+  await store.applyVerified({...key,expectedRevision:1,record:null});
+  assert.deepEqual(await store.getOwnedRevision(key), {status:'owned',revision:2});
+});
+
 test('stale or different account cannot overwrite verified cancellation or revocation', async t => {
   const f = fixture(t);
   const a = f.store(), b = f.store();

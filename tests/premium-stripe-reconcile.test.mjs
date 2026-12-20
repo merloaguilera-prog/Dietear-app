@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { inspectStripeSandboxSubscription as inspect } from '../lib/premium/stripe-reconcile.mjs';
 import { accessFor } from '../lib/premium/entitlements.mjs';
+import { reconcileBoundStripeSandboxSubscription as reconcile } from '../lib/premium/stripe-sandbox-worker.mjs';
 
 const now = 1700000000000;
 const start = now / 1000 - 1000;
@@ -61,7 +62,7 @@ function setup({ months = 3, mutate = () => {}, override = {}, fail = '' } = {})
       this.radar = { earlyFraudWarnings:{ list:get('warnings',warnings) } };
     }
   }
-  return { calls, run: () => inspect({ StripeClient:MockStripe, config, accountId, binding, now, ...override }) };
+  return { calls, data, StripeClient:MockStripe, run: () => inspect({ StripeClient:MockStripe, config, accountId, binding, now, ...override }) };
 }
 test('four paid test plans produce candidates compatible with access policy', async () => {
   for (const months of [1,3,6,12]) {
@@ -157,4 +158,98 @@ test('provider errors are retryable, sanitized and never yield a grant', async (
   for (const fail of ['subscription','invoice','payments','intent','warnings']) {
     await assert.rejects(setup({fail}).run(),{code:'PROVIDER_UNAVAILABLE',message:'PROVIDER_UNAVAILABLE'});
   }
+});
+
+// Exercise the real sandbox inspector through the worker, with a simulated
+// Stripe SDK and revisioned store. No external calls or database service.
+function workerFixture(options = {}) {
+  const fx = setup(options);
+  const key = { accountId,provider:'stripe',sourceRef:binding.subscriptionId };
+  let revision = 0, record = null, owned = true;
+  const store = {
+    async getOwnedRevision(input) {
+      assert.deepEqual(input,key);
+      fx.calls.push(['revision',revision]);
+      return owned ? {status:'owned',revision} : {status:'not-owned'};
+    },
+    async applyVerified(input) {
+      const {expectedRevision, record:next, ...source} = input;
+      assert.deepEqual(source,key);
+      fx.calls.push(['apply',expectedRevision,next]);
+      if (revision !== expectedRevision || !owned) return {status:'stale-or-unowned'};
+      record = next;
+      return {status:'applied',revision:++revision};
+    },
+  };
+  return { ...fx, store, unown:()=>{owned=false;}, compete:()=>{revision++;record=null;},
+    record:()=>record, run:overrides=>reconcile({store, StripeClient:fx.StripeClient,
+      config, accountId, binding, clock:()=>now, ...overrides}) };
+}
+test('worker verifies after revision read; cancellation, revocation and restoration update bound access', async () => {
+  const f = workerFixture({months:6});
+  assert.deepEqual(await f.run(),{status:'reconciled',access:'active',revision:1});
+  assert.deepEqual(f.calls[0],['revision',0]);
+  assert.equal(f.calls[1][0],'client');
+  assert.equal(f.calls.at(-1)[0],'apply');
+  assert.equal(f.record().months,6);
+  f.data.sub.cancel_at_period_end = true;
+  assert.deepEqual(await f.run(),{status:'reconciled',access:'cancelled',revision:2});
+  assert.equal(accessFor({accountId,records:[f.record()],now}),true);
+  f.data.charge.disputed = true;
+  assert.deepEqual(await f.run(),{status:'reconciled',access:'revoked',revision:3});
+  assert.equal(f.record(),null);
+  f.data.charge.disputed = false;
+  assert.deepEqual(await f.run(),{status:'reconciled',access:'cancelled',revision:4});
+  assert.equal(f.record().status,'cancelled');
+});
+test('worker discards an older positive snapshot when a competing revision revokes it', async () => {
+  const f = workerFixture();
+  const write = f.store.applyVerified;
+  let writes = 0;
+  f.store.applyVerified = async input => {
+    if (++writes === 1) {
+      assert.equal(input.record.status,'active');
+      f.data.sub.status = 'canceled';
+      f.compete();
+    }
+    return write(input);
+  };
+  assert.deepEqual(await f.run(),{status:'reconciled',access:'revoked',revision:2});
+  assert.equal(f.record(),null);
+  assert.deepEqual(f.calls.filter(c=>c[0]==='revision'),[['revision',0],['revision',1]]);
+  assert.equal(f.calls.filter(c=>c[0]==='subscription').length,2);
+  assert.equal(f.calls.at(-1)[2],null);
+});
+test('worker terminates after bounded conflicts and requires fresh retry', async () => {
+  const f = workerFixture();
+  const write=f.store.applyVerified;
+  f.store.applyVerified=async input=>{f.compete();return write(input);};
+  await assert.rejects(f.run(),{message:'RECONCILIATION_RETRY_REQUIRED'});
+  assert.equal(f.calls.filter(c=>c[0]==='subscription').length,3);
+  assert.equal(f.record(),null);
+});
+test('worker cannot access unowned bindings, disabled mode or a different account', async () => {
+  const f = workerFixture();
+  await assert.rejects(f.run({config:{...config,environment:'live'}}),{message:'RECONCILIATION_DISABLED'});
+  await assert.rejects(f.run({accountId:'other'}),{message:'INVALID_RECONCILIATION_BINDING'});
+  assert.equal(f.calls.length,0);
+  f.unown();
+  assert.deepEqual(await f.run(),{status:'not-owned'});
+  assert.deepEqual(f.calls,[['revision',0]]);
+});
+test('worker preserves records on provider error and never reports uncommitted success', async () => {
+  const unavailable = workerFixture({fail:'intent'});
+  await assert.rejects(unavailable.run(),{message:'PROVIDER_UNAVAILABLE'});
+  assert.equal(unavailable.calls.some(c=>c[0]==='apply'),false);
+  const f = workerFixture();
+  f.store.applyVerified = async ()=>{throw new Error('SANDBOX_STORE_UNAVAILABLE');};
+  await assert.rejects(f.run(),{message:'SANDBOX_STORE_UNAVAILABLE'});
+  assert.equal(f.record(),null);
+});
+test('worker does not grant a candidate that expires during verification', async () => {
+  const f = workerFixture();
+  let reads = 0;
+  assert.deepEqual(await f.run({clock:()=>++reads===1?now:end*1000}),
+    {status:'reconciled',access:'revoked',revision:1});
+  assert.equal(f.record(),null);
 });
