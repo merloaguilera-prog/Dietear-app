@@ -21,7 +21,10 @@ test("cada receta tiene un nombre único",()=>{
 
 test("cada receta dispone de una celda fotográfica exclusiva",()=>{
  const ownPhotos=expanded.filter(r=>Number.isInteger(r.veganPhoto));
- const count=allIds.length-ownPhotos.length;
+ const vegetarianPhotos=expanded.filter(r=>Number.isInteger(r.vegetarianPhoto));
+ assert.deepEqual(vegetarianPhotos.map(r=>r.vegetarianPhoto),Array.from({length:20},(_,i)=>i));
+ assert.ok(fs.statSync(new URL("../public/dietear-visuals/recipe-sheet-vegetarian.webp",import.meta.url)).size>0);
+ const count=allIds.length-ownPhotos.length-vegetarianPhotos.length;
  assert.deepEqual(ownPhotos.map(r=>r.veganPhoto),Array.from({length:20},(_,i)=>i));
  assert.ok(fs.statSync(new URL("../public/dietear-visuals/recipe-sheet-vegan.webp",import.meta.url)).size>0);
  const sheets=[...photoSource.matchAll(/\{x:\[[\d,]+\],y:\[[\d,]+\]\}/g)];

@@ -128,7 +128,7 @@ test('diet books differ, offer the full catalogue separately and reset when swit
  await expect(page.locator('.recipeIdea')).toHaveCount(1);await expect(page.locator('#recipe-legumbre')).toBeVisible();
  await page.getByRole('button',{name:'Todas las recetas',exact:true}).click();await expect.poll(async()=> (await ids()).length).toBeGreaterThanOrEqual(20);
  await page.getByRole('button',{name:'Ver más recetas compatibles',exact:true}).click();
- await expect(page.locator('.recipeIdea')).toHaveCount(100);
+ await expect(page.locator('.recipeIdea')).toHaveCount(120);
  await page.getByRole('button',{name:'← Cambiar estilo de alimentación',exact:true}).click();
  await page.locator('.dietVisualGrid').getByRole('button',{name:/Vegana/}).click();
  await expect.poll(async()=> (await ids()).length).toBeGreaterThanOrEqual(20);
@@ -340,6 +340,28 @@ test('the vegan book shows twenty illustrated recipes with nutrition and scalabl
  await expect(card.getByText('Copos de avena secos: 100 g')).toBeVisible();
  await expect(card.getByText('Aporte estimado por ración:')).toBeVisible();
  await expect(card.locator('video')).toHaveCount(0);
+ await card.getByRole('button',{name:'Ver vídeo paso a paso'}).click();
+ const video=card.locator('video');
+ await expect(video).toBeVisible();
+ await expect.poll(()=>video.evaluate(el=>el.duration)).toBeGreaterThan(0);
+ await video.evaluate(el=>el.play());
+ await expect.poll(()=>video.evaluate(el=>el.currentTime)).toBeGreaterThan(0);
+ await card.getByRole('button',{name:'Cerrar vídeo'}).click();
+ await expect(video).toHaveCount(0);
+});
+
+test('the vegetarian book opens its own full recipe and plays its cooking guide',async({page})=>{
+ await page.goto('/');await openFeature(page,'Alimentación','Todo Dietas');
+ await page.locator('.dietVisualGrid').getByRole('button',{name:/Vegetariana/}).click();
+ const book=page.getByRole('region',{name:'Libro de recetas: Vegetariana',exact:true});
+ await expect(book.locator('.recipeIdea')).toHaveCount(20);
+ const card=book.locator('#recipe-vegetariana-01');
+ await expect(card.getByRole('img',{name:/Imagen ilustrativa/})).toHaveCSS('background-image',/recipe-sheet-vegetarian\.webp/);
+ await expect(card.getByText('Aporte estimado por ración:')).toBeVisible();
+ await expect(card.getByText(/Alérgenos declarados:.*Leche.*Avena/)).toBeVisible();
+ await card.getByRole('button',{name:'Ver cómo se hace',exact:true}).click();
+ await card.getByRole('spinbutton',{name:/Raciones de/}).fill('2');
+ await expect(card.getByText('Fresas: 260 g')).toBeVisible();
  await card.getByRole('button',{name:'Ver vídeo paso a paso'}).click();
  const video=card.locator('video');
  await expect(video).toBeVisible();

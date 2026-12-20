@@ -4,6 +4,12 @@ const readIndex = value => typeof value === "number" || (typeof value === "strin
  : NaN;
 
 export default function RecipePhoto({recipe}){
+ if(Number.isInteger(recipe?.vegetarianPhoto)&&recipe.vegetarianPhoto>=0&&recipe.vegetarianPhoto<20){
+  const col=recipe.vegetarianPhoto%4,row=Math.floor(recipe.vegetarianPhoto/4);
+  return <span className="recipePhoto" role="img" aria-label={"Imagen ilustrativa de "+recipe.name}
+   style={{aspectRatio:"1",backgroundImage:"url(/dietear-visuals/recipe-sheet-vegetarian.webp)",
+    backgroundSize:"400% 500%",backgroundPosition:`${col/3*100}% ${row/4*100}%`}}/>;
+ }
  if(Number.isInteger(recipe?.veganPhoto)&&recipe.veganPhoto>=0&&recipe.veganPhoto<20){
   const cols=[0,280,560,841,1122], rows=[0,279,558,840,1120,1402];
   const col=recipe.veganPhoto%4,row=Math.floor(recipe.veganPhoto/4);
