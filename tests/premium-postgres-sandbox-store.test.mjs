@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { createPostgresSandboxStore as createStore } from '../lib/premium/postgres-sandbox-store.mjs';
 import { accessFor } from '../lib/premium/entitlements.mjs';
 import { runOneStripeSandboxJob as runJob } from '../lib/premium/stripe-sandbox-job-runner.mjs';
+import { beginDurableStripeSandboxCheckout as beginCheckout } from '../lib/premium/stripe-checkout.mjs';
 
 // Real local transactions with portable SQL, NOT a PostgreSQL integration test.
 // This test-only pool mimics pg's parameter and BIGINT result interfaces.
@@ -46,7 +47,7 @@ function fixture(t) {
           const stmt = db.prepare(translated);
           if (/^SELECT\b|\bRETURNING\b/i.test(sql)) {
             const rows = stmt.all(...args).map(row => Object.fromEntries(Object.entries(row).map(([k,v]) =>
-              [k, v !== null && ['revision','starts_at_ms','expires_at_ms','created_at_seconds','received_at_ms','attempts'].includes(k) ? String(v) : v])));
+              [k, v !== null && ['revision','starts_at_ms','expires_at_ms','created_at_seconds','received_at_ms','attempts','created_at_ms'].includes(k) ? String(v) : v])));
             return { rows, rowCount: rows.length };
           }
           return { rows: [], rowCount: Number(stmt.run(...args).changes) };
@@ -313,4 +314,121 @@ test('runner cannot acknowledge after its lease expires even if reconciliation f
   assert.deepEqual(await runJob({...opts,reconcileReference:async()=>({status:'reconciled',access:'revoked',revision:2})}),
     {status:'completed'});
   assert.deepEqual(await store.leaseNextStripeEvent({now:180201}),{status:'empty'});
+});
+
+const customerId='cus_fixture';
+const fingerprint='a'.repeat(64);
+const checkoutConfig={
+  enabled:true,environment:'sandbox',apiKey:['rk','test','FixtureOnly'].join('_'),
+  origin:'https://dietear.example',priceIds:{1:'price_one',3:'price_three',6:'price_six',12:'price_year'},
+};
+function checkoutSdk({onCreate=()=>{},sessionId='cs_test_fixture'}={}) {
+  const calls=[];
+  class MockStripe {
+    constructor() {
+      this.customers={retrieve:async id=>({id,object:'customer',livemode:false})};
+      this.prices={retrieve:async id=>({
+        id,object:'price',livemode:false,active:true,type:'recurring',billing_scheme:'per_unit',
+        unit_amount:100,custom_unit_amount:null,transform_quantity:null,
+        recurring:{usage_type:'licensed',interval:'month',interval_count:3},
+      })};
+      this.checkout={sessions:{create:async (params,options)=>{
+        calls.push({params,options});
+        onCreate();
+        return {id:sessionId,object:'checkout.session',livemode:false,mode:'subscription',
+          customer:params.customer,client_reference_id:params.client_reference_id,
+          url:'https://checkout.stripe.com/c/pay/'+sessionId};
+      }}};
+    }
+  }
+  return {StripeClient:MockStripe,calls};
+}
+
+test('one-to-one Stripe customer ownership is durable, immutable and does not grant access', async t=>{
+  const f=fixture(t), a=f.store(), b=f.store();
+  assert.deepEqual(await a.prepareStripeCheckout({accountId,months:3,requestFingerprint:fingerprint,now:200}),{status:'not-bound'});
+  assert.deepEqual(await a.bindStripeCustomer({accountId,customerId}),{status:'bound'});
+  assert.deepEqual(await b.bindStripeCustomer({accountId,customerId}),{status:'bound'});
+  assert.deepEqual(await b.bindStripeCustomer({accountId:'other',customerId}),{status:'conflict'});
+  assert.deepEqual(await b.bindStripeCustomer({accountId,customerId:'cus_other'}),{status:'conflict'});
+  assert.deepEqual(await b.prepareStripeCheckout({accountId:'other',months:3,requestFingerprint:fingerprint,now:200}),{status:'not-bound'});
+  assert.deepEqual(await b.listRecords(accountId),[]);
+});
+
+test('attempt is reused across connections; altered plan/config or expired window never mints another', async t=>{
+  const f=fixture(t), a=f.store(), b=f.store();
+  await a.bindStripeCustomer({accountId,customerId});
+  const input={accountId,months:3,requestFingerprint:fingerprint,now:200};
+  const first=await a.prepareStripeCheckout(input);
+  assert.equal(first.status,'ready');
+  assert.equal(first.sessionId,null);
+  assert.deepEqual(await b.prepareStripeCheckout({...input,now:500}),first);
+  for (const patch of [{months:6},{requestFingerprint:'b'.repeat(64)},{now:1800201},{now:199}]) {
+    assert.deepEqual(await b.prepareStripeCheckout({...input,...patch}),{status:'reconciliation-required'});
+  }
+  await b.claimSource(key);
+  assert.deepEqual(await a.prepareStripeCheckout(input),{status:'reconciliation-required'});
+});
+
+test('session reference can only attach to its own attempt and cannot be replaced or shared', async t=>{
+  const f=fixture(t), store=f.store();
+  await store.bindStripeCustomer({accountId,customerId});
+  await store.bindStripeCustomer({accountId:'other',customerId:'cus_other'});
+  const make=accountId=>store.prepareStripeCheckout({accountId,months:3,requestFingerprint:fingerprint,now:200});
+  const a=await make(accountId), b=await make('other');
+  const attach={accountId,attemptId:a.attempt.id,sessionId:'cs_test_fixture'};
+  assert.deepEqual(await store.attachStripeCheckoutSession({...attach,accountId:'other'}),{status:'conflict'});
+  assert.deepEqual(await store.attachStripeCheckoutSession(attach),{status:'recorded'});
+  assert.deepEqual(await f.store().attachStripeCheckoutSession(attach),{status:'recorded'});
+  assert.deepEqual(await store.attachStripeCheckoutSession({...attach,sessionId:'cs_test_different'}),{status:'conflict'});
+  await assert.rejects(store.attachStripeCheckoutSession({...attach,accountId:'other',attemptId:b.attempt.id}),{message:'SANDBOX_STORE_UNAVAILABLE'});
+  await assert.rejects(store.attachStripeCheckoutSession({...attach,sessionId:'cs_live_fixture'}),{message:'INVALID_SANDBOX_STORE_INPUT'});
+  assert.equal((await make(accountId)).sessionId,attach.sessionId);
+  assert.equal((await make('other')).sessionId,null);
+});
+
+test('durable Checkout retries same UUID/parameters after the provider succeeds but database recording fails', async t=>{
+  const f=fixture(t), store=f.store();
+  await store.bindStripeCustomer({accountId,customerId});
+  let first=true;
+  const sdk=checkoutSdk({onCreate:()=>{if(first){first=false;f.failCommit();}}});
+  const opts={StripeClient:sdk.StripeClient,config:checkoutConfig,accountId,months:3,clock:()=>200};
+  await assert.rejects(beginCheckout({...opts,store}),{code:'CHECKOUT_STORE_UNAVAILABLE'});
+  const result=await beginCheckout({...opts,store:f.store()});
+  assert.equal(result.sessionId,'cs_test_fixture');
+  assert.equal(sdk.calls.length,2);
+  assert.deepEqual(sdk.calls[0],sdk.calls[1]);
+  assert.match(sdk.calls[0].options.idempotencyKey,/^dietear-sandbox-checkout-[0-9a-f-]{36}$/);
+  assert.deepEqual(await store.listRecords(accountId),[]);
+  await assert.rejects(beginCheckout({...opts,store,config:{...checkoutConfig,origin:'https://changed.example'}}),
+    {code:'CHECKOUT_RECONCILIATION_REQUIRED'});
+  await assert.rejects(beginCheckout({...opts,store,months:6}),{code:'CHECKOUT_RECONCILIATION_REQUIRED'});
+  assert.equal(sdk.calls.length,2);
+});
+
+test('durable Checkout never calls provider before committed attempt; blocks new session after prior ID', async t=>{
+  const f=fixture(t), store=f.store(), sdk=checkoutSdk();
+  const opts={StripeClient:sdk.StripeClient,config:checkoutConfig,accountId,months:3,clock:()=>200,store};
+  await assert.rejects(beginCheckout(opts),{code:'CUSTOMER_NOT_BOUND'});
+  await store.bindStripeCustomer({accountId,customerId});
+  f.failCommit();
+  await assert.rejects(beginCheckout(opts),{code:'CHECKOUT_STORE_UNAVAILABLE'});
+  assert.equal(sdk.calls.length,0);
+  await beginCheckout(opts);
+  const second=checkoutSdk({sessionId:'cs_test_other'});
+  await assert.rejects(beginCheckout({...opts,StripeClient:second.StripeClient}),{code:'CHECKOUT_SESSION_CONFLICT'});
+  await assert.rejects(beginCheckout({...opts,clock:()=>1800201}),{code:'CHECKOUT_RECONCILIATION_REQUIRED'});
+  assert.equal(sdk.calls.length,1);
+});
+
+test('durable Checkout records late provider response for reconciliation but never returns an expired link', async t=>{
+  const f=fixture(t), store=f.store();
+  await store.bindStripeCustomer({accountId,customerId});
+  let now=200;
+  const sdk=checkoutSdk({onCreate:()=>{now=1800201;}});
+  const opts={StripeClient:sdk.StripeClient,config:checkoutConfig,accountId,months:3,clock:()=>now,store};
+  await assert.rejects(beginCheckout(opts),{code:'CHECKOUT_RECONCILIATION_REQUIRED'});
+  await assert.rejects(beginCheckout(opts),{code:'CHECKOUT_RECONCILIATION_REQUIRED'});
+  assert.equal(sdk.calls.length,1);
+  assert.deepEqual(await store.listRecords(accountId),[]);
 });

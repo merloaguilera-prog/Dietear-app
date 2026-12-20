@@ -47,3 +47,25 @@ CREATE TABLE IF NOT EXISTS premium_sandbox_sources (
 );
 CREATE INDEX IF NOT EXISTS premium_sandbox_sources_account
   ON premium_sandbox_sources (account_id);
+
+-- A dedicated sandbox account/customer mapping, populated only by a trusted
+-- authenticated provisioning flow. No card data, email or secret keys.
+CREATE TABLE IF NOT EXISTS stripe_sandbox_customers (
+  account_id TEXT PRIMARY KEY NOT NULL,
+  customer_id TEXT UNIQUE NOT NULL,
+  UNIQUE (account_id, customer_id)
+);
+
+-- Conservative first-purchase pilot: one attempt per account, retained even
+-- after its retry window. A verified lifecycle transition must be implemented
+-- before opening another attempt (never mint one just because time elapsed).
+CREATE TABLE IF NOT EXISTS stripe_sandbox_checkout_attempts (
+  account_id TEXT PRIMARY KEY NOT NULL,
+  customer_id TEXT NOT NULL,
+  attempt_id TEXT UNIQUE NOT NULL,
+  months INTEGER NOT NULL CHECK (months IN (1,3,6,12)),
+  request_fingerprint TEXT NOT NULL,
+  created_at_ms BIGINT NOT NULL CHECK (created_at_ms >= 0),
+  session_id TEXT UNIQUE,
+  FOREIGN KEY (account_id,customer_id) REFERENCES stripe_sandbox_customers(account_id,customer_id)
+);
