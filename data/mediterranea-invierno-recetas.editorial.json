@@ -1,0 +1,1085 @@
+{
+  "schemaVersion": 1,
+  "status": "editorial-review-required",
+  "notes": [
+    "Cantidades orientativas por una ración para revisión editorial, no validadas por profesional sanitario.",
+    "Las etiquetas reviewFlags son pistas de revisión, NO declaraciones completas de alérgenos ni garantía de ausencia.",
+    "Comprobar ingredientes comerciales, contaminación cruzada y equivalencias en seco/cocido antes de publicar.",
+    "No mostrar valores nutricionales calculados hasta contrastar tablas de composición y rendimientos."
+  ],
+  "recipes": [
+    {
+      "name": "Lentejas estofadas con verduras",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "lentejas secas",
+          "quantity": 70,
+          "unit": "g"
+        },
+        {
+          "name": "zanahoria",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "name": "pimiento rojo",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "name": "tomate triturado",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "agua",
+          "quantity": 350,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Lavar las verduras y cortarlas.",
+        "Pochar cebolla y pimiento con aceite; incorporar zanahoria y tomate.",
+        "Añadir lentejas y agua; cocer hasta que estén tiernas, ajustando líquido y tiempo según variedad."
+      ],
+      "reviewFlags": [
+        "legumbres"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Crema de calabacín y tortilla francesa",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "calabacín",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "name": "patata",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 40,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "huevo",
+          "quantity": 2,
+          "unit": "unidades"
+        },
+        {
+          "name": "agua",
+          "quantity": 250,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Cocer calabacín, patata y cebolla con agua hasta ablandar.",
+        "Triturar con parte del aceite y ajustar textura.",
+        "Cuajar dos huevos batidos en sartén con el aceite restante, asegurando cocción completa."
+      ],
+      "reviewFlags": [
+        "huevo"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Arroz integral con pollo y verduras",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "arroz integral seco",
+          "quantity": 70,
+          "unit": "g"
+        },
+        {
+          "name": "pechuga de pollo",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "name": "calabacín",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "name": "pimiento",
+          "quantity": 70,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 40,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Cocer el arroz integral según el envase.",
+        "Saltear verduras troceadas con aceite.",
+        "Añadir pollo cortado y cocinar completamente; mezclar con arroz."
+      ],
+      "reviewFlags": [],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Ensalada de tomate y caballa",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "tomate",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "name": "caballa en conserva al natural",
+          "quantity": 90,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "pan integral",
+          "quantity": 50,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Lavar y trocear tomate y cebolla.",
+        "Escurrir la caballa y mezclar con las verduras.",
+        "Aliñar con aceite y servir con pan integral."
+      ],
+      "reviewFlags": [
+        "pescado",
+        "gluten (si el pan contiene trigo)"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Garbanzos con espinacas",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "garbanzos cocidos escurridos",
+          "quantity": 180,
+          "unit": "g"
+        },
+        {
+          "name": "espinacas",
+          "quantity": 160,
+          "unit": "g"
+        },
+        {
+          "name": "ajo",
+          "quantity": 5,
+          "unit": "g"
+        },
+        {
+          "name": "tomate triturado",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Lavar las espinacas y escurrir los garbanzos.",
+        "Saltear ajo y tomate en aceite; incorporar espinacas.",
+        "Agregar garbanzos y calentar hasta servir."
+      ],
+      "reviewFlags": [
+        "legumbres"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Sopa de verduras con garbanzos",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "garbanzos cocidos escurridos",
+          "quantity": 130,
+          "unit": "g"
+        },
+        {
+          "name": "zanahoria",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "puerro",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "name": "calabacín",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "agua",
+          "quantity": 400,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Lavar y cortar verduras.",
+        "Cocerlas en agua hasta ablandar.",
+        "Añadir garbanzos escurridos y aceite y calentar."
+      ],
+      "reviewFlags": [
+        "legumbres"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Pescado al horno con patata y tomate",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "merluza",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "patata",
+          "quantity": 180,
+          "unit": "g"
+        },
+        {
+          "name": "tomate",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Precalentar el horno a 190 °C.",
+        "Cortar patata y cebolla finas y hornear con aceite hasta casi tiernas.",
+        "Añadir tomate y merluza; hornear hasta que el pescado esté bien cocinado."
+      ],
+      "reviewFlags": [
+        "pescado"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Revuelto de champiñones y espárragos",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "huevo",
+          "quantity": 2,
+          "unit": "unidades"
+        },
+        {
+          "name": "champiñones",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "espárragos verdes",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "pan integral",
+          "quantity": 50,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Limpiar y trocear verduras.",
+        "Saltearlas en aceite hasta tiernas.",
+        "Añadir huevo batido y cocinar completamente; servir con pan."
+      ],
+      "reviewFlags": [
+        "huevo",
+        "gluten (si el pan contiene trigo)"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Pisto andaluz con huevo",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "calabacín",
+          "quantity": 180,
+          "unit": "g"
+        },
+        {
+          "name": "berenjena",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "name": "pimiento rojo",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "tomate triturado",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "name": "huevo",
+          "quantity": 2,
+          "unit": "unidades"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Lavar y trocear las hortalizas",
+        "Cocinar cebolla y pimiento con aceite; incorporar berenjena, calabacín y tomate hasta ablandar",
+        "Añadir huevos y cocinarlos completamente"
+      ],
+      "reviewFlags": [
+        "huevo"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Merluza a la plancha con brócoli",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "merluza",
+          "quantity": 160,
+          "unit": "g"
+        },
+        {
+          "name": "brócoli",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "name": "patata",
+          "quantity": 140,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "limón",
+          "quantity": 20,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Cocer patata y brócoli hasta que estén tiernos",
+        "Cocinar la merluza por ambos lados hasta que esté completamente hecha",
+        "Servir con aceite y limón"
+      ],
+      "reviewFlags": [
+        "pescado"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Ensalada templada de alubias blancas",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "alubias blancas cocidas escurridas",
+          "quantity": 180,
+          "unit": "g"
+        },
+        {
+          "name": "pimiento rojo",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "calabacín",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "name": "tomate",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Lavar y cortar las verduras",
+        "Saltear pimiento y calabacín con aceite",
+        "Agregar alubias y tomate y calentar antes de servir"
+      ],
+      "reviewFlags": [
+        "legumbres"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Tortilla de espinacas con ensalada",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "huevo",
+          "quantity": 2,
+          "unit": "unidades"
+        },
+        {
+          "name": "espinacas",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "name": "tomate",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "lechuga",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "name": "pan integral",
+          "quantity": 40,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Lavar y saltear las espinacas",
+        "Añadir huevos batidos y cuajar completamente",
+        "Servir con ensalada de tomate y lechuga y pan"
+      ],
+      "reviewFlags": [
+        "huevo",
+        "gluten posible en pan"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Pasta integral con tomate y atún",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "pasta integral seca",
+          "quantity": 75,
+          "unit": "g"
+        },
+        {
+          "name": "atún en conserva al natural escurrido",
+          "quantity": 90,
+          "unit": "g"
+        },
+        {
+          "name": "tomate triturado",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 40,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Cocer la pasta según el envase",
+        "Pochar cebolla con aceite y añadir tomate",
+        "Incorporar atún escurrido y mezclar con la pasta"
+      ],
+      "reviewFlags": [
+        "pescado",
+        "gluten posible en pasta"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Ensalada de quinoa y hortalizas",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "quinoa seca",
+          "quantity": 65,
+          "unit": "g"
+        },
+        {
+          "name": "pepino",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "name": "tomate",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "name": "pimiento",
+          "quantity": 70,
+          "unit": "g"
+        },
+        {
+          "name": "garbanzos cocidos escurridos",
+          "quantity": 90,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Lavar y cocer la quinoa siguiendo el envase",
+        "Lavar y cortar las hortalizas",
+        "Mezclar quinoa enfriada, garbanzos y verduras; aliñar"
+      ],
+      "reviewFlags": [
+        "legumbres"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Pollo al limón con verduras",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "pechuga de pollo",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "zanahoria",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "name": "calabacín",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "patata",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "limón",
+          "quantity": 25,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Cocer o asar la patata",
+        "Saltear zanahoria y calabacín con aceite",
+        "Cocinar completamente el pollo y añadir zumo de limón al final"
+      ],
+      "reviewFlags": [],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Crema de zanahoria con huevo cocido",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "zanahoria",
+          "quantity": 230,
+          "unit": "g"
+        },
+        {
+          "name": "patata",
+          "quantity": 90,
+          "unit": "g"
+        },
+        {
+          "name": "puerro",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "name": "huevo",
+          "quantity": 2,
+          "unit": "unidades"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "agua",
+          "quantity": 350,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Cocer zanahoria, patata y puerro hasta ablandar",
+        "Triturar con aceite y ajustar la textura",
+        "Cocer los huevos hasta que estén completamente hechos, pelar y servir"
+      ],
+      "reviewFlags": [
+        "huevo"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Gazpachuelo malagueño adaptado",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "merluza",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "name": "patata",
+          "quantity": 160,
+          "unit": "g"
+        },
+        {
+          "name": "zanahoria",
+          "quantity": 70,
+          "unit": "g"
+        },
+        {
+          "name": "huevo",
+          "quantity": 1,
+          "unit": "unidad"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "limón",
+          "quantity": 15,
+          "unit": "g"
+        },
+        {
+          "name": "agua",
+          "quantity": 450,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Cocer patata y zanahoria en agua",
+        "Añadir merluza y cocinar completamente",
+        "Cocer el huevo por separado, trocearlo y servir con aceite y limón; esta versión no utiliza mayonesa"
+      ],
+      "reviewFlags": [
+        "pescado",
+        "huevo"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Salteado de verduras con tofu",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "tofu firme",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "brócoli",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "zanahoria",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "name": "pimiento rojo",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "arroz integral seco",
+          "quantity": 55,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Cocer el arroz según el envase",
+        "Lavar y saltear las verduras",
+        "Añadir tofu en dados, calentar completamente y servir con arroz"
+      ],
+      "reviewFlags": [
+        "soja"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Berenjenas rellenas de verduras y pavo",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "berenjena",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "name": "carne picada de pavo",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "name": "tomate triturado",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Partir y asar la berenjena hasta ablandar",
+        "Extraer parte de la pulpa y cocinar con cebolla, tomate y pavo hasta que esté completamente hecho",
+        "Rellenar las mitades y hornear hasta servir"
+      ],
+      "reviewFlags": [],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Sopa de tomate y tostada integral",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "tomate triturado",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "name": "zanahoria",
+          "quantity": 70,
+          "unit": "g"
+        },
+        {
+          "name": "pan integral",
+          "quantity": 70,
+          "unit": "g"
+        },
+        {
+          "name": "queso fresco",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "agua",
+          "quantity": 200,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Cocer tomate, cebolla y zanahoria con agua hasta ablandar",
+        "Triturar con aceite",
+        "Tostar el pan y servir con queso fresco"
+      ],
+      "reviewFlags": [
+        "gluten posible en pan",
+        "leche"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Potaje de garbanzos con calabaza",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "garbanzos cocidos escurridos",
+          "quantity": 180,
+          "unit": "g"
+        },
+        {
+          "name": "calabaza",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "name": "cebolla",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "name": "espinacas",
+          "quantity": 90,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "agua",
+          "quantity": 250,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Lavar y trocear calabaza y cebolla",
+        "Cocerlas con agua hasta ablandar",
+        "Añadir garbanzos y espinacas y cocinar; incorporar aceite al servir"
+      ],
+      "reviewFlags": [
+        "legumbres"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Pechuga de pavo con judías verdes",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "pechuga de pavo",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "judías verdes",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "name": "patata",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "limón",
+          "quantity": 20,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Cocer judías y patata hasta que estén tiernas",
+        "Cocinar completamente la pechuga de pavo",
+        "Servir con aceite y limón"
+      ],
+      "reviewFlags": [],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Sardinas al horno con ensalada",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "sardinas limpias",
+          "quantity": 170,
+          "unit": "g"
+        },
+        {
+          "name": "tomate",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "name": "lechuga",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "patata",
+          "quantity": 160,
+          "unit": "g"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Hornear la patata cortada hasta ablandar",
+        "Añadir sardinas y hornear hasta cocinarlas completamente",
+        "Lavar y servir la ensalada con aceite"
+      ],
+      "reviewFlags": [
+        "pescado"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    },
+    {
+      "name": "Ensalada de lentejas con pimientos",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "lentejas cocidas escurridas",
+          "quantity": 180,
+          "unit": "g"
+        },
+        {
+          "name": "pimiento rojo",
+          "quantity": 90,
+          "unit": "g"
+        },
+        {
+          "name": "tomate",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "name": "pepino",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "name": "huevo",
+          "quantity": 1,
+          "unit": "unidad"
+        },
+        {
+          "name": "aceite de oliva virgen extra",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Lavar y cortar las hortalizas",
+        "Cocer el huevo completamente y enfriar",
+        "Mezclar lentejas escurridas, verduras y huevo troceado; aliñar"
+      ],
+      "reviewFlags": [
+        "huevo",
+        "legumbres"
+      ],
+      "allergenStatus": "unverified",
+      "nutritionStatus": "unverified"
+    }
+  ]
+}
