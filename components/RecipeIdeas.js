@@ -10,6 +10,8 @@ import VeganRecipeNutrition from './VeganRecipeNutrition';
 import VeganRecipeVideo from './VeganRecipeVideo';
 import VeganMenuIdeas from './VeganMenuIdeas';
 import VegetarianMenuIdeas from './VegetarianMenuIdeas';
+import GeneralMenuIdeas from './GeneralMenuIdeas';
+import {generalMenuStyle} from '../lib/general-menu-ideas.mjs';
 import ReadingControls from './ReadingControls';
 import {dietGuide} from '../lib/diet-guides.mjs';
 
@@ -47,6 +49,7 @@ export default function RecipeIdeas({onChoose, maxMinutes=null, mealType='all', 
     {curated && <section className="dietGuide" aria-label={"En qué consiste la dieta "+style}><h4>¿En qué consiste la dieta {style}?</h4><ReadingControls key={style} title={"la dieta "+style} summary={dietGuide(style)} preferredRate={profile.readingRate} onRateChange={readingRate=>onPreferencesChange?.({readingRate})}/><p>Después de esta explicación encontrarás el recetario disponible para este estilo. Las dietas terapéuticas sin recetario validado se identifican como pendientes.</p></section>}
     {curated&&styleInfo.key==='vegan'&&mealType==='all'&&!maxMinutes&&<VeganMenuIdeas recipes={recipes} restrictions={restrictions} dislikes={dislikes} onViewRecipe={viewMenuRecipe}/>}
     {curated&&styleInfo.key==='vegetarian'&&mealType==='all'&&!maxMinutes&&<VegetarianMenuIdeas recipes={recipes} restrictions={restrictions} dislikes={dislikes} onViewRecipe={viewMenuRecipe}/>}
+    {curated&&generalMenuStyle(style)&&mealType==='all'&&!maxMinutes&&<GeneralMenuIdeas key={generalMenuStyle(style)} style={generalMenuStyle(style)} recipes={recipes} restrictions={restrictions} dislikes={dislikes} onViewRecipe={viewMenuRecipe}/>}
     {requiresClinicalReview&&<p className="recipeStyleNote" role="status"><strong>Selección de ideas en revisión, no dieta terapéutica validada.</strong> Estas recetas no garantizan la cantidad de sodio, fibra, energía o hidratos adecuada, ni certificación halal. No generes un plan clínico automático: revisa ingredientes, etiquetas, porciones y necesidades con un profesional sanitario cuando corresponda.</p>}
     <p className="recipeStyleNote">{styleInfo.note} Las fotografías son ilustrativas; revisa siempre los ingredientes de la ficha.</p>
     {curated&&<div className="recipeBookScope">
