@@ -1,4 +1,8 @@
 import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+const expandedRecipes=JSON.parse(readFileSync(new URL('../../lib/recipes-expanded.json',import.meta.url),'utf8'));
+const baseRecipeSource=readFileSync(new URL('../../lib/recipes.js',import.meta.url),'utf8');
+const expectedCatalogueIds=[...baseRecipeSource.matchAll(/\{id:"([^"]+)",mealTypes:/g)].map(m=>'recipe-'+m[1]).concat(expandedRecipes.map(r=>'recipe-'+r.id)).sort();
 const nav=(page,name)=>page.locator('nav').getByRole('button',{name,exact:true});
 async function openFeature(page,tab,feature){await nav(page,tab).click();await page.locator('.featureGrid').getByRole('button',{name:new RegExp(feature.replace(/[?]/g,'\\?'))}).click();}
 async function closeEntryHelp(page){const close=page.getByRole('button',{name:'Cerrar ayuda de datos'});if(await close.isVisible())await close.click();}
@@ -128,7 +132,8 @@ test('diet books differ, offer the full catalogue separately and reset when swit
  await expect(page.locator('.recipeIdea')).toHaveCount(1);await expect(page.locator('#recipe-legumbre')).toBeVisible();
  await page.getByRole('button',{name:'Todas las recetas',exact:true}).click();await expect.poll(async()=> (await ids()).length).toBeGreaterThanOrEqual(20);
  await page.getByRole('button',{name:'Ver más recetas compatibles',exact:true}).click();
- await expect(page.locator('.recipeIdea')).toHaveCount(120);
+ await expect(page.locator('.recipeIdea')).toHaveCount(expectedCatalogueIds.length);
+ await expect.poll(async()=> (await ids()).sort()).toEqual(expectedCatalogueIds);
  await page.getByRole('button',{name:'← Cambiar estilo de alimentación',exact:true}).click();
  await page.locator('.dietVisualGrid').getByRole('button',{name:/Vegana/}).click();
  await expect.poll(async()=> (await ids()).length).toBeGreaterThanOrEqual(20);
