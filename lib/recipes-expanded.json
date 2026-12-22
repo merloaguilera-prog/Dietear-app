@@ -3211,5 +3211,434 @@
       "iron": 8.6,
       "saturated": 1.9
     }
+  },
+  {
+    "id": "proteina-01",
+    "name": "Tostada de centeno con huevo revuelto y espinacas",
+    "minutes": 15,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Pan de centeno",
+        75,
+        "g"
+      ],
+      [
+        "Huevo sin cáscara",
+        100,
+        "g"
+      ],
+      [
+        "Espinacas",
+        80,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        7,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Tuesta el pan y saltea las espinacas con el aceite.",
+      "Bate los huevos, añádelos a la sartén y remueve hasta que estén completamente cuajados.",
+      "Sirve el revuelto sobre la tostada."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "protein",
+    "proteinPhoto": 0,
+    "allergens": [
+      "Centeno (gluten)",
+      "Huevo"
+    ],
+    "nutrition": {
+      "kcal": 417.5,
+      "calcium": 190,
+      "sodium": 657.6,
+      "fiber": 6.1,
+      "protein": 21.2,
+      "fat": 19.3,
+      "carbs": 39.8,
+      "sugars": 3.6,
+      "iron": 6.1,
+      "saturated": 4.6
+    }
+  },
+  {
+    "id": "proteina-02",
+    "name": "Bol de yogur griego con quinoa, pera y nueces",
+    "minutes": 10,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Yogur griego natural desnatado",
+        200,
+        "g"
+      ],
+      [
+        "Quinoa cocida",
+        130,
+        "g"
+      ],
+      [
+        "Pera",
+        120,
+        "g"
+      ],
+      [
+        "Nueces",
+        20,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Lava la pera y córtala en dados.",
+      "Mezcla la quinoa cocida fría con el yogur y la pera; añade las nueces troceadas."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "protein",
+    "proteinPhoto": 1,
+    "allergens": [
+      "Leche",
+      "Nueces"
+    ],
+    "nutrition": {
+      "kcal": 473.2,
+      "calcium": 272.5,
+      "sodium": 82.7,
+      "fiber": 8.7,
+      "protein": 29.6,
+      "fat": 16.5,
+      "carbs": 55.9,
+      "sugars": 19.8,
+      "iron": 2.9,
+      "saturated": 1.8
+    }
+  },
+  {
+    "id": "proteina-03",
+    "name": "Tortitas saladas de garbanzos y huevo con champiñones",
+    "minutes": 25,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Garbanzos cocidos y escurridos",
+        130,
+        "g"
+      ],
+      [
+        "Huevo sin cáscara",
+        100,
+        "g"
+      ],
+      [
+        "Champiñones",
+        100,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        8,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Tritura los garbanzos con el huevo hasta obtener una masa espesa.",
+      "Calienta una sartén con parte del aceite y cocina porciones pequeñas por ambas caras hasta cuajar bien.",
+      "Saltea los champiñones laminados con el resto del aceite y sírvelos junto a las tortitas."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "protein",
+    "proteinPhoto": 2,
+    "allergens": [
+      "Huevo"
+    ],
+    "nutrition": {
+      "kcal": 448.9,
+      "calcium": 122.8,
+      "sodium": 156.3,
+      "fiber": 10.9,
+      "protein": 27.2,
+      "fat": 21.2,
+      "carbs": 39.6,
+      "sugars": 8.6,
+      "iron": 6.1,
+      "saturated": 4.6
+    }
+  },
+  {
+    "id": "proteina-04",
+    "name": "Tostada integral con tofu dorado y pimiento asado",
+    "minutes": 25,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Pan integral de trigo sin ingredientes animales",
+        75,
+        "g"
+      ],
+      [
+        "Tofu firme natural",
+        130,
+        "g"
+      ],
+      [
+        "Pimiento rojo",
+        120,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        8,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Corta el pimiento en tiras y cocínalo en una sartén hasta que esté tierno.",
+      "Escurre el tofu, córtalo en láminas y dóralo por ambos lados con el aceite.",
+      "Tuesta el pan y coloca encima el tofu y el pimiento."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "protein",
+    "proteinPhoto": 3,
+    "allergens": [
+      "Trigo (gluten)",
+      "Soja"
+    ],
+    "nutrition": {
+      "kcal": 478.1,
+      "calcium": 1017.1,
+      "sodium": 364.4,
+      "fiber": 10,
+      "protein": 33,
+      "fat": 22.3,
+      "carbs": 42.9,
+      "sugars": null,
+      "iron": 5.9,
+      "saturated": 3.4
+    }
+  },
+  {
+    "id": "proteina-05",
+    "name": "Vasito de queso cottage con remolacha y nueces",
+    "minutes": 10,
+    "mealTypes": [
+      "midmorning1",
+      "snack1",
+      "snack2"
+    ],
+    "ingredients": [
+      [
+        "Queso fresco granulado tipo cottage",
+        160,
+        "g"
+      ],
+      [
+        "Remolacha cocida",
+        100,
+        "g"
+      ],
+      [
+        "Nueces",
+        15,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Corta la remolacha cocida en dados y escurre el queso si es necesario.",
+      "Reparte el queso y la remolacha en un cuenco y termina con las nueces troceadas."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "protein",
+    "proteinPhoto": 4,
+    "allergens": [
+      "Leche",
+      "Nueces"
+    ],
+    "nutrition": {
+      "kcal": 271.7,
+      "calcium": 208.3,
+      "sodium": 570.1,
+      "fiber": 3,
+      "protein": 20.7,
+      "fat": 13.6,
+      "carbs": 19.6,
+      "sugars": 14.8,
+      "iron": 1.4,
+      "saturated": 2.9
+    }
+  },
+  {
+    "id": "proteina-06",
+    "name": "Rollitos de maíz con alubias negras y queso cottage",
+    "minutes": 15,
+    "mealTypes": [
+      "midmorning1",
+      "snack1",
+      "snack2"
+    ],
+    "ingredients": [
+      [
+        "Tortillas de maíz",
+        60,
+        "g"
+      ],
+      [
+        "Alubias negras cocidas y escurridas",
+        100,
+        "g"
+      ],
+      [
+        "Queso fresco granulado tipo cottage",
+        100,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Escurre las alubias y aplasta ligeramente con un tenedor.",
+      "Templa las tortillas según el envase y reparte alubias y queso.",
+      "Enrolla y sirve."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "protein",
+    "proteinPhoto": 5,
+    "allergens": [
+      "Leche"
+    ],
+    "nutrition": {
+      "kcal": 343.8,
+      "calcium": 186.6,
+      "sodium": 336,
+      "fiber": 12.5,
+      "protein": 22.7,
+      "fat": 4.5,
+      "carbs": 55.3,
+      "sugars": 4.8,
+      "iron": 3,
+      "saturated": 1.6
+    }
+  },
+  {
+    "id": "proteina-07",
+    "name": "Gratinado de coliflor con tofu y mozzarella",
+    "minutes": 40,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      [
+        "Coliflor",
+        250,
+        "g"
+      ],
+      [
+        "Tofu firme natural",
+        180,
+        "g"
+      ],
+      [
+        "Queso mozzarella con cuajo microbiano",
+        70,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        10,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Cuece la coliflor en floretes hasta que esté casi tierna y escúrrela.",
+      "Corta el tofu en dados y mézclalo con la coliflor y el aceite en una fuente.",
+      "Reparte la mozzarella por encima y gratina a 200 °C hasta que se dore y el conjunto esté caliente."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "protein",
+    "proteinPhoto": 6,
+    "allergens": [
+      "Soja",
+      "Leche"
+    ],
+    "nutrition": {
+      "kcal": 619.4,
+      "calcium": 1638,
+      "sodium": 440.6,
+      "fiber": 9.1,
+      "protein": 51.4,
+      "fat": 41.9,
+      "carbs": 19.1,
+      "sugars": null,
+      "iron": 6.2,
+      "saturated": 13.7
+    }
+  },
+  {
+    "id": "proteina-08",
+    "name": "Frittata de guisantes y pimiento con queso cottage",
+    "minutes": 30,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      [
+        "Guisantes cocidos y escurridos",
+        150,
+        "g"
+      ],
+      [
+        "Pimiento rojo",
+        120,
+        "g"
+      ],
+      [
+        "Huevo sin cáscara",
+        150,
+        "g"
+      ],
+      [
+        "Queso fresco granulado tipo cottage",
+        100,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        9,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Saltea el pimiento en dados con el aceite y añade los guisantes.",
+      "Bate los huevos, mezcla con el queso y añade a una sartén apta para horno junto con las verduras.",
+      "Termina al horno a 180 °C hasta que el centro esté firme y completamente cuajado."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "protein",
+    "proteinPhoto": 7,
+    "allergens": [
+      "Huevo",
+      "Leche"
+    ],
+    "nutrition": {
+      "kcal": 532.3,
+      "calcium": 244,
+      "sodium": 530.5,
+      "fiber": 10.8,
+      "protein": 38.5,
+      "fat": 26.2,
+      "carbs": 36.5,
+      "sugars": 18.5,
+      "iron": 5.6,
+      "saturated": 7.3
+    }
   }
 ]

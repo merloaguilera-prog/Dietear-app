@@ -69,7 +69,7 @@ test('new catalogue entries require editorial selection before entering a defaul
 test('new nonclinical collections contain real unique recipes and remain separate from clinical diets',()=>{
  const byId=new Map(recipes.map(r=>[r.id,r]));
  for(const book of Object.values(ADDITIONAL_RECIPE_BOOKS)){
-  const expected=book===ADDITIONAL_RECIPE_BOOKS.fiber?20:12;
+  const expected=[ADDITIONAL_RECIPE_BOOKS.fiber,ADDITIONAL_RECIPE_BOOKS.proteinIdeas].includes(book)?20:12;
   assert.equal(book.recipeIds.length,expected,book.name);
   assert.equal(new Set(book.recipeIds).size,expected,book.name);
   for(const id of book.recipeIds)assert.ok(byId.has(id),id);
@@ -79,7 +79,7 @@ test('new nonclinical collections contain real unique recipes and remain separat
  assert.equal(recipeBookForStyle('Hiposódica').recipeIds.length,12);
 });
 
-test('muscle and protein collections are culinary ideas, not certified macros',()=>{assert.equal(recipeBookForStyle('Rica en proteínas').recipeIds.length,12);assert.equal(recipeBookForStyle('Ganancia muscular').recipeIds.length,12);});
+test('muscle and protein collections are culinary ideas, not certified macros',()=>{assert.equal(recipeBookForStyle('Rica en proteínas').recipeIds.length,20);assert.equal(recipeBookForStyle('Ganancia muscular').recipeIds.length,12);});
 
 test('seven clinical collections remain blocked from automatic planning',()=>{for(const style of ['Hiposódica','Musulmana / Halal','Diabética','Hipocalórica','Hipercalórica','Baja en fibra','Baja en residuos']){assert.equal(recipeBookForStyle(style).recipeIds.length,12,style);}});
 
