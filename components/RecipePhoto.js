@@ -4,6 +4,12 @@ const readIndex = value => typeof value === "number" || (typeof value === "strin
  : NaN;
 
 export default function RecipePhoto({recipe}){
+ if(Number.isInteger(recipe?.lactosePhoto)&&recipe.lactosePhoto>=0&&recipe.lactosePhoto<8){
+  const col=recipe.lactosePhoto%4,row=Math.floor(recipe.lactosePhoto/4);
+  return <span className="recipePhoto" role="img" aria-label={"Imagen ilustrativa generada de "+recipe.name}
+   style={{aspectRatio:"1",backgroundImage:"url(/dietear-visuals/recipe-sheet-lactose.webp)",
+    backgroundSize:"400% 200%",backgroundPosition:`${col/3*100}% ${row*100}%`}}/>;
+ }
  if(Number.isInteger(recipe?.musclePhoto)&&recipe.musclePhoto>=0&&recipe.musclePhoto<8){
   const col=recipe.musclePhoto%4,row=Math.floor(recipe.musclePhoto/4);
   return <span className="recipePhoto" role="img" aria-label={"Imagen ilustrativa generada de "+recipe.name}

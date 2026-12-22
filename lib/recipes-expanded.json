@@ -4086,5 +4086,435 @@
       "iron": 6.3,
       "saturated": 10.7
     }
+  },
+  {
+    "id": "lactosa-01",
+    "name": "Tostadas de centeno con crema de alubias y zanahoria asada",
+    "minutes": 25,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Pan de centeno",
+        75,
+        "g"
+      ],
+      [
+        "Alubias blancas cocidas y escurridas",
+        110,
+        "g"
+      ],
+      [
+        "Zanahoria",
+        110,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        7,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Corta la zanahoria en tiras y ásala a 200 °C hasta que esté tierna.",
+      "Tritura las alubias escurridas con el aceite y un poco de agua.",
+      "Tuesta el pan y reparte la crema y la zanahoria."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "lactose",
+    "lactosePhoto": 0,
+    "allergens": [
+      "Centeno (gluten)"
+    ],
+    "nutrition": {
+      "kcal": 454.1,
+      "calcium": 190.1,
+      "sodium": 534.9,
+      "fiber": 14.4,
+      "protein": 18.1,
+      "fat": 10.1,
+      "carbs": 74.4,
+      "sugars": 8.5,
+      "iron": 6.6,
+      "saturated": 1.6
+    }
+  },
+  {
+    "id": "lactosa-02",
+    "name": "Avena horneada con pera y almendras",
+    "minutes": 32,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Copos de avena secos",
+        60,
+        "g"
+      ],
+      [
+        "Pera",
+        170,
+        "g"
+      ],
+      [
+        "Almendras",
+        20,
+        "g"
+      ],
+      [
+        "Agua",
+        140,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        5,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Corta la pera y mezcla parte con la avena y el agua.",
+      "Vierte en una fuente untada con aceite; añade el resto de la pera y las almendras picadas.",
+      "Hornea a 180 °C hasta que la avena esté tierna y la superficie dorada."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "lactose",
+    "lactosePhoto": 1,
+    "allergens": [
+      "Avena (gluten)",
+      "Almendras"
+    ],
+    "nutrition": {
+      "kcal": 484.3,
+      "calcium": 104.6,
+      "sodium": 11.2,
+      "fiber": 13.8,
+      "protein": 12.7,
+      "fat": 19.1,
+      "carbs": 70.8,
+      "sugars": 18,
+      "iron": 3.6,
+      "saturated": 2.2
+    }
+  },
+  {
+    "id": "lactosa-03",
+    "name": "Huevos revueltos con pimiento rojo y pan de centeno",
+    "minutes": 18,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Huevo sin cáscara",
+        100,
+        "g"
+      ],
+      [
+        "Pimiento rojo",
+        130,
+        "g"
+      ],
+      [
+        "Pan de centeno",
+        70,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        8,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Corta el pimiento y saltéalo con aceite hasta que esté tierno.",
+      "Añade los huevos batidos y remueve hasta que estén completamente cuajados.",
+      "Sirve con el pan tostado."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "lactose",
+    "lactosePhoto": 2,
+    "allergens": [
+      "Huevo",
+      "Centeno (gluten)"
+    ],
+    "nutrition": {
+      "kcal": 428.8,
+      "calcium": 116.3,
+      "sodium": 569.5,
+      "fiber": 6.8,
+      "protein": 19.8,
+      "fat": 20.2,
+      "carbs": 42.4,
+      "sugars": 8.5,
+      "iron": 4.3,
+      "saturated": 4.7
+    }
+  },
+  {
+    "id": "lactosa-04",
+    "name": "Tortillas de maíz con crema de boniato y plátano",
+    "minutes": 25,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Tortillas de maíz",
+        60,
+        "g"
+      ],
+      [
+        "Boniato",
+        160,
+        "g"
+      ],
+      [
+        "Plátano",
+        100,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Cuece o asa el boniato hasta que esté tierno y aplástalo.",
+      "Templa las tortillas siguiendo el envase y reparte el puré.",
+      "Añade el plátano cortado en rodajas y sirve."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "lactose",
+    "lactosePhoto": 3,
+    "allergens": [],
+    "nutrition": {
+      "kcal": 357.4,
+      "calcium": 101.6,
+      "sodium": 116,
+      "fiber": 11.2,
+      "protein": 7,
+      "fat": 2.1,
+      "carbs": 81.8,
+      "sugars": 19.4,
+      "iron": 2,
+      "saturated": 0.4
+    }
+  },
+  {
+    "id": "lactosa-05",
+    "name": "Manzana asada rellena de nueces y avena",
+    "minutes": 30,
+    "mealTypes": [
+      "midmorning1",
+      "snack1",
+      "snack2"
+    ],
+    "ingredients": [
+      [
+        "Manzana con piel",
+        180,
+        "g"
+      ],
+      [
+        "Nueces",
+        20,
+        "g"
+      ],
+      [
+        "Copos de avena secos",
+        25,
+        "g"
+      ],
+      [
+        "Agua",
+        30,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Parte la manzana, retira el corazón y coloca las mitades en una fuente.",
+      "Mezcla la avena, las nueces picadas y el agua; rellena el hueco.",
+      "Hornea a 180 °C hasta que la manzana esté tierna."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "lactose",
+    "lactosePhoto": 4,
+    "allergens": [
+      "Nueces",
+      "Avena (gluten)"
+    ],
+    "nutrition": {
+      "kcal": 319.2,
+      "calcium": 44.3,
+      "sodium": 4.9,
+      "fiber": 8.2,
+      "protein": 6.8,
+      "fat": 15,
+      "carbs": 44.5,
+      "sugars": 19.5,
+      "iron": 1.9,
+      "saturated": 1.6
+    }
+  },
+  {
+    "id": "lactosa-06",
+    "name": "Bastones de boniato con crema de garbanzos y limón",
+    "minutes": 32,
+    "mealTypes": [
+      "midmorning1",
+      "snack1",
+      "snack2"
+    ],
+    "ingredients": [
+      [
+        "Boniato",
+        180,
+        "g"
+      ],
+      [
+        "Garbanzos cocidos y escurridos",
+        110,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        8,
+        "g"
+      ],
+      [
+        "Zumo de limón",
+        10,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Corta el boniato en bastones, úntalos con parte del aceite y hornéalos a 200 °C hasta dorar.",
+      "Tritura los garbanzos con el resto del aceite, el limón y un poco de agua.",
+      "Sirve los bastones con la crema."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "lactose",
+    "lactosePhoto": 5,
+    "allergens": [],
+    "nutrition": {
+      "kcal": 408.1,
+      "calcium": 108.6,
+      "sodium": 107,
+      "fiber": 13.8,
+      "protein": 12.6,
+      "fat": 11,
+      "carbs": 67.1,
+      "sugars": 13.1,
+      "iron": 4.3,
+      "saturated": 1.4
+    }
+  },
+  {
+    "id": "lactosa-07",
+    "name": "Arroz integral salteado con coliflor y alubias negras",
+    "minutes": 25,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      [
+        "Arroz integral cocido",
+        180,
+        "g"
+      ],
+      [
+        "Coliflor",
+        160,
+        "g"
+      ],
+      [
+        "Alubias negras cocidas y escurridas",
+        150,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        10,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Cuece la coliflor en floretes hasta que esté tierna.",
+      "Saltea con aceite, añade el arroz y las alubias escurridas.",
+      "Calienta todo bien antes de servir."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "lactose",
+    "lactosePhoto": 6,
+    "allergens": [],
+    "nutrition": {
+      "kcal": 547.8,
+      "calcium": 81.2,
+      "sodium": 56.9,
+      "fiber": 19.1,
+      "protein": 21.3,
+      "fat": 13,
+      "carbs": 89.6,
+      "sugars": 4,
+      "iron": 4.9,
+      "saturated": 2.3
+    }
+  },
+  {
+    "id": "lactosa-08",
+    "name": "Berenjenas rellenas de quinoa, garbanzos y tomate",
+    "minutes": 40,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      [
+        "Berenjena",
+        240,
+        "g"
+      ],
+      [
+        "Quinoa cocida",
+        150,
+        "g"
+      ],
+      [
+        "Garbanzos cocidos y escurridos",
+        140,
+        "g"
+      ],
+      [
+        "Tomate",
+        150,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        10,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Abre la berenjena por la mitad y hornéala a 200 °C hasta que se ablande.",
+      "Extrae parte de la pulpa y mézclala con el tomate picado, quinoa, garbanzos y aceite.",
+      "Rellena las mitades y hornea hasta que estén calientes y tiernas."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "lactose",
+    "lactosePhoto": 7,
+    "allergens": [],
+    "nutrition": {
+      "kcal": 585,
+      "calcium": 130.8,
+      "sodium": 32.8,
+      "fiber": 23.8,
+      "protein": 22.7,
+      "fat": 17.2,
+      "carbs": 90.3,
+      "sugars": 20.4,
+      "iron": 7.3,
+      "saturated": 2.2
+    }
   }
 ]

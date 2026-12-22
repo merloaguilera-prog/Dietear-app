@@ -15,7 +15,7 @@ test('eight distinct books contain real recipes compatible with their ingredient
  assert.equal(books.length,8);
  const byId=new Map(recipes.map(recipe=>[recipe.id,recipe]));
  for(const book of books){
-  const expected=[RECIPE_BOOKS.vegan,RECIPE_BOOKS.vegetarian,RECIPE_BOOKS.maintenance].includes(book)?20:16;
+  const expected=book===RECIPE_BOOKS.lactose?24:[RECIPE_BOOKS.vegan,RECIPE_BOOKS.vegetarian,RECIPE_BOOKS.maintenance].includes(book)?20:16;
   assert.equal(book.recipeIds.length,expected,book.name);
   assert.equal(new Set(book.recipeIds).size,expected,book.name);
   for(const id of book.recipeIds){assert.ok(byId.has(id),id);assert.equal(recipeFitsStyle(byId.get(id),book.name),true,book.name+': '+id);}

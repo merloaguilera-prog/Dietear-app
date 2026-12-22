@@ -63,7 +63,7 @@ export default function RecipeIdeas({onChoose, maxMinutes=null, mealType='all', 
     {!bookPending&&!visible.length&&<p>No hay coincidencias. Prueba otro ingrediente, revisa tus exclusiones o cambia los filtros.</p>}
     <div className="recipeBookGrid">{visible.map(r=>{
       const illustrated=Number.isInteger(r.veganPhoto)||Number.isInteger(r.vegetarianPhoto);
-      const documented=illustrated||['fiber','protein','muscle'].includes(r.editorialCollection)&&r.nutrition&&Array.isArray(r.allergens);
+      const documented=illustrated||['fiber','protein','muscle','lactose'].includes(r.editorialCollection)&&r.nutrition&&Array.isArray(r.allergens);
       const people=portions[r.id]||Math.max(1,Math.min(20,Number(profile.people)||1)), slot=slots[r.id]||r.mealTypes[0];
       return <article className="recipeIdea" id={'recipe-'+r.id} key={r.id}>
         <div className="recipeImageWrap"><RecipePhoto recipe={r}/><span className="recipeTime">{r.minutes} min</span><button type="button" className="recipeFavorite" aria-label={(favorites.includes(r.id)?'Quitar de favoritas: ':'Guardar favorita: ')+r.name} aria-pressed={favorites.includes(r.id)} onClick={()=>toggleFavorite(r.id)}>{favorites.includes(r.id)?'♥':'♡'}</button></div>
