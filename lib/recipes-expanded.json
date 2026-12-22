@@ -2803,6 +2803,7 @@
     ],
     "emoji": "🥗",
     "editorialCollection": "fiber",
+    "fiberPhoto": 0,
     "allergens": [
       "Avena (gluten)",
       "Huevo"
@@ -2860,6 +2861,7 @@
     ],
     "emoji": "🥗",
     "editorialCollection": "fiber",
+    "fiberPhoto": 1,
     "allergens": [
       "Centeno (gluten)"
     ],
@@ -2911,6 +2913,7 @@
     ],
     "emoji": "🥗",
     "editorialCollection": "fiber",
+    "fiberPhoto": 2,
     "allergens": [
       "Leche",
       "Avellanas"
@@ -2966,6 +2969,7 @@
     ],
     "emoji": "🥗",
     "editorialCollection": "fiber",
+    "fiberPhoto": 3,
     "allergens": [
       "Avena (gluten)",
       "Leche"
@@ -3020,6 +3024,7 @@
     ],
     "emoji": "🥗",
     "editorialCollection": "fiber",
+    "fiberPhoto": 4,
     "allergens": [],
     "nutrition": {
       "kcal": 240.5,
@@ -3076,6 +3081,7 @@
     ],
     "emoji": "🥗",
     "editorialCollection": "fiber",
+    "fiberPhoto": 5,
     "allergens": [],
     "nutrition": {
       "kcal": 515,
@@ -3132,6 +3138,7 @@
     ],
     "emoji": "🥗",
     "editorialCollection": "fiber",
+    "fiberPhoto": 6,
     "allergens": [],
     "nutrition": {
       "kcal": 531.8,
@@ -3188,6 +3195,7 @@
     ],
     "emoji": "🥗",
     "editorialCollection": "fiber",
+    "fiberPhoto": 7,
     "allergens": [
       "Trigo (gluten)"
     ],
