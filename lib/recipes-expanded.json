@@ -2766,5 +2766,450 @@
   {"id":"vegetariana-17","name":"Coliflor asada con salsa de tahini y yogur","minutes":38,"ingredients":[["Coliflor",290,"g"],["Tahini de sésamo",23,"g"],["Yogur natural entero",130,"g"],["Aceite de oliva",10,"g"],["Zumo de limón",12,"g"]],"steps":["Corta la coliflor en rodajas gruesas y ásalas con el aceite a 210 °C hasta que estén tiernas y doradas.","Mezcla el tahini con el yogur y el zumo de limón.","Sirve la salsa por encima de la coliflor asada."],"mealTypes":["dinner"],"emoji":"🥗","vegetarianPhoto":16,"allergens":["Sésamo","Leche"],"nutrition":{"kcal":379.7,"protein":14.0,"carbs":26.2,"fat":27.4,"fiber":8.0,"sugars":12.0,"saturated":6.2,"sodium":173.6,"calcium":319.9,"iron":3.4}},
   {"id":"vegetariana-18","name":"Ensalada templada de patata, guisantes y huevo","minutes":27,"ingredients":[["Patata",210,"g"],["Guisantes cocidos y escurridos",125,"g"],["Huevo sin cáscara",100,"g"],["Aceite de oliva",9,"g"]],"steps":["Cuece la patata en dados y los guisantes hasta que estén tiernos.","Cuece los huevos hasta que la yema esté firme. Pélalos y córtalos.","Mezcla con el aceite y sirve templado."],"mealTypes":["dinner"],"emoji":"🥗","vegetarianPhoto":17,"allergens":["Huevo"],"nutrition":{"kcal":489.3,"protein":23.6,"carbs":57.0,"fat":19.0,"fiber":11.3,"sugars":9.5,"saturated":4.5,"sodium":158.5,"calcium":115.0,"iron":5.4}},
   {"id":"vegetariana-19","name":"Pimientos rellenos de arroz, setas y feta","minutes":42,"ingredients":[["Pimiento rojo",230,"g"],["Arroz integral cocido",150,"g"],["Champiñones",130,"g"],["Queso feta con cuajo microbiano",60,"g"],["Aceite de oliva",8,"g"]],"steps":["Abre los pimientos, retira las semillas y hornéalos a 200 °C unos diez minutos.","Saltea los champiñones con el aceite y mezcla con el arroz integral cocido y el feta.","Rellena los pimientos y hornéalos hasta que estén tiernos."],"mealTypes":["dinner"],"emoji":"🥗","vegetarianPhoto":18,"allergens":["Leche"],"nutrition":{"kcal":502.6,"protein":18.9,"carbs":58.8,"fat":23.5,"fiber":8.5,"sugars":12.6,"saturated":9.7,"sodium":705.3,"calcium":320.4,"iron":2.9}},
-  {"id":"vegetariana-20","name":"Canelones de espinacas y ricota con tomate","minutes":44,"ingredients":[["Pasta integral de trigo seca",70,"g"],["Espinacas",155,"g"],["Queso ricota entero",110,"g"],["Tomate",210,"g"],["Aceite de oliva",8,"g"]],"steps":["Usa placas integrales sin relleno y prepáralas según el envase.","Saltea las espinacas y mézclalas, una vez escurridas, con la ricota. Rellena las placas.","Reduce el tomate con el aceite y cubre los canelones. Hornea a 190 °C hasta que estén bien calientes."],"mealTypes":["dinner"],"emoji":"🥗","vegetarianPhoto":19,"allergens":["Trigo (gluten)","Leche"],"nutrition":{"kcal":555.6,"protein":24.3,"carbs":73.2,"fat":22.3,"fiber":12.4,"sugars":8.4,"saturated":8.6,"sodium":258.3,"calcium":421.4,"iron":7.5}}
+  {"id":"vegetariana-20","name":"Canelones de espinacas y ricota con tomate","minutes":44,"ingredients":[["Pasta integral de trigo seca",70,"g"],["Espinacas",155,"g"],["Queso ricota entero",110,"g"],["Tomate",210,"g"],["Aceite de oliva",8,"g"]],"steps":["Usa placas integrales sin relleno y prepáralas según el envase.","Saltea las espinacas y mézclalas, una vez escurridas, con la ricota. Rellena las placas.","Reduce el tomate con el aceite y cubre los canelones. Hornea a 190 °C hasta que estén bien calientes."],"mealTypes":["dinner"],"emoji":"🥗","vegetarianPhoto":19,"allergens":["Trigo (gluten)","Leche"],"nutrition":{"kcal":555.6,"protein":24.3,"carbs":73.2,"fat":22.3,"fiber":12.4,"sugars":8.4,"saturated":8.6,"sodium":258.3,"calcium":421.4,"iron":7.5}},
+  {
+    "id": "fibra-01",
+    "name": "Crepes de avena con ciruelas",
+    "minutes": 20,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Copos de avena secos",
+        55,
+        "g"
+      ],
+      [
+        "Huevo sin cáscara",
+        100,
+        "g"
+      ],
+      [
+        "Ciruelas sin hueso",
+        130,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        5,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Tritura la avena y mézclala con el huevo y un poco de agua hasta obtener una masa fluida.",
+      "Calienta una sartén con el aceite y cocina crepes finas por ambos lados hasta cuajar.",
+      "Corta las ciruelas y repártelas sobre las crepes."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "fiber",
+    "fiberPhoto": 0,
+    "allergens": [
+      "Avena (gluten)",
+      "Huevo"
+    ],
+    "nutrition": {
+      "kcal": 455.5,
+      "calcium": 92.4,
+      "sodium": 145.4,
+      "fiber": 7.4,
+      "protein": 20.7,
+      "fat": 18.5,
+      "carbs": 52.8,
+      "sugars": 13.8,
+      "iron": 4.3,
+      "saturated": 4.4
+    }
+  },
+  {
+    "id": "fibra-02",
+    "name": "Tostada de centeno con crema de garbanzos y remolacha",
+    "minutes": 12,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Pan de centeno",
+        75,
+        "g"
+      ],
+      [
+        "Garbanzos cocidos y escurridos",
+        90,
+        "g"
+      ],
+      [
+        "Remolacha cocida",
+        75,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        7,
+        "g"
+      ],
+      [
+        "Zumo de limón",
+        10,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Tritura los garbanzos con la remolacha, el limón y el aceite hasta obtener una crema.",
+      "Tuesta el pan y reparte la crema justo antes de servir."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "fiber",
+    "fiberPhoto": 1,
+    "allergens": [
+      "Centeno (gluten)"
+    ],
+    "nutrition": {
+      "kcal": 438.9,
+      "calcium": 111.5,
+      "sodium": 516.5,
+      "fiber": 12.7,
+      "protein": 15.6,
+      "fat": 12,
+      "carbs": 69.1,
+      "sugars": 13.4,
+      "iron": 5.4,
+      "saturated": 1.7
+    }
+  },
+  {
+    "id": "fibra-03",
+    "name": "Bol de quinoa con yogur, fresas y avellanas",
+    "minutes": 10,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Quinoa cocida",
+        145,
+        "g"
+      ],
+      [
+        "Yogur natural entero",
+        125,
+        "g"
+      ],
+      [
+        "Fresas",
+        120,
+        "g"
+      ],
+      [
+        "Avellanas",
+        18,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Lava y corta las fresas.",
+      "Mezcla la quinoa cocida fría con el yogur y las fresas; termina con las avellanas troceadas."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "fiber",
+    "fiberPhoto": 2,
+    "allergens": [
+      "Leche",
+      "Avellanas"
+    ],
+    "nutrition": {
+      "kcal": 401.7,
+      "calcium": 215.6,
+      "sodium": 68.9,
+      "fiber": 8.2,
+      "protein": 14.2,
+      "fat": 18.1,
+      "carbs": 48.9,
+      "sugars": 13.7,
+      "iron": 3.6,
+      "saturated": 3.8
+    }
+  },
+  {
+    "id": "fibra-04",
+    "name": "Pera asada con crumble de avena y yogur",
+    "minutes": 27,
+    "mealTypes": [
+      "midmorning1",
+      "snack1",
+      "snack2"
+    ],
+    "ingredients": [
+      [
+        "Pera",
+        170,
+        "g"
+      ],
+      [
+        "Copos de avena secos",
+        30,
+        "g"
+      ],
+      [
+        "Yogur natural entero",
+        100,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        4,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Parte la pera por la mitad y retira el corazón.",
+      "Mezcla la avena con el aceite y repártela sobre la pera.",
+      "Hornea a 190 °C hasta que la pera esté tierna y la avena dorada; acompaña de yogur."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "fiber",
+    "fiberPhoto": 3,
+    "allergens": [
+      "Avena (gluten)",
+      "Leche"
+    ],
+    "nutrition": {
+      "kcal": 307,
+      "calcium": 151.9,
+      "sodium": 49.6,
+      "fiber": 8.3,
+      "protein": 8,
+      "fat": 9.4,
+      "carbs": 50.9,
+      "sugars": 21.5,
+      "iron": 1.7,
+      "saturated": 3
+    }
+  },
+  {
+    "id": "fibra-05",
+    "name": "Dip de alubias negras con pimiento crujiente",
+    "minutes": 10,
+    "mealTypes": [
+      "midmorning1",
+      "snack1",
+      "snack2"
+    ],
+    "ingredients": [
+      [
+        "Alubias negras cocidas y escurridas",
+        110,
+        "g"
+      ],
+      [
+        "Pimiento rojo",
+        120,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        7,
+        "g"
+      ],
+      [
+        "Zumo de limón",
+        10,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Tritura las alubias con el aceite, el limón y un poco de agua si hace falta.",
+      "Lava y corta el pimiento en tiras y sírvelo con la crema."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "fiber",
+    "fiberPhoto": 4,
+    "allergens": [],
+    "nutrition": {
+      "kcal": 240.5,
+      "calcium": 38.8,
+      "sodium": 6.1,
+      "fiber": 12.1,
+      "protein": 11,
+      "fat": 8,
+      "carbs": 34,
+      "sugars": 5.6,
+      "iron": 2.9,
+      "saturated": 1.2
+    }
+  },
+  {
+    "id": "fibra-06",
+    "name": "Boniato relleno de lentejas y remolacha",
+    "minutes": 40,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      [
+        "Boniato",
+        240,
+        "g"
+      ],
+      [
+        "Lentejas cocidas y escurridas",
+        150,
+        "g"
+      ],
+      [
+        "Remolacha cocida",
+        100,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        10,
+        "g"
+      ],
+      [
+        "Zumo de limón",
+        10,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Abre el boniato a lo largo y hornéalo a 200 °C hasta que esté tierno.",
+      "Mezcla las lentejas escurridas con la remolacha en dados, el aceite y el limón.",
+      "Rellena el boniato y sirve templado."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "fiber",
+    "fiberPhoto": 5,
+    "allergens": [],
+    "nutrition": {
+      "kcal": 515,
+      "calcium": 117.2,
+      "sodium": 212.3,
+      "fiber": 21.1,
+      "protein": 19,
+      "fat": 10.9,
+      "carbs": 89.1,
+      "sugars": 20.9,
+      "iron": 7.3,
+      "saturated": 1.5
+    }
+  },
+  {
+    "id": "fibra-07",
+    "name": "Guiso de garbanzos con coliflor y boniato",
+    "minutes": 35,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      [
+        "Garbanzos cocidos y escurridos",
+        155,
+        "g"
+      ],
+      [
+        "Coliflor",
+        160,
+        "g"
+      ],
+      [
+        "Boniato",
+        140,
+        "g"
+      ],
+      [
+        "Tomate",
+        160,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        10,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Corta la coliflor y el boniato en trozos y sofríe el tomate picado con el aceite.",
+      "Añade las verduras y agua suficiente; cocina tapado hasta que estén tiernas.",
+      "Incorpora los garbanzos escurridos, calienta bien y sirve."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "fiber",
+    "fiberPhoto": 6,
+    "allergens": [],
+    "nutrition": {
+      "kcal": 531.8,
+      "calcium": 169.3,
+      "sodium": 144,
+      "fiber": 21.1,
+      "protein": 20.4,
+      "fat": 14.9,
+      "carbs": 84.8,
+      "sugars": 20.6,
+      "iron": 6.5,
+      "saturated": 2.1
+    }
+  },
+  {
+    "id": "fibra-08",
+    "name": "Pasta integral con crema de alubias blancas y brócoli",
+    "minutes": 25,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      [
+        "Pasta integral de trigo seca",
+        75,
+        "g"
+      ],
+      [
+        "Alubias blancas cocidas y escurridas",
+        125,
+        "g"
+      ],
+      [
+        "Brócoli",
+        160,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        9,
+        "g"
+      ],
+      [
+        "Zumo de limón",
+        10,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Cuece la pasta según el envase y el brócoli hasta que esté tierno.",
+      "Tritura las alubias con aceite, limón y un poco del agua de cocción.",
+      "Mezcla la pasta con la crema y añade el brócoli antes de servir."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "fiber",
+    "fiberPhoto": 7,
+    "allergens": [
+      "Trigo (gluten)"
+    ],
+    "nutrition": {
+      "kcal": 573.9,
+      "calcium": 210.1,
+      "sodium": 65.1,
+      "fiber": 19,
+      "protein": 27.1,
+      "fat": 12.3,
+      "carbs": 97.7,
+      "sugars": 5.5,
+      "iron": 8.6,
+      "saturated": 1.9
+    }
+  }
 ]

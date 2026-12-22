@@ -69,8 +69,9 @@ test('new catalogue entries require editorial selection before entering a defaul
 test('new nonclinical collections contain real unique recipes and remain separate from clinical diets',()=>{
  const byId=new Map(recipes.map(r=>[r.id,r]));
  for(const book of Object.values(ADDITIONAL_RECIPE_BOOKS)){
-  assert.equal(book.recipeIds.length,12,book.name);
-  assert.equal(new Set(book.recipeIds).size,12,book.name);
+  const expected=book===ADDITIONAL_RECIPE_BOOKS.fiber?20:12;
+  assert.equal(book.recipeIds.length,expected,book.name);
+  assert.equal(new Set(book.recipeIds).size,expected,book.name);
   for(const id of book.recipeIds)assert.ok(byId.has(id),id);
   assert.ok(selectRecipeBook(recipes,book.name).length>=20,book.name);
  }

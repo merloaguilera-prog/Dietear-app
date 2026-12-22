@@ -24,7 +24,17 @@ test("cada receta dispone de una celda fotográfica exclusiva",()=>{
  const vegetarianPhotos=expanded.filter(r=>Number.isInteger(r.vegetarianPhoto));
  assert.deepEqual(vegetarianPhotos.map(r=>r.vegetarianPhoto),Array.from({length:20},(_,i)=>i));
  assert.ok(fs.statSync(new URL("../public/dietear-visuals/recipe-sheet-vegetarian.webp",import.meta.url)).size>0);
- const count=allIds.length-ownPhotos.length-vegetarianPhotos.length;
+ const fiberPhotos=expanded.filter(r=>Number.isInteger(r.fiberPhoto));
+ assert.deepEqual(fiberPhotos.map(r=>r.id),Array.from({length:8},(_,i)=>'fibra-'+String(i+1).padStart(2,'0')));
+ assert.deepEqual(fiberPhotos.map(r=>r.fiberPhoto),Array.from({length:8},(_,i)=>i));
+ assert.ok(fiberPhotos.every(r=>r.editorialCollection==='fiber'&&!Number.isInteger(r.veganPhoto)&&!Number.isInteger(r.vegetarianPhoto)));
+ const fiberAsset=fs.readFileSync(new URL("../public/dietear-visuals/recipe-sheet-fiber.webp",import.meta.url));
+ assert.ok(fiberAsset.length>10000);
+ assert.equal(fiberAsset.toString("ascii",0,4),"RIFF");
+ assert.equal(fiberAsset.toString("ascii",8,12),"WEBP");
+ assert.match(photoSource,/recipe-sheet-fiber\.webp/);
+ assert.match(photoSource,/recipe\.fiberPhoto%4/);
+ const count=allIds.length-ownPhotos.length-vegetarianPhotos.length-fiberPhotos.length;
  assert.deepEqual(ownPhotos.map(r=>r.veganPhoto),Array.from({length:20},(_,i)=>i));
  assert.ok(fs.statSync(new URL("../public/dietear-visuals/recipe-sheet-vegan.webp",import.meta.url)).size>0);
  const sheets=[...photoSource.matchAll(/\{x:\[[\d,]+\],y:\[[\d,]+\]\}/g)];
