@@ -3640,5 +3640,451 @@
       "iron": 5.6,
       "saturated": 7.3
     }
+  },
+  {
+    "id": "musculo-01",
+    "name": "Tortitas de plátano y avena con yogur",
+    "minutes": 20,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Plátano",
+        120,
+        "g"
+      ],
+      [
+        "Copos de avena secos",
+        55,
+        "g"
+      ],
+      [
+        "Huevo sin cáscara",
+        100,
+        "g"
+      ],
+      [
+        "Yogur natural entero",
+        100,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        5,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Machaca parte del plátano y mezcla con la avena y el huevo.",
+      "Cocina tortitas pequeñas con el aceite por ambas caras hasta cuajar bien.",
+      "Sirve con el yogur y el plátano restante en rodajas."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "muscle",
+    "musclePhoto": 0,
+    "allergens": [
+      "Avena (gluten)",
+      "Huevo",
+      "Leche"
+    ],
+    "nutrition": {
+      "kcal": 563.5,
+      "calcium": 211.7,
+      "sodium": 192.6,
+      "fiber": 8.7,
+      "protein": 24.6,
+      "fat": 21.7,
+      "carbs": 70,
+      "sugars": 20.3,
+      "iron": 4.5,
+      "saturated": 6.7
+    }
+  },
+  {
+    "id": "musculo-02",
+    "name": "Tostada integral con revuelto de tofu y champiñones",
+    "minutes": 18,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Pan integral de trigo sin ingredientes animales",
+        75,
+        "g"
+      ],
+      [
+        "Tofu firme natural",
+        150,
+        "g"
+      ],
+      [
+        "Champiñones",
+        120,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        8,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Escurre el tofu y desmenúzalo con un tenedor.",
+      "Saltea los champiñones laminados con el aceite, añade el tofu y cocina hasta calentar bien.",
+      "Tuesta el pan y reparte encima el revuelto."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "muscle",
+    "musclePhoto": 1,
+    "allergens": [
+      "Trigo (gluten)",
+      "Soja"
+    ],
+    "nutrition": {
+      "kcal": 502.1,
+      "calcium": 1148.9,
+      "sodium": 368.4,
+      "fiber": 9.2,
+      "protein": 39,
+      "fat": 24.1,
+      "carbs": 40.1,
+      "sugars": null,
+      "iron": 6.5,
+      "saturated": 3.6
+    }
+  },
+  {
+    "id": "musculo-03",
+    "name": "Huevos al horno con tomate y garbanzos",
+    "minutes": 30,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Huevo sin cáscara",
+        100,
+        "g"
+      ],
+      [
+        "Garbanzos cocidos y escurridos",
+        110,
+        "g"
+      ],
+      [
+        "Tomate",
+        170,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        8,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Cocina el tomate triturado con el aceite hasta obtener una salsa.",
+      "Añade los garbanzos escurridos y vierte en una fuente pequeña apta para horno.",
+      "Casca los huevos y hornea a 190 °C hasta que estén completamente cuajados."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "muscle",
+    "musclePhoto": 2,
+    "allergens": [
+      "Huevo"
+    ],
+    "nutrition": {
+      "kcal": 424.7,
+      "calcium": 127,
+      "sodium": 158.4,
+      "fiber": 10.4,
+      "protein": 23.8,
+      "fat": 20.7,
+      "carbs": 37.5,
+      "sugars": 10.1,
+      "iron": 5.4,
+      "saturated": 4.6
+    }
+  },
+  {
+    "id": "musculo-04",
+    "name": "Avena horneada con fresas y queso cottage",
+    "minutes": 32,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "ingredients": [
+      [
+        "Copos de avena secos",
+        60,
+        "g"
+      ],
+      [
+        "Fresas",
+        140,
+        "g"
+      ],
+      [
+        "Queso fresco granulado tipo cottage",
+        120,
+        "g"
+      ],
+      [
+        "Huevo sin cáscara",
+        50,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Mezcla la avena, el huevo y el queso; incorpora parte de las fresas troceadas.",
+      "Vierte en un recipiente apto para horno y hornea a 180 °C hasta que el centro esté firme y cuajado.",
+      "Deja templar y añade las fresas restantes."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "muscle",
+    "musclePhoto": 3,
+    "allergens": [
+      "Avena (gluten)",
+      "Leche",
+      "Huevo"
+    ],
+    "nutrition": {
+      "kcal": 440.9,
+      "calcium": 214.8,
+      "sodium": 445.6,
+      "fiber": 8.9,
+      "protein": 27.6,
+      "fat": 11.8,
+      "carbs": 57.4,
+      "sugars": 12.4,
+      "iron": 4.2,
+      "saturated": 3.7
+    }
+  },
+  {
+    "id": "musculo-05",
+    "name": "Yogur griego con naranja y almendras",
+    "minutes": 8,
+    "mealTypes": [
+      "midmorning1",
+      "snack1",
+      "snack2"
+    ],
+    "ingredients": [
+      [
+        "Yogur griego natural desnatado",
+        200,
+        "g"
+      ],
+      [
+        "Naranja pelada",
+        150,
+        "g"
+      ],
+      [
+        "Almendras",
+        20,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Pela la naranja, retira las semillas si las hay y separa los gajos.",
+      "Sirve el yogur con los gajos y las almendras picadas."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "muscle",
+    "musclePhoto": 4,
+    "allergens": [
+      "Leche",
+      "Almendras"
+    ],
+    "nutrition": {
+      "kcal": 304.3,
+      "calcium": 333.8,
+      "sodium": 72.2,
+      "fiber": 6.1,
+      "protein": 26,
+      "fat": 10.9,
+      "carbs": 29.1,
+      "sugars": 21.4,
+      "iron": 1,
+      "saturated": 1
+    }
+  },
+  {
+    "id": "musculo-06",
+    "name": "Bocaditos de alubias blancas y zanahoria al horno",
+    "minutes": 30,
+    "mealTypes": [
+      "midmorning1",
+      "snack1",
+      "snack2"
+    ],
+    "ingredients": [
+      [
+        "Alubias blancas cocidas y escurridas",
+        130,
+        "g"
+      ],
+      [
+        "Zanahoria",
+        90,
+        "g"
+      ],
+      [
+        "Copos de avena secos",
+        25,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        7,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Machaca las alubias y mezcla con la zanahoria rallada y la avena.",
+      "Forma bocados pequeños, úntalos con aceite y coloca en bandeja.",
+      "Hornea a 200 °C hasta que estén firmes y dorados, dando la vuelta a mitad."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "muscle",
+    "musclePhoto": 5,
+    "allergens": [
+      "Avena (gluten)"
+    ],
+    "nutrition": {
+      "kcal": 374.2,
+      "calcium": 159.8,
+      "sodium": 71.5,
+      "fiber": 13.2,
+      "protein": 16.8,
+      "fat": 9.3,
+      "carbs": 58.2,
+      "sugars": 5,
+      "iron": 6.2,
+      "saturated": 1.4
+    }
+  },
+  {
+    "id": "musculo-07",
+    "name": "Quinoa con tofu al horno y guisantes",
+    "minutes": 32,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      [
+        "Quinoa cocida",
+        180,
+        "g"
+      ],
+      [
+        "Tofu firme natural",
+        150,
+        "g"
+      ],
+      [
+        "Guisantes cocidos y escurridos",
+        140,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        10,
+        "g"
+      ],
+      [
+        "Zumo de limón",
+        10,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Escurre y corta el tofu en cubos; mézclalo con el aceite.",
+      "Hornea a 200 °C hasta dorar; calienta la quinoa cocida y los guisantes.",
+      "Mezcla y termina con el limón."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "muscle",
+    "musclePhoto": 6,
+    "allergens": [
+      "Soja"
+    ],
+    "nutrition": {
+      "kcal": 640.2,
+      "calcium": 1093.6,
+      "sodium": 38.1,
+      "fiber": 16.2,
+      "protein": 41.4,
+      "fat": 26.9,
+      "carbs": 65.1,
+      "sugars": null,
+      "iron": 8.9,
+      "saturated": 3.7
+    }
+  },
+  {
+    "id": "musculo-08",
+    "name": "Cazuela de pasta integral con alubias negras y mozzarella",
+    "minutes": 35,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      [
+        "Pasta integral de trigo seca",
+        75,
+        "g"
+      ],
+      [
+        "Alubias negras cocidas y escurridas",
+        130,
+        "g"
+      ],
+      [
+        "Tomate",
+        180,
+        "g"
+      ],
+      [
+        "Queso mozzarella con cuajo microbiano",
+        65,
+        "g"
+      ],
+      [
+        "Aceite de oliva",
+        8,
+        "g"
+      ]
+    ],
+    "steps": [
+      "Cuece la pasta según el envase y prepara una salsa de tomate con el aceite.",
+      "Mezcla la pasta con las alubias escurridas y la salsa en una fuente.",
+      "Cubre con mozzarella y hornea a 190 °C hasta que esté caliente y dorada."
+    ],
+    "emoji": "🥗",
+    "editorialCollection": "muscle",
+    "musclePhoto": 7,
+    "allergens": [
+      "Trigo (gluten)",
+      "Leche"
+    ],
+    "nutrition": {
+      "kcal": 733.1,
+      "calcium": 403.2,
+      "sodium": 330.9,
+      "fiber": 20.4,
+      "protein": 37.9,
+      "fat": 25.7,
+      "carbs": 94.4,
+      "sugars": 7.2,
+      "iron": 6.3,
+      "saturated": 10.7
+    }
   }
 ]
