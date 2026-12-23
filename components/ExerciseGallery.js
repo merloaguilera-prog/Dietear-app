@@ -6,6 +6,7 @@ import {EXERCISE_LEVELS,EXERCISE_MODES,exercisePreferences,progressionAdvice} fr
 import {exerciseCategories,exerciseLoggingKind} from '../lib/exercise-catalog';
 import ReadingControls from './ReadingControls';
 import SeatedRoutine from './SeatedRoutine';
+import ExerciseVideo from './ExerciseVideo';
 
 const levels={
  suave:{label:'Movilidad suave',copy:'Opciones sentadas y con apoyo. Puedes filtrar para evitar ejercicios de pie.'},
@@ -23,16 +24,16 @@ const positions={'todas':'Todas las posiciones','sentado':'Sentado','de-pie':'De
 
 export default function ExerciseGallery({onChoose,onProfile,onAsk,profile={},onPreferencesChange,onSaveSession}) {
  const {exerciseLevel:level,exerciseMode:mode,exercisePosition:position}=exercisePreferences(profile);
- const [openCategories,setOpenCategories]=useState([]),[selectedGuide,setSelectedGuide]=useState(''),[readiness,setReadiness]=useState({});
+ const [openCategories,setOpenCategories]=useState([]),[selectedGuide,setSelectedGuide]=useState(''),[readiness,setReadiness]=useState({}),[activeVideo,setActiveVideo]=useState('');
  const guides=guidesForLevel(level,position),advice=progressionAdvice(readiness);
  const categories=position==='todas'?exerciseCategories:exerciseCategories.filter(category=>guides.some(guide=>guide.category===category.id));
- function choosePreference(patch){setSelectedGuide('');setOpenCategories([]);setReadiness({});onPreferencesChange?.(patch);}
+ function choosePreference(patch){setActiveVideo('');setSelectedGuide('');setOpenCategories([]);setReadiness({});onPreferencesChange?.(patch);}
  function openGuide(guide){
-  setSelectedGuide(guide.id);setOpenCategories([guide.category]);
+  setActiveVideo('');setSelectedGuide(guide.id);setOpenCategories([guide.category]);
   window.setTimeout(()=>{const target=document.getElementById('exercise-guide-'+guide.id);target?.focus({preventScroll:true});target?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});},80);
  }
- function returnToGuides(){const target=document.getElementById('exercise-choice-'+selectedGuide);target?.focus({preventScroll:true});target?.scrollIntoView({block:'center',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
- function toggleCategory(id,open){setOpenCategories(current=>current.includes(id)===open?current:open?[...current,id]:current.filter(value=>value!==id));}
+ function returnToGuides(){setActiveVideo('');const target=document.getElementById('exercise-choice-'+selectedGuide);target?.focus({preventScroll:true});target?.scrollIntoView({block:'center',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
+ function toggleCategory(id,open){if(!open)setActiveVideo(current=>EXERCISE_GUIDES.some(guide=>guide.id===current&&guide.category===id)?'':current);setOpenCategories(current=>current.includes(id)===open?current:open?[...current,id]:current.filter(value=>value!==id));}
  return <section className="exerciseGallery" aria-labelledby="exercise-gallery-title">
   <div className="exerciseIntro"><small>MOVERTE TAMBIÉN ES CUIDARTE</small><h2 id="exercise-gallery-title">Encuentra tu forma de moverte</h2><p>Ocho categorías con fotografías diferentes y {EXERCISE_GUIDES.length} guías paso a paso. Elige según tu capacidad y experiencia; la edad no decide tu nivel.</p></div>
   <div className="exerciseLevels" role="group" aria-label="Nivel de las guías">{EXERCISE_LEVELS.map(value=><button type="button" key={value} aria-pressed={level===value} onClick={()=>choosePreference({exerciseLevel:value})}>{levels[value].label}</button>)}</div>
@@ -53,6 +54,7 @@ export default function ExerciseGallery({onChoose,onProfile,onAsk,profile={},onP
    <div className="exerciseCopy"><h3>{category.title}</h3><p>{category.equipment}</p><details id={'exercise-category-'+category.id} open={openCategories.includes(category.id)} onToggle={event=>toggleCategory(category.id,event.currentTarget.open)}><summary>Ver {category.movements.length} movimientos</summary><ol>{category.movements.map(movement=><li key={movement}>{movement}</li>)}</ol>
     {openCategories.includes(category.id)&&guides.filter(guide=>guide.category===category.id && (!guides.some(item=>item.id===selectedGuide&&item.category===category.id)||guide.id===selectedGuide)).map(guide=><section className={'exerciseGuide'+(selectedGuide===guide.id?' exerciseGuideSelected':'')} id={'exercise-guide-'+guide.id} tabIndex={-1} aria-label={'Guía de '+guide.title} key={guide.id}>
      <h4>{guide.title}</h4><p>{guide.goal}</p><p><b>Posición:</b> {guide.positions.map(value=>positions[value]).join(' / ')} · <b>Material:</b> {guide.equipment}</p>
+     <ExerciseVideo guide={guide} active={activeVideo===guide.id} onToggle={()=>setActiveVideo(current=>current===guide.id?'':guide.id)}/>
      <ol>{guide.steps.map(step=><li key={step}>{step}</li>)}</ol><p><b>Práctica y descanso:</b> {guide.practice}</p><p><b>Alternativa:</b> {guide.adaptations.join(' ')}</p>
      <ReadingControls key={selectedGuide} title={guide.title} summary={`${guide.title}. ${guide.goal} Material: ${guide.equipment}. ${guide.practice} Alternativa: ${guide.adaptations.join(' ')}`} steps={guide.steps} preferredRate={profile.readingRate} onRateChange={readingRate=>onPreferencesChange?.({readingRate})}/>
      {selectedGuide===guide.id&&<button type="button" onClick={returnToGuides}>← Elegir otra guía</button>}

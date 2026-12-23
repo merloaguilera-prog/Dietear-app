@@ -1,0 +1,24 @@
+import {test,expect} from '@playwright/test';
+test('exercise videos require explicit loading, do not log activity, and close on guide changes',async({page},testInfo)=>{
+ const requested=[];
+ await page.route('https://www.youtube-nocookie.com/**',route=>{requested.push(route.request().url());return route.fulfill({contentType:'text/html',body:'<p>Reproductor simulado para comprobar la integración</p>'});});
+ await page.addInitScript(()=>{if(!localStorage.getItem('exercise-video-fixture')){localStorage.setItem('dietear-state-v2',JSON.stringify({version:2,savedAt:new Date().toISOString(),data:{profile:{},history:[]}}));localStorage.setItem('exercise-video-fixture','1');}});
+ await page.goto('/');await page.locator('nav').getByRole('button',{name:'Progreso',exact:true}).click();
+ await page.locator('.featureGrid').getByRole('button',{name:/Pasos y actividad/}).click();
+ const root=page.getByRole('region',{name:'Encuentra tu forma de moverte',exact:true});
+ await root.getByRole('button',{name:'Inicial',exact:true}).click();
+ await root.locator('.exerciseGuideIndex').getByRole('button',{name:'Flexiones en la pared →',exact:true}).click();
+ const video=root.getByRole('region',{name:'Vídeo de Flexiones en la pared',exact:true});
+ await expect(video.getByRole('link',{name:/Abrir en YouTube/})).toHaveAttribute('href','https://www.youtube.com/watch?v=kmzcmFZ9NyY');
+ await expect(root.locator('iframe')).toHaveCount(0);expect(requested).toEqual([]);
+ await video.getByRole('button',{name:'Cargar vídeo externo'}).click();
+ await expect(root.locator('iframe')).toHaveCount(1);await expect.poll(()=>requested.length).toBe(1);
+ await expect(root.locator('iframe')).toHaveAttribute('src',/youtube-nocookie\.com\/embed\/kmzcmFZ9NyY/);
+ await page.setViewportSize({width:320,height:850});expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+ await testInfo.attach('video-ejercicio-integracion',{body:await page.screenshot(),contentType:'image/png'});
+ await video.getByRole('button',{name:'Cerrar vídeo'}).click();await expect(root.locator('iframe')).toHaveCount(0);
+ await video.getByRole('button',{name:'Cargar vídeo externo'}).click();await expect(root.locator('iframe')).toHaveCount(1);
+ await root.locator('.exerciseGuideIndex').getByRole('button',{name:'Paseo a tu ritmo →',exact:true}).click();
+ await expect(root.locator('iframe')).toHaveCount(0);await expect(root.getByRole('region',{name:'Guía de Paseo a tu ritmo'})).toContainText('Vídeo específico pendiente');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('dietear-state-v2')).data.history)).toEqual([]);
+});
