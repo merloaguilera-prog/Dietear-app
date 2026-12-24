@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {EXERCISE_GUIDES} from '../lib/exercise-foundation.mjs';
-import {EXERCISE_VIDEOS,exerciseVideoFor,videoUrls} from '../lib/exercise-videos.mjs';
-test('all twelve guide mappings match real guide IDs; preserve eight existing embeds and four link-only sources',()=>{
+import {EXERCISE_VIDEOS,exerciseVideoFor,videoUrls,localDemoUrls} from '../lib/exercise-videos.mjs';
+test('all twelve guide mappings match real guide IDs; preserve eight existing embeds and four locally hosted demonstrations and source links',()=>{
  assert.equal(Object.keys(EXERCISE_VIDEOS).length,12);
  assert.deepEqual(Object.keys(EXERCISE_VIDEOS).sort(),EXERCISE_GUIDES.map(g=>g.id).sort());
  let embedded=0,external=0;
@@ -25,4 +26,14 @@ test('seated chapters have explicit bounds and external fallback at correct star
 test('link-only sources never load iframe and reject insecure or untrusted origins',()=>{
  for(const id of ['paseo-comodo','paso-lateral','montana','flexion-codos-banda'])assert.equal(videoUrls(exerciseVideoFor(id)).embed,null);
  for(const externalUrl of ['http://es.physitrack.com/example','https://evil.invalid/example','javascript:alert(1)','https://user@es.physitrack.com/example'])assert.throws(()=>videoUrls({externalUrl}),TypeError);
+});
+
+test('four original local demos have both playable-file container signatures, no remote URLs and no unknown paths',()=>{
+ for(const id of ["paseo-comodo","paso-lateral","montana","flexion-codos-banda"]){
+  const urls=localDemoUrls(exerciseVideoFor(id));
+  assert.deepEqual(urls,{mp4:'/exercise-videos/'+id+'.mp4',webm:'/exercise-videos/'+id+'.webm'});
+  const mp4=readFileSync(new URL('../public'+urls.mp4,import.meta.url));const webm=readFileSync(new URL('../public'+urls.webm,import.meta.url));
+  assert.equal(mp4.subarray(4,8).toString(),'ftyp');assert.equal(webm.subarray(0,4).toString('hex'),'1a45dfa3');
+ }
+ assert.equal(localDemoUrls(exerciseVideoFor('flexion-pared')),null);assert.throws(()=>localDemoUrls({localDemo:'../privacidad'}),TypeError);
 });

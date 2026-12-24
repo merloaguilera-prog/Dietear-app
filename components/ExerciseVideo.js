@@ -1,9 +1,20 @@
 "use client";
-import {exerciseVideoFor,videoUrls} from '../lib/exercise-videos.mjs';
+import {exerciseVideoFor,videoUrls,localDemoUrls} from '../lib/exercise-videos.mjs';
 export default function ExerciseVideo({guide,active,onToggle}){
  const video=exerciseVideoFor(guide.id);
  if(!video)return <p className="exerciseVideoPending">Vídeo específico pendiente de revisión. Puedes consultar los pasos escritos y la lectura de esta guía.</p>;
  const {embed,watch}=videoUrls(video);
+ const local=localDemoUrls(video);
+ if(local)return <section className="exerciseVideo" aria-label={'Vídeo de '+guide.title}>
+  <h5>Demostración ilustrada de DIETEAR</h5>
+  <p>Vídeo propio · español · sin sonido</p>
+  <small>Ilustración simplificada de la técnica, no una grabación de una persona ni una rutina. Observa primero y sigue los pasos escritos a tu ritmo.</small>
+  <button type="button" aria-expanded={active} onClick={onToggle}>{active?'Cerrar demostración':'Cargar demostración'}</button>
+  {active&&<video className="exerciseVideoFrame" aria-label={'Demostración ilustrada de '+guide.title} controls playsInline preload="metadata" style={{objectFit:'contain'}}><source src={local.mp4} type="video/mp4"/><source src={local.webm} type="video/webm"/>Tu navegador no puede mostrar este vídeo.</video>}
+  <p>Referencia complementaria: {video.publisher} · {video.language}</p>
+  <p><a href={watch} target="_blank" rel="noopener noreferrer">Consultar fuente original (sitio externo) ↗</a></p>
+  <small>Si el vídeo no carga, utiliza las instrucciones y la lectura de la guía. No registra actividad.</small>
+ </section>;
  if(!embed)return <section className="exerciseVideo" aria-label={'Vídeo de '+guide.title}>
   <h5>Vídeo demostrativo · fuente externa</h5>
   <p>{video.publisher} · {video.language}{video.caption?' · '+video.caption:''}</p>
