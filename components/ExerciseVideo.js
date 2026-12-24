@@ -4,6 +4,13 @@ export default function ExerciseVideo({guide,active,onToggle}){
  const video=exerciseVideoFor(guide.id);
  if(!video)return <p className="exerciseVideoPending">Vídeo específico pendiente de revisión. Puedes consultar los pasos escritos y la lectura de esta guía.</p>;
  const {embed,watch}=videoUrls(video);
+ if(!embed)return <section className="exerciseVideo" aria-label={'Vídeo de '+guide.title}>
+  <h5>Vídeo demostrativo · fuente externa</h5>
+  <p>{video.publisher} · {video.language}{video.caption?' · '+video.caption:''}</p>
+  <small>Abre la fuente para ver el vídeo en su página original. Observa primero y sigue la guía de DIETEAR a tu ritmo; no es una pauta personal. El sitio externo aplica sus propias condiciones de privacidad.</small>
+  <p><a href={watch} target="_blank" rel="noopener noreferrer">Ver vídeo en la fuente original (sitio externo) ↗</a></p>
+  <small>Si no está disponible, utiliza los pasos escritos. Ver un vídeo no registra actividad.</small>
+ </section>;
  return <section className="exerciseVideo" aria-label={'Vídeo de '+guide.title}>
   <h5>Vídeo demostrativo</h5>
   <p>{video.publisher} · {video.language}{video.caption?' · '+video.caption:''}</p>
