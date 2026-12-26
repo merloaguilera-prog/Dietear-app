@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {EXERCISE_GUIDES} from '../lib/exercise-foundation.mjs';
 import {EXERCISE_VIDEOS,exerciseVideoFor,videoUrls,localDemoUrls} from '../lib/exercise-videos.mjs';
-test('all twelve guide mappings match real guide IDs; preserve eight existing embeds and four locally hosted demonstrations and source links',()=>{
- assert.equal(Object.keys(EXERCISE_VIDEOS).length,12);
+test('all fourteen guide mappings match real guide IDs; preserve eight existing embeds and six locally hosted demonstrations and source links',()=>{
+ assert.equal(Object.keys(EXERCISE_VIDEOS).length,14);
  assert.deepEqual(Object.keys(EXERCISE_VIDEOS).sort(),EXERCISE_GUIDES.map(g=>g.id).sort());
  let embedded=0,external=0;
  for(const [id,video] of Object.entries(EXERCISE_VIDEOS)){
@@ -14,7 +14,7 @@ test('all twelve guide mappings match real guide IDs; preserve eight existing em
   if(video.externalUrl){external++;assert.equal(embed,null);assert.equal(watch,video.externalUrl);assert.equal(new URL(watch).protocol,'https:');}
   else{embedded++;assert.equal(new URL(embed).origin,'https://www.youtube-nocookie.com');assert.equal(new URL(watch).origin,'https://www.youtube.com');assert.equal(new URL(embed).searchParams.get('autoplay'),'0');}
  }
- assert.equal(embedded,8);assert.equal(external,4);assert.equal(exerciseVideoFor('no-existe'),null);assert.equal(exerciseVideoFor('__proto__'),null);
+ assert.equal(embedded,8);assert.equal(external,6);assert.equal(exerciseVideoFor('no-existe'),null);assert.equal(exerciseVideoFor('__proto__'),null);
 });
 test('seated chapters have explicit bounds and external fallback at correct start',()=>{
  const chapters=['movilidad-sentada','tobillos-sentada','apertura-pecho'].map(exerciseVideoFor);
@@ -24,12 +24,12 @@ test('seated chapters have explicit bounds and external fallback at correct star
 });
 
 test('link-only sources never load iframe and reject insecure or untrusted origins',()=>{
- for(const id of ['paseo-comodo','paso-lateral','montana','flexion-codos-banda'])assert.equal(videoUrls(exerciseVideoFor(id)).embed,null);
+ for(const id of ['paseo-comodo','paso-lateral','montana','flexion-codos-banda','rodillas-sentada','cadera-sentada'])assert.equal(videoUrls(exerciseVideoFor(id)).embed,null);
  for(const externalUrl of ['http://es.physitrack.com/example','https://evil.invalid/example','javascript:alert(1)','https://user@es.physitrack.com/example'])assert.throws(()=>videoUrls({externalUrl}),TypeError);
 });
 
-test('four original local demos have both playable-file container signatures, no remote URLs and no unknown paths',()=>{
- for(const id of ["paseo-comodo","paso-lateral","montana","flexion-codos-banda"]){
+test('six original local demos have both playable-file container signatures, no remote URLs and no unknown paths',()=>{
+ for(const id of ["paseo-comodo","paso-lateral","montana","flexion-codos-banda","rodillas-sentada","cadera-sentada"]){
   const urls=localDemoUrls(exerciseVideoFor(id));
   assert.deepEqual(urls,{mp4:'/exercise-videos/'+id+'.mp4',webm:'/exercise-videos/'+id+'.webm'});
   const mp4=readFileSync(new URL('../public'+urls.mp4,import.meta.url));const webm=readFileSync(new URL('../public'+urls.webm,import.meta.url));

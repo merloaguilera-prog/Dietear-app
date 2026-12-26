@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 test('exercise videos require explicit loading, do not log activity, and close on guide changes',async({page},testInfo)=>{
- test.setTimeout(90000);
+ test.setTimeout(120000);
  const requested=[];
  await page.route('https://www.youtube-nocookie.com/**',route=>{requested.push(route.request().url());return route.fulfill({contentType:'text/html',body:'<p>Reproductor simulado para comprobar la integración</p>'});});
  await page.addInitScript(()=>{if(!localStorage.getItem('exercise-video-fixture')){localStorage.setItem('dietear-state-v2',JSON.stringify({version:2,savedAt:new Date().toISOString(),data:{profile:{},history:[]}}));localStorage.setItem('exercise-video-fixture','1');}});
@@ -21,7 +21,8 @@ test('exercise videos require explicit loading, do not log activity, and close o
  await video.getByRole('button',{name:'Cargar vídeo externo'}).click();await expect(root.locator('iframe')).toHaveCount(1);
  await expect.poll(()=>requested.length).toBe(2);
  const before=requested.length;
- for(const [id,title,href] of [["paseo-comodo","Paseo a tu ritmo","https://fundaciondelcorazon.com/ejercicio/deportes/1461-caminar-recomendaciones-basicas.html"],["paso-lateral","Paso lateral con apoyo","https://es.physitrack.com/home-exercise-video/paso-lateral-a-lo-largo-de-un-soporte"],["montana","Postura de la montaña","https://www.youtube.com/watch?v=sRtUvttf3vo"],["flexion-codos-banda","Flexión de codos con banda","https://es.physitrack.com/home-exercise-video/flexi%25c3%25b3n-de-codo-bilateral-contra-resistencia--%2528b%25c3%25adceps-braquial%252c-braquiorradial%252c-braquial%2529"]]){
+ for(const [id,title,href,level] of [["paseo-comodo","Paseo a tu ritmo","https://fundaciondelcorazon.com/ejercicio/deportes/1461-caminar-recomendaciones-basicas.html"],["paso-lateral","Paso lateral con apoyo","https://es.physitrack.com/home-exercise-video/paso-lateral-a-lo-largo-de-un-soporte"],["montana","Postura de la montaña","https://www.youtube.com/watch?v=sRtUvttf3vo"],["flexion-codos-banda","Flexión de codos con banda","https://es.physitrack.com/home-exercise-video/flexi%25c3%25b3n-de-codo-bilateral-contra-resistencia--%2528b%25c3%25adceps-braquial%252c-braquiorradial%252c-braquial%2529"],["rodillas-sentada","Extensión suave de rodilla sentada","https://www.uhsussex.nhs.uk/resources/chair-exercises-with-seated-arm-exercises/","Movilidad suave"],["cadera-sentada","Marcha suave en silla","https://www.uhsussex.nhs.uk/resources/chair-exercises-with-seated-arm-exercises/","Movilidad suave"]]){
+  if(level)await root.getByRole('button',{name:level,exact:true}).click();
   await root.locator('.exerciseGuideIndex').getByRole('button',{name:title+' →',exact:true}).click();
   const linked=root.getByRole('region',{name:'Vídeo de '+title,exact:true});
   await expect(linked.getByRole('link',{name:/Consultar fuente original/})).toHaveAttribute('href',href);
