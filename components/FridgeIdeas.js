@@ -1,24 +1,28 @@
 "use client";
 import {recipes} from "../lib/recipes";
-import {availablePantry, foodKey, localDay, pantryStatus, PANTRY_UNITS, quantity} from "../lib/pantry.mjs";
+import {availablePantry, foodKey, localDay, pantryStatus, pantryUseFirst, PANTRY_UNITS, quantity} from "../lib/pantry.mjs";
 
 export default function FridgeIdeas({fridge, onChoose, onUpdate, onRemove, today = localDay(), isRestricted = () => false}) {
   if (!fridge.length) return null;
   const usable = availablePantry(fridge, today);
-  const expiring = usable.filter(item => {const days = pantryStatus(item, today).days; return days !== null && days <= 3;});
+  const useFirst = pantryUseFirst(fridge, today);
+  const priorityFoods = new Set(useFirst.map(({item}) => foodKey(item.name)));
   const blocked = fridge.filter(item => !pantryStatus(item, today).usable && quantity(item.qty) !== 0);
   const ranked = recipes.filter(recipe => !isRestricted(recipe.name) && !recipe.ingredients.some(([name]) => isRestricted(name))).map(recipe => {
     const present = recipe.ingredients.map(([name]) => name).filter(name => usable.some(item => foodKey(name) === foodKey(item.name)));
     const missing = recipe.ingredients.map(([name]) => name).filter(name => !present.includes(name));
-    const rescueHits = present.filter(name => expiring.some(item => foodKey(name) === foodKey(item.name))).length;
+    const rescueHits = present.filter(name => priorityFoods.has(foodKey(name))).length;
     return {...recipe, hits: present.length, missing, rescueHits};
   }).filter(recipe => recipe.hits > 0).sort((a, b) => b.rescueHits - a.rescueHits || b.hits - a.hits || a.missing.length - b.missing.length);
 
   return <div className="fridgeIdeas">
     <small>🧊 NEVERA · ENVASES Y CANTIDADES</small>
-    <h3>{expiring.length ? "Primero, aprovecha lo que tiene fecha más próxima" : ranked.length ? "Recetas que aprovechan tu nevera" : "Aún no hay recetas con los alimentos disponibles"}</h3>
+    <h3>{useFirst.length ? "Usar primero" : ranked.length ? "Recetas que aprovechan tu nevera" : "Aún no hay recetas con los alimentos disponibles"}</h3>
     <p>Guarda cada envase por separado. La cantidad es lo que queda disponible; no cambia al añadir una receta al plan.</p>
     {blocked.length > 0 && <p role="alert">Hay {blocked.length} envase(s) excluidos de sugerencias y descuentos de compra. Revisa las fechas y sus indicaciones.</p>}
+    {useFirst.length > 0 && <ul aria-label="Envases con fecha próxima">
+      {useFirst.map(({item, index, status}) => <li key={item.id}><strong>{item.name} · envase {index + 1}</strong> — {status.label}</li>)}
+    </ul>}
     <div className="pantryGrid">
       {fridge.map((item, index) => {
         const status = pantryStatus(item, today), title = item.name + ' · envase ' + (index + 1);
@@ -40,7 +44,7 @@ export default function FridgeIdeas({fridge, onChoose, onUpdate, onRemove, today
     </div>
     <p>La caducidad superada excluye el alimento: no lo consumas. El consumo preferente se refiere a calidad; respeta la conservación y revisa el envase. Confirmar una revisión no modifica la fecha ni certifica seguridad. <a href="https://www.aesan.gob.es/para-la-ciudadania/preguntas-y-respuestas-frecuentes" target="_blank" rel="noreferrer">Consultar AESAN</a>.</p>
     <div className="fridgeIdeaGrid" aria-label="Sugerencias con alimentos disponibles">
-      {ranked.slice(0, 3).map(recipe => <article key={recipe.id}><span>{recipe.emoji}</span><div><b>{recipe.name}</b>{recipe.rescueHits > 0 && <small>Prioriza alimentos con fecha próxima o consumo preferente revisado</small>}<small>{recipe.hits} de {recipe.ingredients.length} ingredientes identificados: revisa las cantidades</small>{recipe.missing.length > 0 && <small>Faltan o requieren revisión: {recipe.missing.join(', ')}</small>}</div><button type="button" onClick={() => onChoose(recipe.name)}>Añadir al plan →</button></article>)}
+      {ranked.slice(0, 3).map(recipe => <article key={recipe.id}><span>{recipe.emoji}</span><div><b>{recipe.name}</b>{recipe.rescueHits > 0 && <small>Incluye alimentos con fecha próxima</small>}<small>{recipe.hits} de {recipe.ingredients.length} ingredientes identificados: revisa las cantidades</small>{recipe.missing.length > 0 && <small>Faltan o requieren revisión: {recipe.missing.join(', ')}</small>}</div><button type="button" onClick={() => onChoose(recipe.name)}>Añadir al plan →</button></article>)}
     </div>
     <p>Los envases se guardan en este dispositivo. Revisa etiquetas, conservación y restricciones antes de cocinar.</p>
   </div>;

@@ -11,7 +11,7 @@ export default function PrivacyPage() {
       <a href="/" style={{ color: "#147a4f", fontWeight: 800 }}>← Volver a DIETEAR</a>
       <p style={{ marginTop: 30, color: "#477064", fontWeight: 800 }}>DIETEAR · TODO SUMA</p>
       <h1 style={{ fontSize: "clamp(32px,6vw,52px)", lineHeight: 1.05 }}>Política de privacidad</h1>
-      <p><strong>Última actualización:</strong> 22 de noviembre de 2026.</p>
+      <p><strong>Última actualización:</strong> 23 de diciembre de 2026.</p>
       <p>Esta política explica de forma clara qué datos utiliza DIETEAR, para qué los utiliza y qué control conserva la persona usuaria.</p>
 
       <section style={section}>
@@ -37,6 +37,7 @@ export default function PrivacyPage() {
           <li><strong>Foto de comida:</strong> solo si autorizas el envío y pulsas «Analizar foto», se envía la imagen al proveedor de IA configurado (OpenAI o la pasarela de IA de Vercel). No se adjunta tu perfil de salud. La propuesta es editable y solo se guarda como texto y nutrientes tras tu confirmación; la imagen no se guarda en el diario.</li>
           <li><strong>Dictado y lectura:</strong> el reconocimiento de voz lo presta tu navegador y puede enviar audio a su proveedor. DIETEAR no guarda grabaciones. La lectura usa el servicio de voz del dispositivo o navegador y puede depender de sus proveedores y ajustes.</li>
           <li><strong>Consulta de productos:</strong> un código de barras puede consultarse en servicios públicos de información alimentaria para localizar la ficha del producto.</li>
+          <li><strong>Vídeos externos de ejercicio:</strong> el reproductor de YouTube en modo de privacidad mejorada se carga únicamente si pulsas «Cargar vídeo externo». Al cargarlo, YouTube puede tratar datos técnicos, como dirección IP y dispositivo, según sus propias condiciones; DIETEAR no adjunta tu perfil, salud ni historial. También puedes abrir la fuente externa o seguir las instrucciones escritas sin cargarlo.</li>
           <li><strong>Alojamiento:</strong> la aplicación se sirve mediante infraestructura web que puede tratar datos técnicos necesarios, como registros de seguridad, dirección IP aproximada y tipo de navegador.</li>
         </ul>
         <p>No utilizamos los datos de salud para personalizar publicidad ni declaramos vender datos personales.</p>
