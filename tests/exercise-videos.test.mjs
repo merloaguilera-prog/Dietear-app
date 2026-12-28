@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {EXERCISE_GUIDES} from '../lib/exercise-foundation.mjs';
 import {EXERCISE_VIDEOS,exerciseVideoFor,videoUrls,localDemoUrls} from '../lib/exercise-videos.mjs';
-test('all fourteen guide mappings match real guide IDs; preserve eight existing embeds and six locally hosted demonstrations and source links',()=>{
+test('all fourteen guide mappings match real guide IDs; preserve eight optional embeds and add local demos for all fourteen guides',()=>{
  assert.equal(Object.keys(EXERCISE_VIDEOS).length,14);
  assert.deepEqual(Object.keys(EXERCISE_VIDEOS).sort(),EXERCISE_GUIDES.map(g=>g.id).sort());
  let embedded=0,external=0;
@@ -28,12 +28,13 @@ test('link-only sources never load iframe and reject insecure or untrusted origi
  for(const externalUrl of ['http://es.physitrack.com/example','https://evil.invalid/example','javascript:alert(1)','https://user@es.physitrack.com/example'])assert.throws(()=>videoUrls({externalUrl}),TypeError);
 });
 
-test('six original local demos have both playable-file container signatures, no remote URLs and no unknown paths',()=>{
- for(const id of ["paseo-comodo","paso-lateral","montana","flexion-codos-banda","rodillas-sentada","cadera-sentada"]){
+test('fourteen original local demos have both playable-file container signatures, no remote URLs and no unknown paths',()=>{
+ for(const id of Object.keys(EXERCISE_VIDEOS)){
   const urls=localDemoUrls(exerciseVideoFor(id));
   assert.deepEqual(urls,{mp4:'/exercise-videos/'+id+'.mp4',webm:'/exercise-videos/'+id+'.webm'});
   const mp4=readFileSync(new URL('../public'+urls.mp4,import.meta.url));const webm=readFileSync(new URL('../public'+urls.webm,import.meta.url));
   assert.equal(mp4.subarray(4,8).toString(),'ftyp');assert.equal(webm.subarray(0,4).toString('hex'),'1a45dfa3');
  }
- assert.equal(localDemoUrls(exerciseVideoFor('flexion-pared')),null);assert.throws(()=>localDemoUrls({localDemo:'../privacidad'}),TypeError);
+ assert.equal(localDemoUrls(exerciseVideoFor('no-existe')),null);assert.throws(()=>localDemoUrls({localDemo:'../privacidad'}),TypeError);
 });
+
