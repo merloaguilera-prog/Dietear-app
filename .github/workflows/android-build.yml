@@ -6,6 +6,7 @@ on:
     paths:
       - "android/native/**"
       - ".github/workflows/android-build.yml"
+      - "docs/release-candidates/**"
   push:
     branches: [main, codex/android-startup-shortcuts]
     paths:

@@ -1,0 +1,419 @@
+{
+  "source": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip",
+  "reference": {
+    "Copos de avena secos": {
+      "ndb": "08120",
+      "description": "Cereals, oats, regular and quick, not fortified, dry",
+      "nutrients": {
+        "kcal": 379.0,
+        "calcium": 52.0,
+        "sodium": 6.0,
+        "fiber": 10.1,
+        "protein": 13.15,
+        "fat": 6.52,
+        "carbs": 67.7,
+        "sugars": 0.99,
+        "iron": 4.25,
+        "saturated": 1.11
+      }
+    },
+    "Plátano": {
+      "ndb": "09040",
+      "description": "Bananas, raw",
+      "nutrients": {
+        "kcal": 89.0,
+        "calcium": 5.0,
+        "sodium": 1.0,
+        "fiber": 2.6,
+        "protein": 1.09,
+        "fat": 0.33,
+        "carbs": 22.84,
+        "sugars": 12.23,
+        "iron": 0.26,
+        "saturated": 0.112
+      }
+    },
+    "Nueces": {
+      "ndb": "12155",
+      "description": "Nuts, walnuts, english",
+      "nutrients": {
+        "kcal": 654.0,
+        "calcium": 98.0,
+        "sodium": 2.0,
+        "fiber": 6.7,
+        "protein": 15.23,
+        "fat": 65.21,
+        "carbs": 13.71,
+        "sugars": 2.61,
+        "iron": 2.91,
+        "saturated": 6.126
+      }
+    },
+    "Manzana con piel": {
+      "ndb": "09003",
+      "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+      "nutrients": {
+        "kcal": 52.0,
+        "calcium": 6.0,
+        "sodium": 1.0,
+        "fiber": 2.4,
+        "protein": 0.26,
+        "fat": 0.17,
+        "carbs": 13.81,
+        "sugars": 10.39,
+        "iron": 0.12,
+        "saturated": 0.028
+      }
+    },
+    "Almendras": {
+      "ndb": "12061",
+      "description": "Nuts, almonds",
+      "nutrients": {
+        "kcal": 579.0,
+        "calcium": 269.0,
+        "sodium": 1.0,
+        "fiber": 12.5,
+        "protein": 21.15,
+        "fat": 49.93,
+        "carbs": 21.55,
+        "sugars": 4.35,
+        "iron": 3.71,
+        "saturated": 3.802
+      }
+    },
+    "Pan integral de trigo sin ingredientes animales": {
+      "ndb": "18075",
+      "description": "Bread, whole-wheat, commercially prepared",
+      "nutrients": {
+        "kcal": 252.0,
+        "calcium": 161.0,
+        "sodium": 455.0,
+        "fiber": 6.0,
+        "protein": 12.45,
+        "fat": 3.5,
+        "carbs": 42.71,
+        "sugars": 4.34,
+        "iron": 2.47,
+        "saturated": 0.722
+      }
+    },
+    "Tomate": {
+      "ndb": "11529",
+      "description": "Tomatoes, red, ripe, raw, year round average",
+      "nutrients": {
+        "kcal": 18.0,
+        "calcium": 10.0,
+        "sodium": 5.0,
+        "fiber": 1.2,
+        "protein": 0.88,
+        "fat": 0.2,
+        "carbs": 3.89,
+        "sugars": 2.63,
+        "iron": 0.27,
+        "saturated": 0.028
+      }
+    },
+    "Alubias blancas cocidas y escurridas": {
+      "ndb": "16050",
+      "description": "Beans, white, mature seeds, cooked, boiled, without salt",
+      "nutrients": {
+        "kcal": 139.0,
+        "calcium": 90.0,
+        "sodium": 6.0,
+        "fiber": 6.3,
+        "protein": 9.73,
+        "fat": 0.35,
+        "carbs": 25.09,
+        "sugars": 0.34,
+        "iron": 3.7,
+        "saturated": 0.091
+      }
+    },
+    "Naranja pelada": {
+      "ndb": "09200",
+      "description": "Oranges, raw, all commercial varieties",
+      "nutrients": {
+        "kcal": 47.0,
+        "calcium": 40.0,
+        "sodium": 0.0,
+        "fiber": 2.4,
+        "protein": 0.94,
+        "fat": 0.12,
+        "carbs": 11.75,
+        "sugars": 9.35,
+        "iron": 0.1,
+        "saturated": 0.015
+      }
+    },
+    "Crema de cacahuete sin sal": {
+      "ndb": "16398",
+      "description": "Peanut butter, smooth style, without salt",
+      "nutrients": {
+        "kcal": 598.0,
+        "calcium": 49.0,
+        "sodium": 17.0,
+        "fiber": 5.0,
+        "protein": 22.21,
+        "fat": 51.36,
+        "carbs": 22.31,
+        "sugars": 10.49,
+        "iron": 1.74,
+        "saturated": 10.325
+      }
+    },
+    "Pera": {
+      "ndb": "09252",
+      "description": "Pears, raw",
+      "nutrients": {
+        "kcal": 57.0,
+        "calcium": 9.0,
+        "sodium": 1.0,
+        "fiber": 3.1,
+        "protein": 0.36,
+        "fat": 0.14,
+        "carbs": 15.23,
+        "sugars": 9.75,
+        "iron": 0.18,
+        "saturated": 0.022
+      }
+    },
+    "Garbanzos cocidos y escurridos": {
+      "ndb": "16057",
+      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "nutrients": {
+        "kcal": 164.0,
+        "calcium": 49.0,
+        "sodium": 7.0,
+        "fiber": 7.6,
+        "protein": 8.86,
+        "fat": 2.59,
+        "carbs": 27.42,
+        "sugars": 4.8,
+        "iron": 2.89,
+        "saturated": 0.269
+      }
+    },
+    "Espinacas": {
+      "ndb": "11457",
+      "description": "Spinach, raw",
+      "nutrients": {
+        "kcal": 23.0,
+        "calcium": 99.0,
+        "sodium": 79.0,
+        "fiber": 2.2,
+        "protein": 2.86,
+        "fat": 0.39,
+        "carbs": 3.63,
+        "sugars": 0.42,
+        "iron": 2.71,
+        "saturated": 0.063
+      }
+    },
+    "Aceite de oliva": {
+      "ndb": "04053",
+      "description": "Oil, olive, salad or cooking",
+      "nutrients": {
+        "kcal": 884.0,
+        "calcium": 1.0,
+        "sodium": 2.0,
+        "fiber": 0.0,
+        "protein": 0.0,
+        "fat": 100.0,
+        "carbs": 0.0,
+        "sugars": 0.0,
+        "iron": 0.56,
+        "saturated": 13.808
+      }
+    },
+    "Lentejas cocidas y escurridas": {
+      "ndb": "16070",
+      "description": "Lentils, mature seeds, cooked, boiled, without salt",
+      "nutrients": {
+        "kcal": 116.0,
+        "calcium": 19.0,
+        "sodium": 2.0,
+        "fiber": 7.9,
+        "protein": 9.02,
+        "fat": 0.38,
+        "carbs": 20.13,
+        "sugars": 1.8,
+        "iron": 3.33,
+        "saturated": 0.053
+      }
+    },
+    "Zanahoria": {
+      "ndb": "11124",
+      "description": "Carrots, raw",
+      "nutrients": {
+        "kcal": 41.0,
+        "calcium": 33.0,
+        "sodium": 69.0,
+        "fiber": 2.8,
+        "protein": 0.93,
+        "fat": 0.24,
+        "carbs": 9.58,
+        "sugars": 4.74,
+        "iron": 0.3,
+        "saturated": 0.032
+      }
+    },
+    "Arroz integral cocido": {
+      "ndb": "20037",
+      "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+      "nutrients": {
+        "kcal": 123.0,
+        "calcium": 3.0,
+        "sodium": 4.0,
+        "fiber": 1.6,
+        "protein": 2.74,
+        "fat": 0.97,
+        "carbs": 25.58,
+        "sugars": 0.24,
+        "iron": 0.56,
+        "saturated": 0.26
+      }
+    },
+    "Tofu firme natural": {
+      "ndb": "16426",
+      "description": "Tofu, raw, firm, prepared with calcium sulfate",
+      "nutrients": {
+        "kcal": 144.0,
+        "calcium": 683.0,
+        "sodium": 14.0,
+        "fiber": 2.3,
+        "protein": 17.27,
+        "fat": 8.72,
+        "carbs": 2.78,
+        "iron": 2.66,
+        "saturated": 1.261
+      }
+    },
+    "Brócoli": {
+      "ndb": "11090",
+      "description": "Broccoli, raw",
+      "nutrients": {
+        "kcal": 34.0,
+        "calcium": 47.0,
+        "sodium": 33.0,
+        "fiber": 2.6,
+        "protein": 2.82,
+        "fat": 0.37,
+        "carbs": 6.64,
+        "sugars": 1.7,
+        "iron": 0.73,
+        "saturated": 0.114
+      }
+    },
+    "Quinoa cocida": {
+      "ndb": "20137",
+      "description": "Quinoa, cooked",
+      "nutrients": {
+        "kcal": 120.0,
+        "calcium": 17.0,
+        "sodium": 7.0,
+        "fiber": 2.8,
+        "protein": 4.4,
+        "fat": 1.92,
+        "carbs": 21.3,
+        "sugars": 0.87,
+        "iron": 1.49,
+        "saturated": 0.231
+      }
+    },
+    "Pasta integral de trigo seca": {
+      "ndb": "20124",
+      "description": "Pasta, whole-wheat, dry (Includes foods for USDA's Food Distribution Program)",
+      "nutrients": {
+        "kcal": 352.0,
+        "calcium": 29.0,
+        "sodium": 6.0,
+        "fiber": 9.2,
+        "protein": 13.87,
+        "fat": 2.93,
+        "carbs": 73.37,
+        "sugars": 2.74,
+        "iron": 3.62,
+        "saturated": 0.428
+      }
+    },
+    "Boniato": {
+      "ndb": "11507",
+      "description": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+      "nutrients": {
+        "kcal": 86.0,
+        "calcium": 30.0,
+        "sodium": 55.0,
+        "fiber": 3.0,
+        "protein": 1.57,
+        "fat": 0.05,
+        "carbs": 20.12,
+        "sugars": 4.18,
+        "iron": 0.61,
+        "saturated": 0.018
+      }
+    },
+    "Alubias negras cocidas y escurridas": {
+      "ndb": "16015",
+      "description": "Beans, black, mature seeds, cooked, boiled, without salt",
+      "nutrients": {
+        "kcal": 132.0,
+        "calcium": 27.0,
+        "sodium": 1.0,
+        "fiber": 8.7,
+        "protein": 8.86,
+        "fat": 0.54,
+        "carbs": 23.71,
+        "sugars": 0.32,
+        "iron": 2.1,
+        "saturated": 0.139
+      }
+    },
+    "Coliflor": {
+      "ndb": "11135",
+      "description": "Cauliflower, raw",
+      "nutrients": {
+        "kcal": 25.0,
+        "calcium": 22.0,
+        "sodium": 30.0,
+        "fiber": 2.0,
+        "protein": 1.92,
+        "fat": 0.28,
+        "carbs": 4.97,
+        "sugars": 1.91,
+        "iron": 0.42,
+        "saturated": 0.13
+      }
+    },
+    "Lentejas rojas secas": {
+      "ndb": "16144",
+      "description": "Lentils, pink or red, raw",
+      "nutrients": {
+        "kcal": 358.0,
+        "calcium": 48.0,
+        "sodium": 7.0,
+        "fiber": 10.8,
+        "protein": 23.91,
+        "fat": 2.17,
+        "carbs": 63.1,
+        "iron": 7.39,
+        "saturated": 0.379
+      }
+    },
+    "Agua": {
+      "ndb": "14411",
+      "description": "Beverages, water, tap, drinking",
+      "nutrients": {
+        "kcal": 0.0,
+        "calcium": 3.0,
+        "sodium": 4.0,
+        "fiber": 0.0,
+        "protein": 0.0,
+        "fat": 0.0,
+        "carbs": 0.0,
+        "sugars": 0.0,
+        "iron": 0.0,
+        "saturated": 0.0
+      }
+    }
+  }
+}
