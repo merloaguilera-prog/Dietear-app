@@ -25,7 +25,7 @@ import DietearClub from "../components/DietearClub";
 import ProWeeklyReport from "../components/ProWeeklyReport";
 import CareRecordEditor from "../components/CareRecordEditor";
 import NutritionBridge from "../components/NutritionBridge";
-import {buildRecipeWeek,recipeStyle,ingredientMatchesRestriction} from "../lib/recipe-selection.mjs";
+import {buildRecipeWeek,recipeStyle,mealMatchesRestrictions} from "../lib/recipe-selection.mjs";
 import MealDiary from "../components/MealDiary";
 import ReadingControls from "../components/ReadingControls";
 import {recipes,shoppingFromPlan,recipeByName} from "../lib/recipes";
@@ -78,7 +78,7 @@ const restrictionTerms=()=>{
  const values=[dietPrefs.allergens,dietPrefs.intolerances,dietPrefs.avoid,profile.allergens,profile.intolerances,profile.avoid,...familyValues].filter(Boolean).join(",");
  return [...new Set(normalizeRestriction(values).replace(/\n/g,",").split(",").flatMap(value=>value.split(";")).map(value=>value.trim()).filter(value=>value.length>2))]
 };
-const mealHasRestriction=meal=>restrictionTerms().some(term=>ingredientMatchesRestriction(meal,term));
+const mealHasRestriction=meal=>mealMatchesRestrictions(meal,recipeByName(meal),restrictionTerms());
 const saveMealRecord=record=>setHistory(current=>current.some(item=>item.id===record.id)?current:[record,...current]);
 const updatePreferences=patch=>setProfile(current=>({...current,...patch}));
 const recipeProps={profile,restrictions:restrictionTerms(),onPreferencesChange:updatePreferences};
